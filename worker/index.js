@@ -1,6 +1,6 @@
 // Identity headers are supplied by the Sites gateway, not by the page.
-const ownerEmail = 'zgl18917646275@outlook.com';
-const boquan = {id:'boquan',name:'Boquan',desc:'浙江高三 · 高考英语精准提分',score:'40/150',target:'90/150（及格）',words:'1500–2000',a:[null,null,null,null,null,null],rec:'高考高频词汇分层精读；周末学新词，工作日每日10分钟复习',topics:[],profile:'基础词汇薄弱，高一高二词汇积累不足；兼顾其他高考科目。后续按 S/A/B 分层提取阅读重点词汇。',demo:false};
+// Configure the teacher account only in its deployment environment.
+const boquan = {id:'demo-learner',name:'Demo Learner',desc:'示例学生',score:'',target:'',words:'',a:[null,null,null,null,null,null],rec:'',topics:[],profile:'',demo:true};
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
 const safeJson=value=>JSON.stringify(value).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 async function readState(env,id){
@@ -47,8 +47,13 @@ export default {async fetch(request,env){
   }
   const id=request.headers.get('oai-authenticated-user-id');
   const email=request.headers.get('oai-authenticated-user-email')?.toLowerCase();
+  // Student and teacher workspaces belong to the same authenticated user but
+  // are stored independently. The legacy (unqualified) API remains teacher-only.
+  const role=url.searchParams.get('role')==='teacher'?'teacher':'student';
+  const workspaceId=role==='teacher'?id:id+':student';
   if(url.pathname==='/api/workspace'){
     if(!id)return json({error:'请先登录'},401);
+    const stateId=url.searchParams.get('role')==='student'?id+':student':id;
     if(request.method!=='POST')return json({error:'Method not allowed'},405);
     if(request.headers.get('Origin')!==url.origin)return json({error:'Forbidden'},403);
     try{
@@ -58,10 +63,10 @@ export default {async fetch(request,env){
       if(!Number.isInteger(body.revision)||body.revision<0||!body.data||Array.isArray(body.data)||typeof body.data!=='object'||Object.entries(body.data).some(([k,v])=>!k.startsWith('pathless-')||k.length>250||typeof v!=='string'))return json({error:'Invalid data'},400);
       const encoded=JSON.stringify(body.data);
       if(body.revision===0){
-        const result=await env.DB.prepare('INSERT INTO workspace_state(user_id,data,revision) VALUES(?,?,1) ON CONFLICT(user_id) DO NOTHING').bind(id,encoded).run();
+        const result=await env.DB.prepare('INSERT INTO workspace_state(user_id,data,revision) VALUES(?,?,1) ON CONFLICT(user_id) DO NOTHING').bind(stateId,encoded).run();
         if(result.meta.changes)return json({revision:1});
       }else{
-        const result=await env.DB.prepare('UPDATE workspace_state SET data=?, revision=revision+1 WHERE user_id=? AND revision=?').bind(encoded,id,body.revision).run();
+        const result=await env.DB.prepare('UPDATE workspace_state SET data=?, revision=revision+1 WHERE user_id=? AND revision=?').bind(encoded,stateId,body.revision).run();
         if(result.meta.changes)return json({revision:body.revision+1});
       }
       return json({error:'其他设备已更新，请刷新后重试'},409);
@@ -71,13 +76,27 @@ export default {async fetch(request,env){
   const asset=ASSETS[path];
   if(!asset)return new Response('Not found',{status:404});
   if(path==='/index.html'){
-    let boot={signedIn:!!id,revision:0,data:{},seed:null};
-    if(id){
-      try{Object.assign(boot,await readState(env,id));if(email===ownerEmail){if(!('pathless-students-v1' in boot.data))boot.seed=boquan;boot.preparedLessons=yizeLessons;}}
+    let boot={signedIn:!!id,revision:0,data:{},seed:null,role,entry:url.searchParams.has('role')?role:'landing'};
+    if(id&&boot.entry!=='landing'){
+      try{Object.assign(boot,await readState(env,workspaceId));if(role==='teacher'&&env.OWNER_EMAIL && email===env.OWNER_EMAIL){if(!('pathless-students-v1' in boot.data))boot.seed=boquan;boot.preparedLessons=yizeLessons;}}
       catch{boot.error=true;}
     }
     const html=asset.data.replace('<head>','<head><script>window.__PATHLESS_BOOT__='+safeJson(boot)+'</script><script src="/sync.js"></script>');
     return new Response(html,{headers:{'Content-Type':asset.type,'Cache-Control':'private, no-store','Vary':'Cookie'}});
+  }
+  if(asset.type==='video/mp4'){
+    const bytes=Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0));
+    const headers={'Content-Type':asset.type,'Cache-Control':'public, max-age=86400','Accept-Ranges':'bytes'};
+    const range=request.headers.get('Range');
+    if(range){
+      const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+      if(!match||(!match[1]&&!match[2]))return new Response(null,{status:416,headers:{...headers,'Content-Range':'bytes */'+bytes.length}});
+      const start=match[1]?Number(match[1]):Math.max(0,bytes.length-Number(match[2]));
+      const end=match[1]&&match[2]?Math.min(bytes.length-1,Number(match[2])):bytes.length-1;
+      if(start>=bytes.length||end<start)return new Response(null,{status:416,headers:{...headers,'Content-Range':'bytes */'+bytes.length}});
+      return new Response(request.method==='HEAD'?null:bytes.slice(start,end+1),{status:206,headers:{...headers,'Content-Range':'bytes '+start+'-'+end+'/'+bytes.length,'Content-Length':String(end-start+1)}});
+    }
+    return new Response(request.method==='HEAD'?null:bytes,{headers:{...headers,'Content-Length':String(bytes.length)}});
   }
   return new Response(asset.binary?Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0)):asset.data,{headers:{'Content-Type':asset.type,'Cache-Control':'no-cache'}});
 }};

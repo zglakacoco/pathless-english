@@ -1,5 +1,12 @@
 # Maintenance log
 
+## 2026-11-30 — role-based onboarding and homepage demo
+
+- Added public onboarding with student/parent and educator entry cards, role-sensitive navigation, personalized student settings, and teacher/student quick links.
+- Student mode uses a single self-profile, independent browser storage, and a separate authenticated workspace row. Legacy teacher state and the owner-only prepared lessons remain accessible only in teacher mode of the owning account. Explicit role selection is not teacher verification or teacher/student account linking.
+- Homepage includes a 40-second captioned illustrated walkthrough (MP4 with byte-range support and poster); no private records appear in the video.
+- Verified account and role state separation, poster and range requests, and all previous regressions. Managed preview did not support this pre-existing Worker-only project; browser QA to be performed against deployed site where available.
+
 ## 2026-11-30 — Groups 32–46
 
 - Added all 15 topic checklists, totaling 778 entries and 2,334 original questions. Combined topic collection: 45 groups, 2,730 entries and 8,190 questions; Group 18 remains unavailable.

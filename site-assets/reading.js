@@ -101,6 +101,6 @@ function refreshLibraryStudent(){const d=activeEntry();if(d&&!assigned(d)){selec
 sel('#readingLearner').addEventListener('change',refreshLibraryStudent);
 sel('#bankLearner').addEventListener('change',refreshLibraryStudent);
 document.addEventListener('pathless-students-change',refreshLibraryStudent);
-if(prepared.length){const yize=roster.all().find(s=>s.name.toLowerCase()==='yize');if(yize&&learner===yize.id)chooseEntry(entries()[0]);}
+if(prepared.length){const yize=roster.all().find(s=>s.name.toLowerCase()==='demo reader');if(yize&&learner===yize.id)chooseEntry(entries()[0]);}
 renderLibrary();
 })();

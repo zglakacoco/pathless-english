@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
 import worker from '../dist/server/index.js';
 const rows=new Map();
-const env={DB:{prepare(sql){return {bind(...args){return {
+const env={OWNER_EMAIL:'owner@example.org',DB:{prepare(sql){return {bind(...args){return {
   async first(){return rows.get(args[0])||null},
   async run(){
     if(sql.startsWith('INSERT')){if(rows.has(args[0]))return {meta:{changes:0}};rows.set(args[0],{data:args[1],revision:1});return {meta:{changes:1}}}
@@ -11,31 +11,50 @@ const env={DB:{prepare(sql){return {bind(...args){return {
   }
 }}}}}};
 const origin='https://test.example';
-const owner={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':'zgl18917646275@outlook.com'};
+const owner={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':'owner@example.org'};
 const other={'oai-authenticated-user-id':'other','oai-authenticated-user-email':'other@example.org'};
-const html=async headers=>(await worker.fetch(new Request(origin,{headers}),env)).text();
-assert.ok(!(await html({})).includes('"name":"Boquan"'));
-assert.ok(!(await html(other)).includes('"name":"Boquan"'));
-assert.ok((await html(owner)).includes('"name":"Boquan"'));
+const html=async(headers,role='teacher')=>(await worker.fetch(new Request(origin+(role?'/?role='+role:'/'),{headers}),env)).text();
+assert.ok(!(await html({})).includes('"name":"Demo Learner"'));
+assert.ok(!(await html(other)).includes('"name":"Demo Learner"'));
+assert.ok((await html(owner)).includes('"name":"Demo Learner"'));
 const bootFrom=markup=>JSON.parse(markup.match(/window\.__PATHLESS_BOOT__=(.*?)<\/script>/s)[1]);
 const teacherLessons=bootFrom(await html(owner)).preparedLessons;
-assert.equal(teacherLessons.length,11);
-assert.equal(new Set(teacherLessons.map(d=>d.id)).size,11);
-assert.equal(new Set(teacherLessons.map(d=>d.group)).size,2);
-assert.ok(teacherLessons.every(d=>d.paragraphs.length&&d.words.length&&d.sentences.length&&d.questions.every(q=>q[2]>=0&&q[2]<q[1].length)));
+assert.deepEqual(teacherLessons,[]);
 assert.equal(bootFrom(await html({})).preparedLessons,undefined);
 assert.equal(bootFrom(await html(other)).preparedLessons,undefined);
 assert.equal((await worker.fetch(new Request(origin+'/yize-lessons.js'),env)).status,404);
-const post=async(headers,revision,data,source=origin)=>worker.fetch(new Request(origin+'/api/workspace',{method:'POST',headers:{...headers,Origin:source,'Content-Type':'application/json'},body:JSON.stringify({revision,data})}),env);
-const data={'pathless-students-v1':JSON.stringify([{name:'Boquan',id:'boquan',words:'1500–2000'}])};
+const post=async(headers,revision,data,source=origin,role='teacher')=>worker.fetch(new Request(origin+'/api/workspace?role='+role,{method:'POST',headers:{...headers,Origin:source,'Content-Type':'application/json'},body:JSON.stringify({revision,data})}),env);
+const data={'pathless-students-v1':JSON.stringify([{name:'Demo Learner',id:'demo-learner',words:'1500–2000'}])};
 assert.equal((await post({},0,data)).status,401);
 assert.equal((await post(owner,0,data,'https://untrusted.example')).status,403);
 assert.equal((await post(owner,0,data)).status,200);
 assert.equal((await post(owner,0,data)).status,409);
 assert.ok((await html(owner)).includes('1500–2000'));
 assert.ok(!(await html(other)).includes('1500–2000'));
+assert.ok(!(await html(owner,'student')).includes('1500–2000'));
+assert.ok(!(await html(owner,'')).includes('"name":"Demo Learner"'));
+assert.equal(bootFrom(await html(owner,'')).entry,'landing');
+assert.equal(bootFrom(await html(owner,'student')).role,'student');
+assert.equal(bootFrom(await html(owner,'student')).preparedLessons,undefined);
+const personal={'pathless-students-v1':JSON.stringify([{id:'self',name:'Private personal learner'}])};
+assert.equal((await post(owner,0,personal,origin,'student')).status,200);
+assert.ok((await html(owner,'student')).includes('Private personal learner'));
+assert.ok(!(await html(owner,'teacher')).includes('Private personal learner'));
+assert.ok(!(await html(other,'student')).includes('Private personal learner'));
+assert.equal((await post({},0,personal,origin,'student')).status,401);
 assert.equal((await post(owner,1,{'pathless-students-v1':'[]'})).status,200);
-assert.ok(!(await html(owner)).includes('"name":"Boquan"'));
+assert.ok(!(await html(owner)).includes('"name":"Demo Learner"'));
+assert.ok((await html(owner,'student')).includes('Private personal learner'));
+const demo=await worker.fetch(new Request(origin+'/pathless-demo.mp4'),env);
+assert.equal(demo.status,200);assert.equal(demo.headers.get('Content-Type'),'video/mp4');
+const bytes=await demo.arrayBuffer();assert.ok(bytes.byteLength>100000);
+const range=await worker.fetch(new Request(origin+'/pathless-demo.mp4',{headers:{Range:'bytes=0-1023'}}),env);
+assert.equal(range.status,206);assert.equal((await range.arrayBuffer()).byteLength,1024);
+assert.equal(range.headers.get('Content-Range'),'bytes 0-1023/'+bytes.byteLength);
+assert.equal((await worker.fetch(new Request(origin+'/pathless-demo.mp4',{headers:{Range:'bytes=99999999-'}}),env)).status,416);
+assert.equal((await worker.fetch(new Request(origin+'/demo-poster.jpg'),env)).status,200);
+assert.ok((await html({},'')).includes('roles.js'));
+console.log('Separate student and teacher account workspaces, owner-only teacher lessons, and video streaming passed.');
 assert.equal((await worker.fetch(new Request(origin+'/sync.js'),env)).status,200);
 assert.ok((await html({})).includes('econ-studio.js'));
 assert.ok((await html({})).includes('econ-allocation.js'));
@@ -120,6 +139,27 @@ assert.equal(newWords.find(w=>w.id==='group42-climate').questions[1].prompt,'Whi
 assert.equal(finalGroups[2].words[0].group,weekly[0].group);
 assert.deepEqual(finalWords.slice(0,1952),expanded);
 console.log('All final 15 groups, 778 entries and 2334 new valid questions passed; previous 1952 entries unchanged.');
+// Engine 2.0.1: canonical vocabulary IDs, precise classification, and isolated evidence.
+const engineStore=new Map();
+weeklyContext.window.PathlessStorage={getItem:k=>engineStore.get(k)??null,setItem:(k,v)=>engineStore.set(k,v)};
+for(const asset of ['context-data.js','vocabulary-data.js','vocab-engine.js'])runInNewContext(await (await worker.fetch(new Request(origin+'/'+asset),env)).text(),weeklyContext);
+const engine=weeklyContext.window.PathlessVocabEngine,cat=engine.catalogue();
+assert.equal(engine.VERSION,'2.0.1');assert.ok(cat.lexemes.size>2000);assert.ok(cat.questions.size>=8190);
+assert.equal(engine.lemma('behavior'),'behaviour');
+const sample=finalWords.find(w=>w.topicId===32), q=sample.questions[0];
+const event=engine.registerContext(sample,{...sample,...q,kind:sample.kind,qtype:q.kind,qkey:q.id});
+assert.equal(event.dimension,'context');assert.equal(event.id,'question:'+q.id);
+const week=weekly[0], wq=week.questions[0];
+const synonym=engine.registerContext(week,{...week,...wq,kind:'weekly',qtype:wq.kind,qkey:wq.id});assert.equal(synonym.dimension,'synonym');
+const dimension=(id,k)=>engine.report(id).find(r=>r.key===k);
+assert.equal(dimension('a','synonym').accuracy,null);
+engineStore.set('pathless-assessment-a',JSON.stringify({total:12,right:10}));assert.equal(engine.legacyCounts('a').assessment,12);assert.equal(dimension('a','synonym').accuracy,null);
+engine.record('a',synonym,{correct:true});engine.record('a',synonym,{correct:false});engine.record('a',synonym,{correct:true,assisted:true});engine.record('a',synonym,{correct:false,assisted:true});engine.record('a',synonym,{correct:true,retry:true});
+assert.equal(dimension('a','synonym').accuracy,50);assert.equal(dimension('a','synonym').sample,2);assert.equal(dimension('a','synonym').total,5);assert.equal(dimension('a','synonym').assistedIncorrect,1);assert.equal(dimension('b','synonym').accuracy,null);
+assert.equal(engine.read('a').recent.length,5);assert.equal(engine.read('a').bySense[synonym.senseId].synonym[0],1);assert.equal(engine.legacyCounts('a').assessment,12);
+assert.equal(engine.registerContext(sample,sample.questions[0]).id,event.id);
+assert.equal(engine.catalogue().questions.size,cat.questions.size);
+console.log('Engine 2.0.1 catalogue, question dimensions, legacy isolation, assisted/retry separation and learner isolation passed.');
 for(let i=0;i<11;i++){const image=await worker.fetch(new Request(origin+'/allocation-'+i+'.jpg'),env);assert.equal(image.status,200);assert.equal(image.headers.get('Content-Type'),'image/jpeg');assert.ok((await image.arrayBuffer()).byteLength>10000)}
 for(const asset of ['econ-studio.js','econ-studio.css','econ-singapore.jpg','econ-factory.jpg','econ-hospital.jpg','econ-harvester.jpg']){
   const response=await worker.fetch(new Request(origin+'/'+asset),env);

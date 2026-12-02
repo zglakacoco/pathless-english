@@ -1,0 +1,4 @@
+# Pathless collaboration and release
+Use zglakacoco/pathless-english as the shared source repository. Fetch main before starting work and preserve changes made by other collaborators. Use feature branches for proposals.
+For every Sites release, compare the deployed source with the Sites baseline in README.md. Integrate the public source changes into GitHub, run node scripts/build.mjs and node scripts/test.mjs, update the baseline and verify the resulting remote commit. Report the GitHub commit alongside the site URL. If either publication or synchronization fails, report the outstanding step.
+The public repo uses demo profiles and an empty homework archive. Preserve the public substitutions when importing from Sites, and the private deployment configuration when publishing back. Never mirror a private history, database, credentials or private homework archive.

@@ -25,7 +25,7 @@
  bank:[['noun','an organisation that holds and lends money','银行','She opened a bank account.'],['noun','the land beside a river','河岸','We sat on the river bank.'],['verb','to keep money in a bank','把钱存入银行','He banks his wages every month.']],
  book:[['verb','to arrange and reserve something in advance','预订','We booked a hotel.'],['noun','a written or printed work that you can read','书','She read a book about history.']],
  case:[['noun','a particular situation or example','情况；事例','In this case, demand fell.'],['noun','a legal matter considered by a court','案件','The court heard the case.'],['noun','a container used to protect something','盒；套','Put the glasses in their case.']],
- demand:[['noun','the willingness and ability to buy goods at a price','需求','Demand rises when prices fall.'],['noun','a strong request or requirement','要求','They made a demand for better pay.'],['verb','to ask for something firmly','要求','Workers demanded higher wages.']],
+ demand:[['noun','the willingness and ability to buy goods at a price','需求','A rise in incomes can increase demand for a normal good.'],['noun','a strong request or requirement','要求','They made a demand for better pay.'],['verb','to ask for something firmly','要求','Workers demanded higher wages.']],
  supply:[['noun','the amount sellers are willing and able to offer','供给','Supply increased this year.'],['noun','an amount available for use','供应品；储备','We have a supply of clean water.'],['verb','to provide something that is needed','提供；供应','The company supplies electricity.']],
  charge:[['noun','an amount of money that must be paid','费用','There is an extra charge.'],['verb','to ask someone to pay a price','收费','They charge ten dollars.'],['verb','to put electricity into a battery','充电','Charge your phone before leaving.'],['noun','an accusation of a crime','指控','The charge was dismissed.']],
  present:[['adjective','being in a particular place now','在场的','Everyone was present.'],['noun','something given to another person','礼物','She received a present.'],['noun','the time happening now','现在','Focus on the present.'],['verb','to show or introduce something formally','展示；呈现','They presented their findings.']]
@@ -48,6 +48,7 @@
  const primary=await request('/api/dictionary?word='+encodeURIComponent(key),7000);if(primary.status===200)data=primary.data;else if(primary.status===404)missing=true;
  if(!data&&!missing){const direct=await request('https://freedictionaryapi.com/api/v1/entries/en/'+encodeURIComponent(key)+'?translations=true',4500);if(direct.status===200){const senses=[];let phonetic='';for(const e of direct.data?.entries||[]){if(!phonetic)phonetic=e.pronunciations?.find(x=>x.type==='ipa')?.text||'';for(const s of e.senses||[]){if(!s.definition||senses.length>=6)continue;const zh=(s.translations||[]).filter(t=>['zh','cmn','zho','zh-Hans','zh-Hant'].includes(t.language?.code)).map(t=>t.word).filter(Boolean).slice(0,3);senses.push({definition:String(s.definition).slice(0,350),pos:e.partOfSpeech||'',example:s.examples?.[0]||'',meaning:zh.join('；')})}}if(senses.length)data={word:key,phonetic,senses,sourceUrl:'https://en.wiktionary.org/wiki/'+encodeURIComponent(key)+'#English',license:'CC BY-SA 4.0'};else missing=true}else if(direct.status===404)missing=true}
  if(!data){if(missing){const absent={missing:true};if(remoteCache.size>=300)remoteCache.delete(remoteCache.keys().next().value);remoteCache.set(key,absent);return absent}return {}}if(!Array.isArray(data.senses)||!data.senses[0]?.definition)return {};const result={entry:{...data,...data.senses[0]}};if(remoteCache.size>=300)remoteCache.delete(remoteCache.keys().next().value);remoteCache.set(key,result);return result}catch{return {}}})();remotePending.set(key,p);try{return await p}finally{remotePending.delete(key)}}
+ window.PathlessReferenceLookup=onlineLookup;
  const areas='#articleBody, #context-lab .ctx-context, #context-lab .ctx-item p, #context-lab #ctx-feedback, #context-lab .ctx-option-label, #context-lab .ctx-prompt, #vocab .v-word-row small';
  const stop=new Set('a an the of to in and or is are was were be been being it its they them their he his she her we our you your i me my this that these those on at by for from with as but so if then than not no do does did can could will would may might must have has had'.split(' '));
  const pop=document.createElement('aside');pop.className='pl-word-pop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','随手查词');document.body.append(pop);const toast=document.createElement('div');toast.className='pl-pop-toast';toast.hidden=true;toast.setAttribute('role','status');document.body.append(toast);
@@ -65,6 +66,7 @@
  if(blocked){text('div','pl-pop-test','这是当前测评的目标词。请先独立作答，或点击题目中的 Definition 提示；提交后即可查词和收藏。');pop.hidden=false;position(rect);return}
  if(held?.active){text('div','pl-pop-test','本题查词会计为辅助作答。');const reveal=button(pop,'显示释义（记录提示）',()=>{api.PathlessContextLookup?.(rawWord,true);reveal.remove();renderDefinition()},'btn secondary');reveal.style.marginTop='9px'}else renderDefinition();
  async function renderDefinition(){
+ button(pop,'打开完整词条',()=>{hide();window.PathlessLexicon.open(word)},'btn secondary');
  const token=current,context=token.context;let senses=localSenses(word,def,context),selected=senses[0]||null,phonetic='',input=null;
  const label=text('div','pl-pop-label','English definition');
  const detail=text('div','pl-pop-definition','');
@@ -81,17 +83,20 @@
  const isSaved=()=>id&&Object.prototype.hasOwnProperty.call(bank(id),word);
  const saveBtn=button(actions,isSaved()?'✓ 已加入生词表':'＋ 收藏当前词义',()=>{if(!roster.byId(id)){notify('请先选择学生');return}const data=bank(id);if(!Object.prototype.hasOwnProperty.call(data,word)){const due=new Date();due.setDate(due.getDate()+1);const english=selected?.definition||input?.value.trim()||'';const translation=selected?.meaning||input?.value.trim()||english||'待补充释义';data[word]={word,meaning:translation,definition:english,definitionSource:selected?.sourceUrl||'Pathless',definitionLicense:selected?.sourceUrl?'CC BY-SA 4.0':'',source:token.source,level:1,due:due.toLocaleDateString('zh-CN'),example:context};store.setItem('pathless-reading-bank-'+id,JSON.stringify(data));document.dispatchEvent(new CustomEvent('pathless-word-saved',{detail:{id,word}}));notify('已收藏当前词义至 '+roster.name(id)+' 的生词表')}saveBtn.textContent='✓ 已加入生词表';saveBtn.disabled=true},'primary');saveBtn.disabled=!id||isSaved();
  const view=button(actions,'查看生词表',()=>{const picker=document.querySelector('#bankLearner');if(picker&&id){picker.value=id;picker.dispatchEvent(new Event('change',{bubbles:true}));go('student');const list=document.querySelector('#bankList');const details=list?.closest('details');if(details)details.open=true;list?.scrollIntoView({behavior:'smooth',block:'start'})}hide()});view.disabled=!id;text('div','pl-pop-note',id?'保存选中的词义至 '+roster.name(id)+' 的词汇库；保留既有掌握度。':'请先选择学生档案');
+ const chineseGloss=text('div','pl-pop-meaning','');
  function display(){
    label.textContent=selected===senses[0]&&selected&&!selected.sourceUrl?'优先学习 · English definition':'English definition';
    detail.textContent=selected?.definition||'正在查询英英词典…';
-   forms.textContent=[selected?.pos,phonetic,selected?.meaning].filter(Boolean).join(' · ');
+   forms.textContent=[selected?.pos,phonetic].filter(Boolean).join(' · ');
+   const gloss=String(selected?.meaning||'').split(/[；;]/).map(x=>x.trim()).find(x=>/[\u3400-\u9fff]/.test(x));
+   chineseGloss.textContent=gloss?'中文参考 · '+gloss:'';chineseGloss.hidden=!gloss;
    example.textContent=selected?.example?'Example: '+selected.example:'';example.hidden=!selected?.example;
    source.replaceChildren();
    if(selected?.sourceUrl){source.append('释义来源：');for(const [name,url] of [['Wiktionary',selected.sourceUrl],['FreeDictionaryAPI.com','https://freedictionaryapi.com/'],['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']]){if(source.childNodes.length>1)source.append(' · ');const a=text('a','pl-pop-link',name,source);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}}
    else if(selected)source.textContent='Pathless 教学释义';
    source.hidden=!selected;position(rect);
  }
- function refreshOptions(){select.replaceChildren();senses.forEach((sense,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+[sense.pos,sense.meaning||sense.definition].filter(Boolean).join(' · ');select.append(o)});select.value=String(Math.max(0,senses.indexOf(selected)));senseLabel.textContent='词义切换 · '+senses.length+' 个释义';select.hidden=senseLabel.hidden=senses.length<2;display()}
+ function refreshOptions(){select.replaceChildren();senses.forEach((sense,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+[sense.pos,sense.definition].filter(Boolean).join(' · ');select.append(o)});select.value=String(Math.max(0,senses.indexOf(selected)));senseLabel.textContent='词义切换 · '+senses.length+' 个释义';select.hidden=senseLabel.hidden=senses.length<2;display()}
  select.onchange=()=>{selected=senses[+select.value];display()};
  refreshOptions();
  let loading=false;
