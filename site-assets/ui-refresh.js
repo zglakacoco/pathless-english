@@ -170,3 +170,16 @@
   const anchor=page?.querySelector('.econ-entry')||page?.querySelector('.subject-grid');
   if(notice&&anchor)anchor.after(notice);
 })();
+
+// Sub-pages opened directly (vocab, context-lab, econ-studio) highlight their parent in the main nav.
+(()=>{
+  const parentOf={'context-lab':'student',vocab:'student','econ-studio':'subjects',reading:'teacher'};
+  const mark=()=>{
+    const id=document.querySelector('.page.active')?.id;const parent=parentOf[id];
+    if(!parent)return;
+    document.querySelectorAll('header nav [data-page]').forEach(b=>{const on=b.dataset.page===parent;b.classList.toggle('active',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  };
+  mark();
+  const main=document.querySelector('main');
+  if(main)new MutationObserver(mark).observe(main,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
