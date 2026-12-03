@@ -42,6 +42,14 @@
   const navClick=page=>()=>{const el=pageButtons.get(page);if(el)el.click();else go(page)};
   const studentHub=document.createElement('div');studentHub.className='role-hub student-hub';
   studentHub.innerHTML=`<div class="role-hub-head"><div><h2>英语学习</h2></div></div><div class="role-shortcuts"></div><details class="personal-settings"><summary>我的学习设置</summary><form><label>昵称<input name="name" maxlength="60" placeholder="我的学习"></label><label>学习方向<input name="desc" maxlength="100" placeholder="例如 高三高考英语"></label><label>当前词汇量<input name="words" maxlength="50" placeholder="例如 1500–2000"></label><label>阶段目标<input name="target" maxlength="50" placeholder="例如 90/150"></label><button type="submit" class="btn">保存设置</button><span role="status"></span></form></details>`;
+  const daily=document.createElement('section');daily.className='daily-round';
+  function refreshDaily(){
+    const plan=window.PathlessDailyRound.describe();
+    daily.innerHTML='<div class="daily-rank">'+plan.rank+'</div><h3>'+(plan.due?'今天有 '+plan.due+' 个词义待复习':'来一轮语境挑战')+'</h3><p>'+plan.words.map(word=>String(word).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join(' · ')+'</p><button class="btn">'+(plan.due?'开始复习':'开始挑战')+' · '+plan.count+' 题</button>';
+    daily.querySelector('button').onclick=()=>window.PathlessDailyRound.start();
+  }
+  refreshDaily();document.addEventListener('pathless-round-progress',refreshDaily);
+  studentHub.querySelector('.role-hub-head').after(daily);
   const shortcuts=studentHub.querySelector('.role-shortcuts');
   shortcuts.append(makeShortcut('词汇语境','在阅读中辨析词义与用法',navClick('context-lab')),makeShortcut('主题词汇','按话题巩固高中词汇',()=>{navClick('context-lab')();const topic=document.querySelector('[data-ctx="topic"]');topic?.click()}),makeShortcut('专项自测','多题型验证词汇掌握',()=>$('#testStage')?.scrollIntoView({behavior:'smooth'})),makeShortcut('个人词汇库','复习已积累的单词',()=>$('#bankList')?.scrollIntoView({behavior:'smooth'})));
   $('#student').prepend(studentHub);
