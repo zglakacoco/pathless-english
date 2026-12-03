@@ -551,6 +551,9 @@ window.PathlessEditorial = {
     const editorial=Object.hasOwn(window.PathlessEditorial,w)?window.PathlessEditorial[w]:null;
     const paragraphs=editorial?.guide||d.g;
     const guide=paragraphs?'<div class="lex-guide" lang="en"><p class="lex-lead">'+esc(paragraphs[0])+'</p><p>'+(w==='consider'?esc(paragraphs[1]).replace(/considering cycling to school|consider the park route safe|Consider the following example/g,phrase=>'<em>'+phrase+'</em>'):esc(paragraphs[1]))+'</p></div>':'';
+    const licensed=d.licensedGuide;
+    const sourceLink=licensed?'<small class="lex-credit">导读来源 · <a href="'+esc(licensed.url)+'" target="_blank" rel="noopener">Vocabulary.com</a></small>':'';
+    const reading=licensed?'<div class="lex-guide" lang="en">'+(paragraphs?'<p class="lex-lead">'+esc(paragraphs[0])+'</p>':'')+'<p class="'+(paragraphs?'lex-detail':'lex-standalone')+'">'+esc(licensed.text)+'</p>'+sourceLink+(paragraphs?'<details><summary>Pathless 用法补充</summary><p>'+esc(paragraphs[1])+'</p></details>':'')+'</div>':guide;
     const variants=[...new Set(d.f.map(([,value])=>value))];
     const forms=variants.length?'<p class="lex-variants">词形　'+variants.map(esc).join(' · ')+'</p>':'';
     const fold=(label,html)=>html?'<details class="lex-fold"><summary>'+esc(label)+'</summary>'+html+'</details>':'';
@@ -573,7 +576,7 @@ window.PathlessEditorial = {
     const practice=curated?fold('用一道题试试','<p lang="en">“We consider the bridge unsafe.” What have the speakers decided?</p><div class="lex-choices"><button type="button" data-bridge="choice">They are thinking about crossing it.</button><button type="button" data-bridge="opinion">They believe it is dangerous.</button></div><p role="status" class="lex-result"></p>'):recall(w,d);
     const resources=section('课程中的用法',teaching(d.t))+section('搭配与辨析',d.usage?'<p>'+esc(d.usage[0])+'</p>'+quote(d.usage[1]):'')+section('双语语境',parallel)+section('书中用例',published);
     const references=curated?'<ol>'+d.s.map(reference).join('')+'</ol>':senseSections;
-    return '<header class="lex-title"><h2 lang="en">'+esc(w)+'</h2></header><div class="lex-sound"><button type="button" data-pronounce="'+esc(w)+'">听发音</button>'+(d.i?'<span>美式 '+esc(d.i)+'</span>':'')+'</div>'+forms+guide+senses+
+    return '<header class="lex-title"><h2 lang="en">'+esc(w)+'</h2></header><div class="lex-sound"><button type="button" data-pronounce="'+esc(w)+'">听发音</button>'+(d.i?'<span>美式 '+esc(d.i)+'</span>':'')+'</div>'+forms+reading+senses+
       (curated?'':definitions?fold('更多课程与语境',resources):resources)+practice+fold('查看全部 '+d.s.length+' 个参考义项',d.s.length?references:'')+
       '<footer>课程释义来自 Pathless。参考释义与词汇关系来自 Princeton WordNet，中文对应词来自 Chinese Open WordNet。词形来自 ECDICT，美式音标来自 ipa-dict。 <a href="/lexicon-credits.json" target="_blank">资料署名与许可</a></footer>';
   }
