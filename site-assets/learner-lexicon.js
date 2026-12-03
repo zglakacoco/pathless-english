@@ -553,7 +553,10 @@ window.PathlessEditorial = {
     const guide=paragraphs?'<div class="lex-guide" lang="en"><p class="lex-lead">'+esc(paragraphs[0])+'</p><p>'+(w==='consider'?esc(paragraphs[1]).replace(/considering cycling to school|consider the park route safe|Consider the following example/g,phrase=>'<em>'+phrase+'</em>'):esc(paragraphs[1]))+'</p></div>':'';
     const licensed=d.licensedGuide;
     const sourceLink=licensed?'<small class="lex-credit">导读来源 · <a href="'+esc(licensed.url)+'" target="_blank" rel="noopener">Vocabulary.com</a></small>':'';
-    const reading=licensed?'<div class="lex-guide" lang="en">'+(paragraphs?'<p class="lex-lead">'+esc(paragraphs[0])+'</p>':'')+'<p class="'+(paragraphs?'lex-detail':'lex-standalone')+'">'+esc(licensed.text)+'</p>'+sourceLink+(paragraphs?'<details><summary>Pathless 用法补充</summary><p>'+esc(paragraphs[1])+'</p></details>':'')+'</div>':guide;
+    const supplement=paragraphs?'<details><summary>Pathless 用法补充</summary>'+paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'';
+    const reading=licensed?.opening&&licensed.text
+      ? '<div class="lex-guide" lang="en"><p class="lex-lead">'+esc(licensed.opening)+'</p><p class="lex-detail">'+esc(licensed.text)+'</p>'+sourceLink+supplement+'</div>'
+      : guide;
     const variants=[...new Set(d.f.map(([,value])=>value))];
     const forms=variants.length?'<p class="lex-variants">词形　'+variants.map(esc).join(' · ')+'</p>':'';
     const fold=(label,html)=>html?'<details class="lex-fold"><summary>'+esc(label)+'</summary>'+html+'</details>':'';

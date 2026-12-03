@@ -21,4 +21,4 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v42, commit `fb6abacbdb58e8f21dba93db98c44e02a4a869e8`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL.
+Current public source baseline: Sites v43, commit `d0077e23ee5a048ed8b33b13b3cb06d64cc044c6`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL.
