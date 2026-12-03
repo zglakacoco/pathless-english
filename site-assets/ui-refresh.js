@@ -23,7 +23,7 @@
   const lead=hero.querySelector('.entry-copy p');
   if(lead)lead.textContent='在真实语境里学词，用多种题型验证是否真的会用；老师根据每次练习调整下一步。';
   const demoJump=hero.querySelector('#demoJump');
-  if(demoJump)demoJump.textContent='▶ 40 秒看懂 Pathless';
+  if(demoJump)demoJump.textContent='▶ 1 分钟看懂 Pathless';
   const cards=hero.querySelectorAll('.entry-card');
   if(cards[0])cards[0].querySelector('h3').textContent='我是学生 / 家长';
   if(cards[1])cards[1].querySelector('h3').textContent='我是老师';
@@ -33,8 +33,11 @@
   if(demo){
     demo.classList.add('ur-demo');
     demo.querySelector('.demo-text .eyebrow')?.remove();
-    const h2=demo.querySelector('.demo-text h2');if(h2)h2.innerHTML='第一次来？<br>40 秒看懂怎么用。';
+    const h2=demo.querySelector('.demo-text h2');if(h2)h2.innerHTML='第一次来？<br>1 分钟看懂怎么用。';
     const p=demo.querySelector('.demo-text p');if(p)p.textContent='从选择身份、查词、做题、看解析，到老师备课，一遍走完。';
+    const steps=demo.querySelector('.demo-text ol');if(steps)steps.innerHTML='<li>选择学生或老师入口</li><li>顶部查词，读导读和义项</li><li>换着题型自测，答完看解析</li><li>老师查看档案、准备下一课</li>';
+    const note=demo.querySelector('.demo-note');if(note)note.textContent='中文字幕 · 真实界面 · 示例数据';
+    const cap=demo.querySelector('.demo-caption span');if(cap)cap.textContent='Pathless English · 1 分钟功能导览';
   }
 
   // 3. How learning works: replaces the methodology, comparison and programs blocks.

@@ -1,5 +1,15 @@
 # Maintenance log
 
+## 2026-12-04 — UI refresh and new homepage walkthrough (branch claude/ui-refresh)
+
+- New layer `site-assets/ui-refresh.css` + `ui-refresh.js`, loaded last; no question-bank scripts or dictionary data changed. Existing buttons are moved rather than recreated, so their handlers and routes are unchanged.
+- Global: anchored pages stop below the pinned header (sign-in bar and the subjects scenario notice were hidden under it); one palette (teal for actions, amber reserved for rewards); serif only for English words, examples and reading text; English-only eyebrow labels hidden, mixed labels keep the Chinese part; styled selects; compact header on phones.
+- Homepage: four sections — hero with the two entrances, walkthrough video (video first on phones), "怎么学" three steps (replaces methodology, comparison and programs blocks), educator.
+- English learning: search box with lexicon-index suggestions at the top (Enter opens the best match), daily word as a slim line, training camp folded into the shortcut tiles, duplicate dark banner removed, all-zero stats hidden until there is activity, answer targets ≥ 48px, explanation scrolled into view after an answer, small motion on feedback and rank changes (respects reduced motion).
+- Subjects: single dark title banner (Economics Studio entry is a light card), scenario-practice notice moved under the course entries, stats in one row on phones.
+- `pathless-demo.mp4` / `demo-poster.jpg` replaced: 52 s, 1280×720, recorded from the refreshed interface with demo data only, burned-in Chinese subtitles, no audio yet. Subtitle / voiceover script (start time · line): 3.4 学生和家长、老师，各有自己的入口。 · 7.1 一个词，从遇见到会用，分三步。 · 10.8 遇到生词，在顶部直接查。 · 15.8 导读、义项、例句，一页看懂一个词。 · 20.8 再换着题型验证：答完马上看解析。 · 25.2 答错的词，会换一种题型再测一次。 · 29.6 手机上也一样：查词、挑战、复习。 · 37.2 老师这边：学生档案、能力矩阵、下一课推荐。 · 44.8 还有经济、政治、历史、数学的学科英语。
+- Verified: build and full regression suite; browser QA at 1440×900 and 390×844 with a local server that injects the same boot state as the Worker (home, learning, dictionary search, self-test answer flow, subjects, About, teacher workspace; homepage buttons route as before). Not yet checked on the deployed Sites preview.
+
 ## 2026-11-30 — role-based onboarding and homepage demo
 
 - Added public onboarding with student/parent and educator entry cards, role-sensitive navigation, personalized student settings, and teacher/student quick links.
