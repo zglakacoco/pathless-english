@@ -32,17 +32,24 @@
    r.points=(r.points||0)+points;
    return {points,week};
  }
+ const editorialItems=Object.values(window.PathlessEditorial).flatMap(entry=>entry.senses);
  function dailyPlan(){
    const id=roster.selected();
    const rs=read('pathless-manual-'+id+'-context-v1',{});
-   const eligible=[...new Map([...starter,...bank()].filter(x=>x.word).map(x=>[x.group||x.id,x])).values()];
+   const eligible=[...new Map([...starter,...editorialItems,...bank()].filter(x=>x.word).map(x=>[x.group||x.id,x])).values()];
    const due=eligible.filter(x=>rs[x.group||x.id]?.due<=Date.now()).sort((a,b)=>rs[a.group||a.id].due-rs[b.group||b.id].due);
-   const fresh=eligible.filter(x=>!rs[x.group||x.id]&&x.kind==='vocabulary'&&x.band<=2);
+   const fresh=eligible.filter(x=>!rs[x.group||x.id]&&(x.senseKey||x.kind==='vocabulary'&&x.band<=2));
    const first=starter.filter(x=>!rs[x.id]);
    const queue=(due.length?due:first.length?first:fresh.length?fresh:eligible).slice(0,3);
    return {rs,queue,due:due.length};
  }
  window.PathlessDailyRound={
+   practice(id){
+     const item=editorialItems.find(x=>x.id===id);
+     if(!item)return false;
+     student=roster.selected();tab='vocabulary';go('context-lab');render();
+     session={queue:[item],at:0,results:[],question:null};show();return true;
+   },
    describe(){const {rs,queue,due}=dailyPlan();return {rank:rankLine(rs),count:queue.length,due,words:queue.map(x=>x.word)}},
    start(){const {queue}=dailyPlan();if(!queue.length)return;student=roster.selected();tab='vocabulary';go('context-lab');render();session={queue,at:0,results:[],question:null};show()}
  };
@@ -63,6 +70,7 @@
  $('#ctx-feedback').innerHTML='<strong>'+enc(message)+'</strong>'+(award.points?' <b class="round-points">+'+award.points+'</b>':'')+'<p>'+enc(q.explanation||q.definition||'')+'</p>'+(award.week?'<p class="round-medal">成就解锁 · 一周后还记得</p>':'')+(title?'<p class="round-medal">新称号 · '+enc(title)+'</p>':'');
  $('#ctx-feedback').after($('#ctx-next'));$('#ctx-next').textContent=s.at+1===s.queue.length?'查看本轮收获':'下一题';
  $('.ctx-action').hidden=true;$('.ctx-hints').hidden=true;$('.bar i').style.width=(s.at+1)/s.queue.length*100+'%';
+ if(q.senseKey)$('#ctx-feedback').insertAdjacentHTML('beforeend','<button class="lex-link" data-lex-entry="'+enc(q.word)+'" data-sense-target="'+enc(q.group)+'">回看这个义项</button>');
  if(q.word&&q.kind!=='subject'){const detail=$('.round-detail');detail.hidden=false;detail.insertAdjacentHTML('beforeend',window.PathlessWordReview.panel(q.word,q.definition||q.meaning,'独立答对 '+r.independent+' / '+r.attempts+' 次'));}
  }
  function reviewItems(queue,results){return results.flatMap((r,i)=>!r.independent&&queue[i]?[{item:queue[i],status:r.ok?'借助提示答对':'错误或不确定'}]:[])}
@@ -71,7 +79,7 @@
   const points=s.results.reduce((sum,r)=>sum+r.points,0), independent=s.results.filter(r=>r.independent).length;
   const title=s.results.find(r=>r.title)?.title,week=s.results.filter(r=>r.week).length;
   const headline=week?'一周后，你还记得 '+week+' 个词义':title?'你获得了 '+title+' 称号':independent?'你独立答对了 '+independent+' 道题':'这一轮，值得再看一眼的词';
-  $('#ctx-body').innerHTML=`<section class="round-recap"><small>本轮收获</small><h2>${enc(headline)}</h2><p class="round-score">+${points} <small>积分</small></p><p class="round-rank">${rankLine(records())}</p><ul>${s.results.map((r,i)=>{const x=s.queue[i];return '<li>'+(x.word?'<button data-lex-entry="'+enc(x.word)+'">'+enc(x.word)+'</button>':enc(x.topic||x.id))+'<span>'+(r.week?'跨周复测通过':r.independent?'独立答对':r.ok?'提示后答对':'待巩固')+'</span></li>'}).join('')}</ul><div class="ctx-action">${weak.length&&!s.retry?'<button class="btn" id="ctx-retry">再练这 '+weak.length+' 项</button>':''}<button class="btn secondary" id="ctx-done">回到英语学习</button></div></section>`;
+  $('#ctx-body').innerHTML=`<section class="round-recap"><small>本轮收获</small><h2>${enc(headline)}</h2><p class="round-score">+${points} <small>积分</small></p><p class="round-rank">${rankLine(records())}</p><ul>${s.results.map((r,i)=>{const x=s.queue[i];return '<li>'+(x.word?'<button data-lex-entry="'+enc(x.word)+'" data-sense-target="'+enc(x.senseKey?x.group:'')+'">'+enc(x.word)+'</button>':enc(x.topic||x.id))+'<span>'+(r.week?'跨周复测通过':r.independent?'独立答对':r.ok?'提示后答对':'待巩固')+'</span></li>'}).join('')}</ul><div class="ctx-action">${weak.length&&!s.retry?'<button class="btn" id="ctx-retry">再练这 '+weak.length+' 项</button>':''}<button class="btn secondary" id="ctx-done">回到英语学习</button></div></section>`;
   $('#ctx-done').onclick=()=>{session=null;render();go('student')};
   const retry=$('#ctx-retry');if(retry)retry.onclick=()=>{session={queue:weak.map(w=>w.item),at:0,results:[],question:null,retry:true};show()};
  }
