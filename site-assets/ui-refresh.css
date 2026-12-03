@@ -128,3 +128,23 @@ select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 @media(max-width:600px){.ur-daily-word .lex-discovery{padding:10px 14px}}
 .ur-search-box{min-width:0}
 @media(max-width:600px){.ur-search{gap:8px}.ur-search .btn{padding:0 14px;flex:0 0 auto}.ur-search-box{padding:0 12px}}
+
+/* ---------- Subjects ---------- */
+/* One dark banner per page: the Economics Studio entry becomes a light card. */
+#subjects .econ-entry{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+#subjects .econ-entry h2,#subjects .econ-entry h3,#subjects .econ-entry strong{color:var(--navy)}
+#subjects .econ-entry p{color:var(--muted)}
+#subjects .econ-entry::before{content:"";display:none}
+/* The scenario-practice notice reads as part of the page rather than an alert. */
+#subjects>.notice{background:var(--mint);border:0;border-radius:16px}
+#subjects .subject-choice{transition:border-color .15s,transform .15s}
+#subjects .subject-choice:hover{transform:translateY(-1px)}
+/* Workshop panel on the paper tone used elsewhere. */
+#subjects details[open]>summary~*,#subjects .subject-layout details{background:transparent}
+#subjects .subject-layout>.card>details{background:var(--paper);border-color:var(--line)}
+@media(max-width:600px){
+  #subjects .subject-kpis{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+  #subjects .subject-kpis .card{padding:12px}
+  #subjects .subject-kpis .card strong,#subjects .subject-kpis .card b,#subjects .subject-kpis .card h3{font-size:22px}
+  #subjects .econ-entry .ec-tools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}

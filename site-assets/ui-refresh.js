@@ -159,3 +159,11 @@
   tidy(document);
   new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>n.nodeType===1&&tidy(n)))).observe(document.body,{childList:true,subtree:true});
 })();
+
+// Subjects: the advanced scenario practice sits after the course entries, not above the page title.
+(()=>{
+  const page=document.getElementById('subjects');
+  const notice=page?.querySelector(':scope>.notice');
+  const anchor=page?.querySelector('.econ-entry')||page?.querySelector('.subject-grid');
+  if(notice&&anchor)anchor.after(notice);
+})();
