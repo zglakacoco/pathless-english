@@ -10,6 +10,13 @@
     if(teacherPages.has(page)&&(role!=='teacher'||entry==='landing')){location.href=route('teacher',page);return}
     if(studentPages.has(page)&&entry==='landing'){location.href=route('student',page);return}
     baseGo(page);
+    const parent = ['context-lab','vocab'].includes(page) ? 'student' : page === 'econ-studio' ? 'subjects' : page;
+    for (const button of nav.querySelectorAll('[data-page]')) {
+      const active = button.dataset.page === parent;
+      button.classList.toggle('active', active);
+      if (active) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    }
   };
   const nav=$('header nav');
   const brand=$('header .brand');
@@ -23,23 +30,23 @@
   demo.innerHTML=`<div class="demo-text"><div class="eyebrow">GET STARTED · 功能导览</div><h2>第一次使用？<br>40 秒了解 Pathless。</h2><p>从身份选择、词汇训练到错题复测，再到教师工作台，一次了解核心操作。</p><ol><li>选择学生或教师身份</li><li>选择主题并完成语境题</li><li>查看解释与下一次复习</li><li>教师记录课堂和备课</li></ol><span class="demo-note">中文字幕 · 无需声音 · 示例界面与示例数据</span></div><div class="demo-media"><video id="pathless-demo-video" controls playsinline preload="metadata" poster="/demo-poster.jpg" aria-label="Pathless 网站使用演示"><source src="/pathless-demo.mp4" type="video/mp4">当前浏览器无法播放视频。</video><div class="demo-caption"><span>Pathless English · 网站功能导览</span><a href="/pathless-demo.mp4" download>下载视频</a></div></div>`;
   hero.after(demo);
   $('#demoJump').onclick=e=>{e.preventDefault();demo.scrollIntoView({behavior:'smooth',block:'start'})};
-  nav.querySelector('[data-page="home"]').textContent='首页';
-  const teacherBtn=nav.querySelector('[data-page="teacher"]'),studentBtn=nav.querySelector('[data-page="student"]');
-  teacherBtn.textContent='教师工作台';studentBtn.textContent=role==='teacher'?'学生自测预览':'我的学习';
-  const contextBtn=nav.querySelector('[data-page="context-lab"]');
-  if(contextBtn)contextBtn.textContent='词汇语境';
-  const readingBtn=nav.querySelector('[data-page="reading"]');
-  if(readingBtn)readingBtn.textContent='精读备课';
-  const identity=document.createElement('a');identity.className='role-switch';
-  identity.href='/';identity.textContent=entry==='landing'?'选择身份':role==='teacher'?'教师模式 · 切换':'学生模式 · 切换';nav.append(identity);
+  const pageButtons=new Map([...nav.querySelectorAll('[data-page]')].map(button=>[button.dataset.page,button]));
+  const primary=[['home','首页'],['student','英语学习'],['subjects','学科能力'],['about','About']];
+  nav.replaceChildren(...primary.map(([page,label])=>{
+    const button=pageButtons.get(page);
+    button.textContent=label;
+    return button;
+  }));
+  pageButtons.get('home').setAttribute('aria-current','page');
   const makeShortcut=(title,desc,action)=>{const b=document.createElement('button');b.type='button';b.className='role-shortcut';const strong=document.createElement('strong');strong.textContent=title;const p=document.createElement('span');p.textContent=desc;b.append(strong,p);b.onclick=action;return b};
-  const navClick=page=>()=>{const el=nav.querySelector('[data-page="'+page+'"]');if(el)el.click();else go(page)};
+  const navClick=page=>()=>{const el=pageButtons.get(page);if(el)el.click();else go(page)};
   const studentHub=document.createElement('div');studentHub.className='role-hub student-hub';
-  studentHub.innerHTML=`<div class="role-hub-head"><div><div class="eyebrow">MY LEARNING SPACE</div><h2>我的英语学习</h2><p>每天选择一个任务，逐步积累自己的学习记录。</p></div><span class="pill">个人空间</span></div><div class="role-shortcuts"></div><details class="personal-settings"><summary>我的学习设置</summary><form><label>昵称<input name="name" maxlength="60" placeholder="我的学习"></label><label>学习方向<input name="desc" maxlength="100" placeholder="例如 高三高考英语"></label><label>当前词汇量<input name="words" maxlength="50" placeholder="例如 1500–2000"></label><label>阶段目标<input name="target" maxlength="50" placeholder="例如 90/150"></label><button type="submit" class="btn">保存设置</button><span role="status"></span></form></details>`;
+  studentHub.innerHTML=`<div class="role-hub-head"><div><h2>英语学习</h2></div></div><div class="role-shortcuts"></div><details class="personal-settings"><summary>我的学习设置</summary><form><label>昵称<input name="name" maxlength="60" placeholder="我的学习"></label><label>学习方向<input name="desc" maxlength="100" placeholder="例如 高三高考英语"></label><label>当前词汇量<input name="words" maxlength="50" placeholder="例如 1500–2000"></label><label>阶段目标<input name="target" maxlength="50" placeholder="例如 90/150"></label><button type="submit" class="btn">保存设置</button><span role="status"></span></form></details>`;
   const shortcuts=studentHub.querySelector('.role-shortcuts');
-  shortcuts.append(makeShortcut('主题词汇','按话题巩固高中词汇',()=>{navClick('context-lab')();const topic=document.querySelector('[data-ctx="topic"]');topic?.click()}),makeShortcut('专项自测','多题型验证词汇掌握',()=>$('#testStage')?.scrollIntoView({behavior:'smooth'})),makeShortcut('学科课程','经济、政治、历史与数学',navClick('subjects')),makeShortcut('个人词汇库','复习已积累的单词',()=>$('#bankList')?.scrollIntoView({behavior:'smooth'})));
+  shortcuts.append(makeShortcut('词汇语境','在阅读中辨析词义与用法',navClick('context-lab')),makeShortcut('主题词汇','按话题巩固高中词汇',()=>{navClick('context-lab')();const topic=document.querySelector('[data-ctx="topic"]');topic?.click()}),makeShortcut('专项自测','多题型验证词汇掌握',()=>$('#testStage')?.scrollIntoView({behavior:'smooth'})),makeShortcut('个人词汇库','复习已积累的单词',()=>$('#bankList')?.scrollIntoView({behavior:'smooth'})));
+  $('#student').prepend(studentHub);
+  if(role!=='student')studentHub.querySelector('.personal-settings').remove();
   if(role==='student'){
-    $('#student').prepend(studentHub);
     const profile=window.PathlessStudents.byId('self'),form=studentHub.querySelector('form');
     if(profile){for(const k of ['name','desc','words','target'])form.elements[k].value=profile[k]||'';
       form.onsubmit=e=>{e.preventDefault();for(const k of ['name','desc','words','target'])profile[k]=form.elements[k].value.trim();if(!profile.name)profile.name='我的学习';window.PathlessStorage.setItem('pathless-students-v1',JSON.stringify([profile]));form.querySelector('[role="status"]').textContent='已保存';document.dispatchEvent(new CustomEvent('pathless-students-change',{detail:{id:'self'}}))};
@@ -53,7 +60,7 @@
     const allowed=role==='teacher'?[...studentPages,...teacherPages,'home','about']:[...studentPages,'home','about'];
     const page=location.hash.slice(1);
     const target=allowed.includes(page)&&$('#'+page)?page:role==='teacher'?'teacher':'student';
-    const button=nav.querySelector('[data-page="'+target+'"]');
+    const button=pageButtons.get(target);
     if(button)button.click();else baseGo(target);
   }
 })();
