@@ -33,10 +33,18 @@
     const senseSections=Object.entries(pos).map(([key,label])=>{const rows=d.s.filter(s=>s[0]===key);return rows.length?'<details><summary>'+label+' · '+rows.length+' 个义项</summary><ol>'+rows.map(reference).join('')+'</ol></details>':''}).join('');
     const published=d.q.map(([line,id,title])=>quote(line)+'<a href="https://www.gutenberg.org/ebooks/'+Number(id)+'" target="_blank" rel="noopener">'+esc(title)+'</a>').join('');
     const parallel=(d.b||[]).map(([line,zh,credit])=>{const id=credit.match(/#(\d+)/)?.[1];return quote(line)+'<p>'+esc(zh)+'</p><small><a href="https://tatoeba.org/en/sentences/show/'+id+'" target="_blank" rel="noopener">'+esc(credit)+'</a></small>'}).join('');
-    const guide=d.g?'<div class="lex-guide"><p lang="en">'+esc(d.g[0])+'</p><p>'+esc(d.g[1])+'</p><p>'+esc(d.g[2])+'</p></div>':'';
-    return '<header class="lex-title"><h2>'+esc(w)+'</h2><button type="button" data-pronounce="'+esc(w)+'">听发音</button></header>'+(d.i?'<p class="lex-ipa">美式 '+esc(d.i)+'</p>':'')+guide+
-      section('课程中的用法',teaching(d.t))+section('词形变化',d.f.map(([k,v])=>'<span class="lex-form">'+form[k]+' <b>'+esc(v)+'</b></span>').join(''))+
-      section('搭配与辨析',d.usage?'<p>'+esc(d.usage[0])+'</p>'+quote(d.usage[1]):'')+section('按词性查义',senseSections)+section('双语语境',parallel)+section('书中用例',published)+recall(w,d)+
+    const guide=d.g?'<div class="lex-guide" lang="en"><p class="lex-lead">'+esc(d.g[0])+'</p><p>'+esc(d.g[1])+'</p></div>':'';
+    const forms=section('词形变化',d.f.map(([k,v])=>'<span class="lex-form">'+form[k]+' <b>'+esc(v)+'</b></span>').join(''));
+    const definitions=(d.definitions||[]).map(([part,meaning,zh,line,related])=>{
+      const forms=new Set([w,...d.f.map(([,value])=>value)]);
+      const example=line.split(/([A-Za-z]+)/).map(token=>forms.has(token.toLowerCase())?'<strong>'+esc(token)+'</strong>':esc(token)).join('');
+      const synonyms=related?'<div class="lex-rel"><small>近义词</small> '+related.split(', ').map(link).join(' ')+'</div>':'';
+      return '<li><span class="lex-pos">'+esc(part)+'</span> <b lang="en">'+esc(meaning)+'</b><p>'+esc(zh)+'</p><blockquote lang="en">'+example+'</blockquote>'+synonyms+'</li>';
+    }).join('');
+    const senses=definitions?section('常用义项','<ol class="lex-definitions">'+definitions+'</ol>'):'';
+    return '<header class="lex-title"><h2>'+esc(w)+'</h2><button type="button" data-pronounce="'+esc(w)+'">听发音</button></header>'+(d.i?'<p class="lex-ipa">美式 '+esc(d.i)+'</p>':'')+guide+senses+
+      section('课程中的用法',teaching(d.t))+forms+
+      section('搭配与辨析',d.usage?'<p>'+esc(d.usage[0])+'</p>'+quote(d.usage[1]):'')+section(definitions?'完整参考义项':'按词性查义',senseSections)+section('双语语境',parallel)+section('书中用例',published)+recall(w,d)+
       '<footer>课程释义来自 Pathless。参考释义与词汇关系来自 Princeton WordNet，中文对应词来自 Chinese Open WordNet。词形来自 ECDICT，美式音标来自 ipa-dict。 <a href="/lexicon-credits.json" target="_blank">资料署名与许可</a></footer>';
   }
   const dialog=document.createElement('dialog');dialog.className='lex-dialog';
