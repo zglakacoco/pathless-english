@@ -1,0 +1,28 @@
+/* Pathless UI refresh layer — loaded last so it can unify styles without rewriting each module. */
+
+/* Anchored pages and sections stop below the sticky header instead of under it. */
+html{scroll-padding-top:calc(var(--header-h,84px) + 12px)}
+
+/* One palette: navy for structure, teal for anything clickable, amber only for rewards (points, levels). */
+:root{
+  --navy:#14293d;--ink:#233c50;--muted:#5d7383;--teal:#087f75;--teal-dark:#066a62;--mint:#dff5eb;
+  --line:#dce7e9;--paper:#f4f8f9;--amber:#f2b84b;--amber-soft:#fff4dc;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+
+/* Serif is reserved for English words, examples and reading text; Chinese headings use the UI sans. */
+.daily-round h3,.round-recap h2,.round-recap .round-score,.review-card h3{font-family:var(--sans);letter-spacing:-.5px}
+
+/* Daily challenge panel: brand teal instead of a separate olive-green scheme. */
+.daily-round{background:#eef7f5;border-left-color:var(--teal);color:var(--navy)}
+.daily-round>p{color:var(--ink)}
+
+/* Economics Studio entry buttons follow the primary button style. */
+.econ-entry button{background:var(--teal);color:#fff}
+.econ-entry button:hover{background:var(--teal-dark)}
+
+/* Native selects match the other form controls. */
+select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:10px;padding:9px 36px 9px 12px;color:var(--ink);min-height:42px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23607687' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important}
+select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
