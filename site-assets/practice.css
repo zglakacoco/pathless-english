@@ -16,3 +16,19 @@
 .lex-definitions blockquote{font:italic 1.12rem/1.55 Georgia,serif;border:0;padding:0}
 .lex-dialog .lex-link{font:inherit;text-underline-offset:.16em}
 @media(max-width:480px){.lex-top{flex-wrap:wrap}.lex-top form{flex:1}.lex-title{flex-wrap:wrap}.lex-top label{flex-wrap:wrap}.lex-dialog article{padding:1rem}}
+
+.lex-dialog .lex-top{justify-content:flex-end;background:white;border-bottom:0;padding:.6rem 1rem 0;gap:.75rem}
+.lex-dialog .lex-top [hidden]{display:none!important}
+.lex-dialog .lex-top button,.lex-sound button{font:inherit;color:#205e4e;background:white;border:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;padding:.4rem}
+.lex-dialog article{padding:0 clamp(1.1rem,5vw,3.4rem) 2rem}
+.lex-dialog .lex-title{position:static;display:block;background:none;padding:0;border:0;box-shadow:none}
+.lex-dialog .lex-title h2{font:600 clamp(3rem,8vw,4.7rem)/1.05 Georgia,serif;color:#144b3c}
+.lex-sound{display:flex;align-items:center;gap:.7rem;margin-top:.6rem;color:#446259}
+.lex-dialog .lex-variants{font-size:.95rem;color:#51665c;margin:.25rem 0}
+.lex-dialog .lex-guide em{font-style:italic;color:#154e3d}
+.lex-definitions .lex-fold{margin-top:.35rem}
+.lex-fold>summary{color:#24624e;text-underline-offset:.2em}
+.lex-dialog article>.lex-fold{border-top:1px solid #dae5dc;padding:.6rem 0}
+.lex-choices{display:grid;gap:.5rem;margin:.6rem 0}
+.lex-choices button{background:white;border:1px solid #afc6b8;color:#244637;border-radius:.4rem;padding:.65rem;text-align:left;font:inherit}
+.lex-dialog .lex-result{color:#245b43}
