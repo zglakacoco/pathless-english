@@ -3,7 +3,7 @@
   const root=document.documentElement;
   const header=document.querySelector('header');
   if(!header)return;
-  const sync=()=>root.style.setProperty('--header-h',Math.ceil(header.getBoundingClientRect().height)+'px');
+  const sync=()=>{const pinned=/sticky|fixed/.test(getComputedStyle(header).position);root.style.setProperty('--header-h',(pinned?Math.ceil(header.getBoundingClientRect().height):0)+'px')};
   sync();
   if('ResizeObserver' in window)new ResizeObserver(sync).observe(header);
   else window.addEventListener('resize',sync);
@@ -68,4 +68,94 @@
     how.after(edu);
   }
   [method,compare,programs,educator].forEach(n=>n&&n.classList.add('ur-retired'));
+})();
+
+// English learning: a word search at the top, one vocabulary-lab entry, quieter empty stats.
+(()=>{
+  const page=document.getElementById('student');
+  const hub=page?.querySelector('.student-hub');
+  if(!hub||hub.dataset.refreshed)return;
+  hub.dataset.refreshed='1';
+
+  // Word search with suggestions from the learner lexicon index.
+  const search=document.createElement('form');
+  search.className='ur-search';search.setAttribute('role','search');
+  search.innerHTML='<label class="ur-search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="查一个词，例如 consider" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="查词" lang="en"></label><button class="btn" type="submit">查词</button><ul class="ur-suggest" role="listbox" hidden></ul>';
+  const input=search.querySelector('input'),list=search.querySelector('.ur-suggest');
+  let words=null;
+  const loadWords=()=>words||(words=fetch('/lexicon-index.json').then(r=>r.ok?r.json():[]).catch(()=>[]));
+  const openWord=w=>{w=(w||'').trim();if(!w)return;list.hidden=true;window.PathlessLexicon?.open(w)};
+  input.addEventListener('focus',loadWords,{once:true});
+  input.addEventListener('input',async()=>{
+    const q=input.value.trim().toLowerCase();
+    if(!q){list.hidden=true;return}
+    const all=await loadWords();
+    const starts=all.filter(w=>w.startsWith(q)).slice(0,6);
+    list.replaceChildren(...starts.map(w=>{const li=document.createElement('li');li.setAttribute('role','option');li.lang='en';li.textContent=w;li.onmousedown=e=>{e.preventDefault();input.value=w;openWord(w)};return li}));
+    list.hidden=!starts.length;
+  });
+  input.addEventListener('blur',()=>setTimeout(()=>list.hidden=true,120));
+  search.onsubmit=async e=>{e.preventDefault();const q=input.value.trim().toLowerCase();const all=await loadWords();openWord(all.includes(q)?q:(all.find(w=>w.startsWith(q))||q))};
+  hub.querySelector('.role-hub-head')?.after(search);
+
+  // Daily word: keep it, but as a slim line under the search instead of a separate card.
+  const dailyWord=page.querySelector('.lex-discovery')?.parentElement;
+  if(dailyWord&&dailyWord!==page){dailyWord.classList.add('ur-daily-word');search.after(dailyWord)}
+
+  // One vocabulary-lab entry: the training camp becomes a shortcut tile; the dark banner goes.
+  const camp=page.querySelector('.vocab-shortcut');
+  const campButton=camp?.querySelector('button');
+  const shortcuts=hub.querySelector('.role-shortcuts');
+  if(camp&&campButton&&shortcuts){
+    const tile=document.createElement('button');tile.type='button';tile.className='role-shortcut';
+    tile.innerHTML='<strong>词汇训练营</strong><span>语境、释义、拼写与听力</span>';
+    tile.onclick=()=>campButton.click();
+    shortcuts.prepend(tile);
+    camp.classList.add('ur-retired');
+  }
+  page.querySelector('.practice-banner')?.classList.add('ur-retired');
+
+  // Stats: hide until there is something to show.
+  const kpis=page.querySelector('.practice-kpis');
+  if(kpis){
+    const update=()=>{const first=kpis.querySelector('strong,b,.kpi-value,h3');const n=parseInt((kpis.innerText.match(/\d+/)||['0'])[0],10);kpis.classList.toggle('ur-empty',!n)};
+    update();new MutationObserver(update).observe(kpis,{subtree:true,childList:true,characterData:true});
+  }
+})();
+
+// Answering: after a choice, bring the explanation into view and mark score changes.
+(()=>{
+  let lastTap=0;
+  document.addEventListener('pointerdown',()=>{lastTap=Date.now()},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')lastTap=Date.now()},true);
+  const feedbackSel='.ctx-feedback,.v-feedback,.subject-feedback,.ec-feedback,.practice-explainer,#quiz .feedback';
+  const seen=new WeakSet();
+  const reveal=el=>{
+    if(Date.now()-lastTap>1500||!el.offsetHeight||!el.textContent.trim())return;
+    const r=el.getBoundingClientRect();
+    if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+    el.classList.remove('ur-pop');void el.offsetWidth;el.classList.add('ur-pop');
+  };
+  new MutationObserver(muts=>{
+    for(const m of muts){
+      const t=m.target.nodeType===1?m.target:m.target.parentElement;
+      const fb=t?.closest?.(feedbackSel)||(t?.querySelector?.(feedbackSel));
+      if(fb)requestAnimationFrame(()=>reveal(fb));
+      const rank=t?.closest?.('.daily-rank')||t?.querySelector?.('.daily-rank');
+      if(rank&&!seen.has(rank)){seen.add(rank);if(Date.now()-lastTap<4000){rank.classList.add('ur-pop')}}
+    }
+  }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});
+})();
+
+// English-only eyebrow labels add little for students: drop them, keep the Chinese half of mixed ones.
+(()=>{
+  const tidy=root=>root.querySelectorAll('.eyebrow').forEach(e=>{
+    if(e.dataset.urTidy)return;e.dataset.urTidy='1';
+    const text=e.textContent.trim();
+    if(!/[\u4e00-\u9fff]/.test(text)){e.classList.add('ur-hidden');return}
+    const zh=text.split(/\s*·\s*/).filter(p=>/[\u4e00-\u9fff]/.test(p)).join(' · ');
+    if(zh&&zh!==text)e.textContent=zh;
+  });
+  tidy(document);
+  new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>n.nodeType===1&&tidy(n)))).observe(document.body,{childList:true,subtree:true});
 })();
