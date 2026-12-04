@@ -1,0 +1,113 @@
+/* Pathless visual polish: brings the site in line with the promo video —
+   dotted paper background with a soft teal glow, light hero blocks, one card style,
+   Lora for English headwords, and calm motion (reveal on scroll, hover lift, answer feedback).
+   Every animation is switched off under prefers-reduced-motion. */
+
+:root{
+  --pm-radius:22px;
+  --pm-radius-sm:14px;
+  --pm-shadow:0 1px 2px rgba(20,41,61,.04),0 10px 28px rgba(20,41,61,.06);
+  --pm-shadow-hover:0 2px 4px rgba(20,41,61,.05),0 18px 40px rgba(20,41,61,.10);
+  --pm-ease:cubic-bezier(.22,1,.36,1);
+  --pm-word:Lora,Georgia,"Times New Roman",serif;
+}
+
+/* ---------- background ---------- */
+body{background:var(--paper,#f4f8f9)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 600px at 18% -10%,rgba(8,127,117,.09),transparent 60%),
+    radial-gradient(700px 520px at 100% 10%,rgba(242,184,75,.07),transparent 60%),
+    radial-gradient(#d3e1df 1px,transparent 1px) 0 0/28px 28px;
+  opacity:.9}
+header{background:rgba(255,255,255,.82)!important;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+
+/* ---------- light hero blocks (the video is light and airy) ---------- */
+#home .hero.ur-hero,#subjects .subject-hero{
+  background:linear-gradient(135deg,#ffffff 0%,#f1faf7 55%,#e6f5f0 100%)!important;
+  color:var(--navy,#14293d)!important;border:1px solid var(--line,#dce7e9);box-shadow:var(--pm-shadow);position:relative;overflow:hidden}
+#home .hero.ur-hero::after,#subjects .subject-hero::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(8,127,117,.14),transparent 65%);pointer-events:none}
+#home .hero.ur-hero h1,#home .hero.ur-hero h2,#subjects .subject-hero h1,#subjects .subject-hero h2{color:var(--navy,#14293d)!important}
+#home .hero.ur-hero p,#home .hero.ur-hero small,#home .hero.ur-hero .muted,#subjects .subject-hero p,#subjects .subject-hero label{color:var(--ink,#3d5566)!important}
+#home .hero.ur-hero .entry-metrics b,#home .hero.ur-hero strong{color:var(--teal,#087f75)!important}
+#home .hero.ur-hero .btn:not(.secondary){background:var(--teal,#087f75)!important;color:#fff!important}
+#home .hero.ur-hero .entry-card{background:#fff!important;border:1px solid var(--line,#dce7e9)!important;box-shadow:var(--pm-shadow)}
+#home .hero.ur-hero .entry-card.teacher-entry{background:#f7f9fc!important}
+#subjects .subject-hero .eyebrow{color:var(--teal,#087f75)!important}
+#subjects .subject-hero select{border:1px solid var(--line,#dce7e9)}
+
+/* ---------- one card style ---------- */
+.card,section.ur-demo,section.ur-how,section.ur-educator,.role-hub,.econ-entry,.subject-card,.practice-kpis>div,.role-shortcut,.daily-round,.entry-card,#student>.card,#subjects .card{
+  border-radius:var(--pm-radius)!important}
+.card,section.ur-demo,section.ur-how,section.ur-educator,.role-hub,.econ-entry{box-shadow:var(--pm-shadow);border-color:var(--line,#dce7e9)}
+.role-shortcut,.subject-card,.entry-card,.ur-steps>*{transition:transform .35s var(--pm-ease),box-shadow .35s var(--pm-ease),border-color .2s}
+@media (hover:hover){
+  .role-shortcut:hover,.subject-card:hover,.entry-card:hover,.ur-steps>*:hover{transform:translateY(-3px);box-shadow:var(--pm-shadow-hover);border-color:rgba(8,127,117,.35)}
+}
+
+/* ---------- buttons ---------- */
+.btn{border-radius:var(--pm-radius-sm)!important;transition:transform .2s var(--pm-ease),box-shadow .2s var(--pm-ease),background-color .2s}
+.btn:not(.secondary):not(:disabled){box-shadow:0 6px 16px rgba(8,127,117,.20)}
+@media (hover:hover){.btn:not(:disabled):hover{transform:translateY(-1px)}.btn:not(.secondary):not(:disabled):hover{box-shadow:0 10px 22px rgba(8,127,117,.26)}}
+.btn:not(:disabled):active{transform:scale(.97)}
+
+/* ---------- search: focus glow like the video ---------- */
+.ur-search-box{transition:box-shadow .25s var(--pm-ease),border-color .2s}
+.ur-search-box:focus-within{border-color:var(--teal,#087f75)!important;box-shadow:0 0 0 4px rgba(8,127,117,.12),0 14px 34px rgba(8,127,117,.12)}
+.ur-search-box input{font-family:Inter,system-ui,sans-serif}
+
+/* ---------- English headwords in Lora ---------- */
+.ur-daily-word strong,.ur-daily-word .word,.daily-round p,.lex-dialog .lex-title h2,.word-review h3{font-family:var(--pm-word)!important}
+
+/* ---------- answer options: smooth states, shake on wrong, pop on right ---------- */
+.option,.ctx-option,.v-option,.ec-options button,.subject-option-list button,.lex-choices button{
+  border-radius:var(--pm-radius-sm)!important;transition:background-color .25s,border-color .25s,transform .25s var(--pm-ease),box-shadow .25s}
+@media (hover:hover){.option:not(:disabled):hover,.ctx-option:not(:disabled):hover,.v-option:not(:disabled):hover{transform:translateX(3px);border-color:rgba(8,127,117,.45)}}
+.option.wrong,.ctx-option.wrong,.v-option.wrong,.ec-options .wrong,.subject-option-list .wrong{animation:pm-shake .42s var(--pm-ease)}
+.option.correct,.ctx-option.correct,.v-option.correct,.ec-options .correct,.subject-option-list .correct{animation:pm-pop .45s var(--pm-ease)}
+@keyframes pm-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes pm-pop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.practice-explainer,.ctx-feedback,.v-feedback,.subject-feedback,.ec-feedback,.word-review{animation:pm-slide .45s var(--pm-ease) both}
+@keyframes pm-slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.practice-progress i{transition:width .5s var(--pm-ease)}
+
+/* ---------- dictionary dialog: the word card from the video ---------- */
+.lex-dialog{border:1px solid var(--line,#dce7e9)!important;border-radius:26px!important;box-shadow:0 30px 80px rgba(20,41,61,.25)}
+.lex-dialog[open]{animation:pm-dialog .38s var(--pm-ease)}
+.lex-dialog::backdrop{background:rgba(20,41,61,.42)!important;backdrop-filter:blur(4px)}
+@keyframes pm-dialog{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.lex-dialog .lex-top{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.9)!important;backdrop-filter:blur(8px);padding:.75rem 1rem!important}
+.lex-dialog .lex-top>button{text-decoration:none!important;border:1px solid var(--line,#dce7e9)!important;border-radius:999px!important;padding:.38rem .95rem!important;font-weight:600;color:var(--teal,#087f75)!important;background:#fff!important;box-shadow:none!important}
+.lex-dialog .lex-top>button:hover{border-color:var(--teal,#087f75)!important}
+.lex-dialog .lex-top>button:focus{outline:none}
+.lex-dialog .lex-top>button:focus-visible{outline:2px solid var(--teal,#087f75);outline-offset:2px}
+.lex-dialog .lex-title h2{color:var(--navy,#14293d)!important;font-weight:600!important;letter-spacing:-.01em}
+.lex-dialog .lex-guide{font-family:var(--pm-word);border-left:4px solid var(--amber,#f2b84b);padding-left:1.1rem!important}
+.lex-dialog blockquote{border-left-color:var(--amber,#f2b84b)!important;font-family:var(--pm-word)}
+.lex-dialog .lex-sense>small:first-child,.lex-dialog li small.pos,.lex-dialog .lex-pos{background:var(--teal,#087f75);color:#fff!important;border-radius:7px;padding:1px 8px;font-weight:600;font-size:.78rem}
+.lex-dialog [data-pronounce]{border:1px solid var(--line,#dce7e9)!important;border-radius:999px!important;padding:.25rem .8rem!important;text-decoration:none!important;background:#fff;color:var(--teal,#087f75)!important;font-weight:600}
+.lex-dialog [data-pronounce]::before{content:"🔊 "}
+
+/* ---------- reveal on scroll ---------- */
+.pm-reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--pm-ease),transform .7s var(--pm-ease);transition-delay:var(--pm-d,0s)}
+.pm-reveal.pm-in{opacity:1;transform:none}
+
+/* ---------- mobile ---------- */
+@media (max-width:600px){
+  :root{--pm-radius:18px}
+  body::before{background:
+    radial-gradient(500px 400px at 10% -10%,rgba(8,127,117,.10),transparent 60%),
+    radial-gradient(#d3e1df 1px,transparent 1px) 0 0/24px 24px}
+  .btn,.option,.ctx-option,.v-option,.role-shortcut{min-height:46px}
+  .lex-dialog{width:100vw!important;max-width:100vw!important;max-height:92vh!important;margin:auto 0 0!important;border-radius:24px 24px 0 0!important}
+  .lex-dialog[open]{animation:pm-sheet .4s var(--pm-ease)}
+  @keyframes pm-sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  main{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pm-reveal{opacity:1!important;transform:none!important}
+}
+#home .hero.ur-hero .entry-metrics span,#home .hero.ur-hero .entry-metrics small{color:var(--muted,#607687)!important}
