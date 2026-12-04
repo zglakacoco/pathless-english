@@ -36,7 +36,7 @@
     const h2=demo.querySelector('.demo-text h2');if(h2)h2.innerHTML='第一次来？<br>1 分钟看懂怎么用。';
     const p=demo.querySelector('.demo-text p');if(p)p.textContent='从选择身份、查词、做题、看解析，到老师备课，一遍走完。';
     const steps=demo.querySelector('.demo-text ol');if(steps)steps.innerHTML='<li>选择学生或老师入口</li><li>顶部查词，读导读和义项</li><li>换着题型自测，答完看解析</li><li>老师查看档案、准备下一课</li>';
-    const note=demo.querySelector('.demo-note');if(note)note.textContent='中文字幕 · 真实界面 · 示例数据';
+    const note=demo.querySelector('.demo-note');if(note)note.textContent='英文配音 · 中英字幕 · 真实界面 · 示例数据';
     const cap=demo.querySelector('.demo-caption span');if(cap)cap.textContent='Pathless English · 1 分钟功能导览';
   }
 
@@ -86,7 +86,7 @@
   search.innerHTML='<label class="ur-search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="查一个词，例如 consider" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="查词" lang="en"></label><button class="btn" type="submit">查词</button><ul class="ur-suggest" role="listbox" hidden></ul>';
   const input=search.querySelector('input'),list=search.querySelector('.ur-suggest');
   let words=null;
-  const loadWords=()=>words||(words=fetch('/lexicon-index.json').then(r=>r.ok?r.json():[]).catch(()=>[]));
+  const loadWords=()=>words||(words=fetch('/lexicon-index.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{const seen=new Set(a);for(const r of window.PathlessOfflineDictionary||[])if(/^[a-z][a-z' -]*$/.test(r[0])&&!seen.has(r[0])){seen.add(r[0]);a.push(r[0])}return a}));
   const openWord=w=>{w=(w||'').trim();if(!w)return;list.hidden=true;window.PathlessLexicon?.open(w)};
   input.addEventListener('focus',loadWords,{once:true});
   input.addEventListener('input',async()=>{
@@ -135,8 +135,17 @@
   const seen=new WeakSet();
   const reveal=el=>{
     if(Date.now()-lastTap>1500||!el.offsetHeight||!el.textContent.trim())return;
-    const r=el.getBoundingClientRect();
-    if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+    // Tidy doubled punctuation such as "答案。。" or "magazine.。".
+    for(const n of el.childNodes)if(n.nodeType===3&&/[。.！？!?]。/.test(n.data))n.data=n.data.replace(/([。.！？!?])。/g,'$1');
+    // Bring the feedback AND the following next button into view, so students can tap 下一题 without scrolling.
+    const scope=el.closest('#testStage,.v-quiz,.ctx-card,.daily-round,.subject-quiz,.ec-quiz,#quiz')||el.parentElement;
+    const next=[...scope.querySelectorAll('button')].find(b=>!b.hidden&&b.offsetHeight&&/下一题|查看本轮|下一步|继续/.test(b.textContent)&&(el.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING));
+    const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h'))||0;
+    const r=el.getBoundingClientRect(),bottom=Math.max(r.bottom,next?next.getBoundingClientRect().bottom:0);
+    let dy=0;
+    if(bottom>innerHeight-12)dy=bottom-innerHeight+16;
+    if(r.top-dy<top+8)dy=r.top-top-8;
+    if(Math.abs(dy)>4)scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     el.classList.remove('ur-pop');void el.offsetWidth;el.classList.add('ur-pop');
   };
   new MutationObserver(muts=>{
@@ -182,4 +191,30 @@
   mark();
   const main=document.querySelector('main');
   if(main)new MutationObserver(mark).observe(main,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+
+// 英语学习: label the secondary practice tiles so the 3-question challenge reads as the default path.
+(()=>{
+  const put=()=>{const g=document.querySelector('#student .role-shortcuts');if(!g||g.previousElementSibling?.classList.contains('ur-more-label'))return!!g;const l=document.createElement('p');l.className='ur-more-label';l.textContent='想换个练法？训练营练拼写和听力，专项自测按题型逐个验证，词汇库复习学过的词。';g.before(l);return true};
+  if(!put()){const mo=new MutationObserver(()=>{if(put())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}
+})();
+
+// First visit with no vocabulary size yet: open 我的学习设置 and say why, so題目 can match the student's level.
+(()=>{
+  const go=()=>{const d=document.querySelector('#student .personal-settings');if(!d)return false;const f=d.querySelector('input[name="words"]');if(!f||f.value.trim()||d.dataset.urHint)return true;
+    d.dataset.urHint='1';d.open=true;const p=document.createElement('p');p.className='ur-settings-hint';p.textContent='第一次来？先填一下「当前词汇量」（不确定就写大概，比如 1500），题目会更贴合你的水平。';d.querySelector('form').before(p);
+    d.querySelector('form').addEventListener('submit',()=>{if(f.value.trim())p.remove()});return true};
+  if(!go()){const mo=new MutationObserver(()=>{if(go())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}
+})();
+// 英语学习: once the word search scrolls out of view, show a small 查词 button in the header (opens the dictionary search).
+(()=>{
+  const header=document.querySelector('header');if(!header)return;
+  const btn=document.createElement('button');btn.type='button';btn.className='ur-head-search';btn.hidden=true;btn.innerHTML='<span aria-hidden="true">⌕</span> 查词';btn.setAttribute('aria-label','查词');
+  btn.onclick=()=>window.PathlessLexicon?.open('');
+  const nav=header.querySelector('nav');(nav||header).before(btn);
+  let visible=true;
+  const update=()=>{const box=document.querySelector('#student .ur-search');btn.hidden=!(box&&box.offsetParent&&!visible)};
+  const watch=()=>{const box=document.querySelector('#student .ur-search');if(!box)return false;new IntersectionObserver(([e])=>{visible=e.isIntersecting;update()},{rootMargin:'-'+(Math.ceil(header.getBoundingClientRect().height)||0)+'px 0px 0px 0px'}).observe(box);return true};
+  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}
+  addEventListener('hashchange',()=>setTimeout(update,50));document.addEventListener('click',()=>setTimeout(update,60));
 })();
