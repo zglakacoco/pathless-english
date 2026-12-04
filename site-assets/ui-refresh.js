@@ -135,8 +135,17 @@
   const seen=new WeakSet();
   const reveal=el=>{
     if(Date.now()-lastTap>1500||!el.offsetHeight||!el.textContent.trim())return;
-    const r=el.getBoundingClientRect();
-    if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+    // Tidy doubled punctuation such as "答案。。" or "magazine.。".
+    for(const n of el.childNodes)if(n.nodeType===3&&/[。.！？!?]。/.test(n.data))n.data=n.data.replace(/([。.！？!?])。/g,'$1');
+    // Bring the feedback AND the following next button into view, so students can tap 下一题 without scrolling.
+    const scope=el.closest('#testStage,.v-quiz,.ctx-card,.daily-round,.subject-quiz,.ec-quiz,#quiz')||el.parentElement;
+    const next=[...scope.querySelectorAll('button')].find(b=>!b.hidden&&b.offsetHeight&&/下一题|查看本轮|下一步|继续/.test(b.textContent)&&(el.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING));
+    const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h'))||0;
+    const r=el.getBoundingClientRect(),bottom=Math.max(r.bottom,next?next.getBoundingClientRect().bottom:0);
+    let dy=0;
+    if(bottom>innerHeight-12)dy=bottom-innerHeight+16;
+    if(r.top-dy<top+8)dy=r.top-top-8;
+    if(Math.abs(dy)>4)scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     el.classList.remove('ur-pop');void el.offsetWidth;el.classList.add('ur-pop');
   };
   new MutationObserver(muts=>{
@@ -182,4 +191,10 @@
   mark();
   const main=document.querySelector('main');
   if(main)new MutationObserver(mark).observe(main,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+
+// 英语学习: label the secondary practice tiles so the 3-question challenge reads as the default path.
+(()=>{
+  const put=()=>{const g=document.querySelector('#student .role-shortcuts');if(!g||g.previousElementSibling?.classList.contains('ur-more-label'))return!!g;const l=document.createElement('p');l.className='ur-more-label';l.textContent='想换个练法？训练营练拼写和听力，专项自测按题型逐个验证，词汇库复习学过的词。';g.before(l);return true};
+  if(!put()){const mo=new MutationObserver(()=>{if(put())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}
 })();

@@ -148,3 +148,13 @@ select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
   #subjects .subject-kpis .card strong,#subjects .subject-kpis .card b,#subjects .subject-kpis .card h3{font-size:22px}
   #subjects .econ-entry .ec-tools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 }
+
+/* Example-sentence attribution in the lexicon dialog: a quiet source line, set apart from the next example. */
+dialog small > a[href*="tatoeba.org"]{display:block;margin:2px 0 16px;color:var(--muted,#6b7a86);font-size:11px;text-decoration:none;opacity:.85}
+dialog small > a[href*="tatoeba.org"]:hover{text-decoration:underline}
+.word-review-more{margin:8px 0}
+.word-review-more summary{cursor:pointer;font-weight:600;font-size:14px}
+
+/* 英语学习: keep the main challenge prominent but shorter, so the other practice routes sit higher on laptop screens. */
+@media (min-width:821px){#student .daily-round{padding:28px 36px}#student .daily-round h3{font-size:36px}}
+.ur-more-label{margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--muted,#6b7a86)}
