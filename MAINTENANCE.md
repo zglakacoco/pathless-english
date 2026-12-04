@@ -1,5 +1,12 @@
 # Maintenance log
 
+## 2026-12-04 — Reading-case stem fixes (infer / concede)
+
+- `reading-cases.js`, infer （知识迁移）: the old stem asked students to spot "an inference from indirect evidence" without ever showing the word. Rewritten so the passage first uses inferred in a warm-engine scene, then asks which other sentence shows someone working something out from a clue; options and per-option feedback rewritten to match (observation / hearsay / instruction as distractors).
+- `reading-cases.js`, concede （近义替换）: question "Which verb preserves her position?" replaced with "Which word is closest in meaning to [conceded] here?"; options and feedback unchanged. The word stays at band 3 (senior level).
+- `skill-bank.js`: the infer evidence prompt "What indirect evidence supports the conclusion?" replaced with "Which clue helps you work out what happened?" — same fix direction, avoids the inference/indirect-evidence terminology for junior students.
+- Source: Grok's student-perspective walkthrough of the published preview (2026-12-04). Verified: `node --check`, `scripts/build.mjs`, full `scripts/test.mjs` pass.
+
 ## 2026-12-04 — Offline dictionary expansion (+2,557 entries, on 7f11e6c)
 
 - Expanded `site-assets/dictionary-core.js` from 166 to 2,723 entries. All 2,557 additions are headwords verified absent from both the merged word-tools lexicon and the learner-lexicon index (2,938 entries) on main 7f11e6c, so every addition is newly searchable.

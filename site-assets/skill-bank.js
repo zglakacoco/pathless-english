@@ -44,7 +44,7 @@ window.PathlessBuildSkillBank = function (basic) {
   const evidencePrompt = {
     borrow:'Which clue signals that the ruler will be returned?',
     distinguish:'Which detail actually allows the speaker to tell the twins apart?',
-    infer:'What indirect evidence supports the conclusion?',
+    infer:'Which clue helps you work out what happened?',
     preserve:'Which words identify the purpose of keeping the letters?',
     attribute:'Which words identify the proposed cause?',
     eligible:'Which words state the entry condition?',
