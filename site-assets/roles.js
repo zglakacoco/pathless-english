@@ -70,5 +70,7 @@
     const target=allowed.includes(page)&&$('#'+page)?page:role==='teacher'?'teacher':'student';
     const button=pageButtons.get(target);
     if(button)button.click();else baseGo(target);
+    const drill=new URLSearchParams(location.search).get('drill');
+    if(drill)window.PathlessDailyRound.practice(drill);
   }
 })();

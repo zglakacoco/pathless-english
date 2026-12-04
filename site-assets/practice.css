@@ -32,3 +32,5 @@
 .lex-choices{display:grid;gap:.5rem;margin:.6rem 0}
 .lex-choices button{background:white;border:1px solid #afc6b8;color:#244637;border-radius:.4rem;padding:.65rem;text-align:left;font:inherit}
 .lex-dialog .lex-result{color:#245b43}
+
+.lex-dialog .lex-standalone{font:normal clamp(1.2rem,3vw,1.55rem)/1.55 Georgia,serif;color:#173e32}.lex-credit{display:block;margin:.55rem 0 1rem}.lex-credit a{color:#24624e;text-underline-offset:.15em}
