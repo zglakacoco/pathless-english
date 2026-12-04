@@ -618,6 +618,8 @@ window.PathlessEditorial = {
       const data=/^[a-z]/.test(w)?await load(shard):{};
       if(token!==serial)return;
       if(Object.hasOwn(data,w)){article.innerHTML=body(w,data[w]);const target=senseId&&[...article.querySelectorAll('[data-sense]')].find(el=>el.dataset.sense===senseId);if(target){target.querySelector('details').open=true;target.focus()}return}
+      const core=(window.PathlessOfflineDictionary||[]).filter(r=>r[0]===w);
+      if(core.length){article.innerHTML='<h2>'+esc(w)+'</h2><button data-pronounce="'+esc(w)+'">听发音</button>'+teaching(core.map(([,def,zh,pos])=>[def,zh,pos]))+'<footer>Pathless 内置词典</footer>';return}
       const raw=await window.PathlessReferenceLookup?.(w);if(token!==serial)return;
       if(raw?.entry){const e=raw.entry;article.innerHTML='<h2>'+esc(w)+'</h2><button data-pronounce="'+esc(w)+'">听发音</button><p>'+esc(e.phonetic)+'</p>'+teaching(e.senses.map(s=>[s.definition,s.meaning,s.pos,s.example]))+'<footer><a href="https://en.wiktionary.org/wiki/'+encodeURIComponent(w)+'">Wiktionary</a> · FreeDictionaryAPI · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>';return}
       article.textContent=raw?.missing?'暂未收录该词。可以尝试词根或另一种拼写。':'暂时无法补充在线词条。请稍后重试。';
