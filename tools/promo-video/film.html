@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--paper:#f5f8f7;--ink:#14293d;--ink2:#3d5566;--muted:#7a8c97;--teal:#087f75;--teal2:#0aa596;--mint:#dff5eb;--line:#dce7e9;--amber:#f2b84b;--red:#d9534f;--redbg:#fde8e7;--greenbg:#e2f6ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--paper);font-family:Inter,"Noto Sans CJK SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:absolute;inset:0;overflow:hidden}
+.bgdot{position:absolute;inset:0;background-image:radial-gradient(#d4e2e0 1px,transparent 1px);background-size:28px 28px;opacity:.55}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(8,127,117,.10),rgba(8,127,117,0) 60%);left:190px;top:-90px}
+.scene{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.serif{font-family:Lora,Georgia,serif}
+.logo{width:96px;height:96px;border-radius:26px;background:var(--teal);color:#fff;font:700 56px/96px Inter;text-align:center;box-shadow:0 18px 40px rgba(8,127,117,.28)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(20,41,61,.10)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--mint);color:var(--teal);font-weight:600;font-size:15px}
+h1{font-weight:700;letter-spacing:-.02em}
+.word{display:inline-block;will-change:transform,opacity}
+/* subtitles */
+#sub{position:absolute;left:0;right:0;bottom:34px;text-align:center;pointer-events:none}
+#sub .box{display:inline-block;padding:9px 22px 10px;border-radius:14px;background:rgba(20,41,61,.82);color:#fff;backdrop-filter:blur(6px)}
+#sub .en{font:500 19px/1.35 Inter}
+#sub .zh{font:500 17px/1.4 "Noto Sans CJK SC";color:#cfe9e4;margin-top:2px}
+/* search */
+.search{width:640px;height:76px;border-radius:20px;background:#fff;border:2px solid var(--teal);display:flex;align-items:center;padding:0 22px;gap:14px;box-shadow:0 20px 50px rgba(8,127,117,.16)}
+.search .q{font:500 30px Inter;color:var(--ink);flex:1}
+.caret{display:inline-block;width:2px;height:32px;background:var(--teal);vertical-align:-6px;margin-left:2px}
+.btn{background:var(--teal);color:#fff;font:600 18px Inter;padding:12px 22px;border-radius:14px}
+.sugg{width:640px;margin-top:10px;padding:8px}
+.sugg div{padding:10px 16px;border-radius:12px;font:500 20px Inter;color:var(--ink2)}
+.sugg div b{color:var(--teal)}
+.sugg div.on{background:var(--mint);color:var(--ink)}
+/* word card */
+.wcard{width:760px;padding:36px 44px}
+.wcard .hw{font:600 64px/1 Lora;color:var(--ink)}
+.wcard .ipa{font:400 20px Inter;color:var(--muted);margin-left:14px}
+.sense{display:flex;gap:16px;align-items:baseline;margin-top:18px;padding:16px 20px;border-radius:16px;background:#f6faf9;border:1px solid var(--line)}
+.sense .pos{font:600 14px Inter;color:#fff;background:var(--teal);padding:3px 10px;border-radius:8px}
+.sense .def{font:500 22px Inter}
+.sense .zh{font:600 22px "Noto Sans CJK SC";color:var(--teal);margin-left:auto}
+.ex{margin-top:18px;padding-left:18px;border-left:4px solid var(--amber);font:400 23px/1.5 Lora;color:var(--ink2)}
+.ex mark{background:linear-gradient(transparent 55%,rgba(242,184,75,.55) 55%);color:var(--ink);font-weight:600}
+.chips{display:flex;gap:10px;margin-top:20px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);font:500 16px Inter;color:var(--ink2);background:#fff}
+/* question */
+.qcard{width:820px;padding:34px 40px}
+.qtag{font:600 15px "Noto Sans CJK SC";color:var(--teal);background:var(--mint);padding:5px 12px;border-radius:8px;display:inline-block}
+.qstem{font:600 30px/1.4 Inter;margin:18px 0 22px}
+.blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--ink);text-align:center;color:var(--teal)}
+.opt{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:16px;border:1.5px solid var(--line);margin-top:10px;font:500 22px Inter;background:#fff}
+.opt .l{width:32px;height:32px;border-radius:9px;background:#eef4f3;font:600 16px/32px Inter;text-align:center;color:var(--ink2)}
+.opt.bad{border-color:var(--red);background:var(--redbg)}
+.opt.good{border-color:var(--teal);background:var(--greenbg)}
+.explain{margin-top:16px;padding:14px 18px;border-radius:14px;background:#fff7e6;font:500 18px/1.5 "Noto Sans CJK SC";color:#6b4d12}
+.cursor{position:absolute;width:30px;height:30px;left:0;top:0;z-index:20}
+.ripple{position:absolute;width:60px;height:60px;border-radius:50%;border:3px solid var(--teal);opacity:0}
+/* flip */
+.flipwrap{perspective:1600px}
+.flip{position:relative;width:820px;height:400px;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;padding:34px 40px}
+.back{transform:rotateY(180deg)}
+.slots{display:flex;gap:12px;margin-top:26px;justify-content:center}
+.slot{width:62px;height:76px;border-radius:14px;border:2px solid var(--line);font:600 38px/72px Lora;text-align:center;color:var(--ink);background:#fff}
+.slot.f{border-color:var(--teal);background:var(--greenbg)}
+/* phone */
+.phone{width:300px;height:590px;border-radius:48px;background:#0f1d29;padding:14px;box-shadow:0 40px 80px rgba(20,41,61,.30)}
+.screen{width:100%;height:100%;border-radius:36px;background:var(--paper);overflow:hidden;position:relative;padding:54px 20px 20px}
+.notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:110px;height:28px;border-radius:16px;background:#0f1d29}
+.ph-h{font:700 26px "Noto Sans CJK SC"}
+.ph-s{display:flex;align-items:center;gap:8px;height:48px;border:1.5px solid var(--teal);border-radius:14px;background:#fff;padding:0 14px;margin-top:14px;font:500 17px Inter;color:var(--muted)}
+.ph-card{margin-top:14px;border-radius:18px;background:#eaf6f2;border-left:5px solid var(--teal);padding:16px}
+.ph-card h4{font:700 20px "Noto Sans CJK SC";margin:6px 0}
+.ph-btn{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;font:600 15px "Noto Sans CJK SC";padding:9px 14px;border-radius:12px}
+.ph-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ph-tiles div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font:600 15px "Noto Sans CJK SC"}
+.ph-tiles small{display:block;font:400 12px "Noto Sans CJK SC";color:var(--muted);margin-top:3px}
+.streak{font:700 46px Inter;color:var(--teal)}
+/* teacher */
+.tboard{width:980px;padding:30px 34px}
+.mx{display:grid;grid-template-columns:150px repeat(7,1fr);gap:7px;margin-top:18px}
+.mx .h{font:600 14px "Noto Sans CJK SC";color:var(--muted);text-align:center;align-self:end}
+.mx .n{font:600 16px "Noto Sans CJK SC";align-self:center}
+.mx .c{height:38px;border-radius:9px;background:#eef3f3}
+.rec{display:flex;gap:12px;margin-top:18px;align-items:center}
+/* marquee */
+.row{position:absolute;left:0;white-space:nowrap}
+.row span{display:inline-block;margin-right:14px;padding:14px 22px;border-radius:16px;background:#fff;border:1px solid var(--line);font:500 24px Lora;color:var(--ink2);box-shadow:0 8px 20px rgba(20,41,61,.05)}
+.row span.s{background:var(--teal);color:#fff;font:600 22px "Noto Sans CJK SC";border-color:var(--teal)}
+.big{font:700 54px/1.15 Inter;letter-spacing:-.02em;text-align:center}
+.big .t{color:var(--teal)}
+</style></head><body>
+<div class="stage">
+  <div class="bgdot"></div><div class="glow" id="glow"></div>
+
+  <!-- S0 intro -->
+  <section class="scene" id="s0">
+    <div class="center" style="text-align:center">
+      <div class="logo" id="s0logo" style="margin:0 auto">P</div>
+      <h1 id="s0t" style="font-size:58px;margin-top:26px">Pathless English</h1>
+      <div id="s0z" style="font:500 22px 'Noto Sans CJK SC';color:var(--muted);margin-top:8px;letter-spacing:.3em">无径英语</div>
+    </div>
+  </section>
+
+  <!-- S1 entrances -->
+  <section class="scene" id="s1">
+    <div class="center" style="width:1000px;text-align:center">
+      <div class="big" id="s1h" style="font-size:46px">One site, <span class="t">three doors.</span></div>
+      <div style="display:flex;gap:26px;justify-content:center;margin-top:44px">
+        <div class="card e" style="width:270px;padding:28px"><div style="font-size:44px">🎒</div><div style="font:700 26px 'Noto Sans CJK SC';margin-top:10px">学生</div><div style="color:var(--muted);font:500 17px Inter;margin-top:4px">Learn &amp; practice</div></div>
+        <div class="card e" style="width:270px;padding:28px"><div style="font-size:44px">🏠</div><div style="font:700 26px 'Noto Sans CJK SC';margin-top:10px">家长</div><div style="color:var(--muted);font:500 17px Inter;margin-top:4px">See the progress</div></div>
+        <div class="card e" style="width:270px;padding:28px"><div style="font-size:44px">🧑‍🏫</div><div style="font:700 26px 'Noto Sans CJK SC';margin-top:10px">老师</div><div style="color:var(--muted);font:500 17px Inter;margin-top:4px">Plan the next lesson</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2 three steps -->
+  <section class="scene" id="s2">
+    <div class="center" style="width:1060px">
+      <svg width="1060" height="260" viewBox="0 0 1060 260" style="position:absolute;left:0;top:0;overflow:visible">
+        <path id="s2path" d="M150 130 C 330 30, 380 230, 530 130 S 730 30, 910 130" fill="none" stroke="#087f75" stroke-width="4" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+      </svg>
+      <div style="position:relative;height:260px">
+        <div class="node" style="position:absolute;left:150px;top:130px"><div class="nd">1</div><div class="nl">遇见<small>Meet it</small></div></div>
+        <div class="node" style="position:absolute;left:530px;top:130px"><div class="nd">2</div><div class="nl">看懂<small>Understand it</small></div></div>
+        <div class="node" style="position:absolute;left:910px;top:130px"><div class="nd">3</div><div class="nl">会用<small>Use it</small></div></div>
+      </div>
+    </div>
+    <style>.node{transform:translate(-50%,-50%);text-align:center}.nd{width:84px;height:84px;border-radius:50%;background:#fff;border:4px solid var(--teal);font:700 34px/76px Inter;color:var(--teal);margin:0 auto;box-shadow:0 14px 30px rgba(8,127,117,.18)}.nl{font:700 28px 'Noto Sans CJK SC';margin-top:14px}.nl small{display:block;font:500 16px Inter;color:var(--muted)}</style>
+  </section>
+
+  <!-- S3 search -->
+  <section class="scene" id="s3">
+    <div class="center" style="top:44%">
+      <div class="search" id="s3box"><span style="font-size:26px;color:var(--teal)">⌕</span><span class="q"><span id="s3q"></span><span class="caret" id="s3caret"></span></span><span class="btn">查词</span></div>
+      <div class="card sugg" id="s3sugg"><div class="on"><b>consider</b></div><div><b>consid</b>erable</div><div><b>consid</b>eration</div></div>
+    </div>
+  </section>
+
+  <!-- S4 word card -->
+  <section class="scene" id="s4">
+    <div class="center">
+      <div class="card wcard" id="s4card">
+        <div><span class="hw">consider</span><span class="ipa">/kənˈsɪdər/ · 🔊</span></div>
+        <div class="sense s4i"><span class="pos">verb</span><span class="def">think carefully about a possible choice</span><span class="zh">考虑</span></div>
+        <div class="ex s4i">We will <mark>consider</mark> both routes before we choose one.</div>
+        <div class="chips s4i"><span class="chip">considered</span><span class="chip">consideration</span><span class="chip">≈ weigh · regard</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 question -->
+  <section class="scene" id="s5">
+    <div class="center">
+      <div class="card qcard" id="s5card">
+        <span class="qtag">搭配辨析 · Collocation</span>
+        <div class="qstem">The players credited their comeback <span class="blank" id="s5blank">&nbsp;</span> the substitute's quick goal.</div>
+        <div class="opt s5o" id="o1"><span class="l">A</span>as</div>
+        <div class="opt s5o" id="o2"><span class="l">B</span>to</div>
+        <div class="opt s5o" id="o3"><span class="l">C</span>for</div>
+        <div class="explain" id="s5ex">credit A <b>to</b> B：把 A 归功于 B。as 和 for 都不能接在这里。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 flip -->
+  <section class="scene" id="s6">
+    <div class="center flipwrap">
+      <div class="flip" id="s6flip">
+        <div class="face card" style="background:#fff"><span class="qtag" style="background:var(--redbg);color:var(--red)">✗ 答错 · Missed</span><div class="qstem" style="margin-top:26px">We will ______ both routes before we choose one.</div><div class="opt bad"><span class="l">B</span>contain</div><div class="opt good"><span class="l">A</span>consider</div></div>
+        <div class="face back card" style="background:#fff;text-align:center"><span class="qtag">换一种题型 · Spelling</span><div style="font:500 22px 'Noto Sans CJK SC';color:var(--ink2);margin-top:22px">考虑；认真权衡 —— 拼出这个词</div><div class="slots" id="s6slots"></div><div id="s6ok" style="margin-top:26px;font:700 24px Inter;color:var(--teal)">✓ Got it — 这次真的会了</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 phone -->
+  <section class="scene" id="s7">
+    <div style="position:absolute;left:150px;top:50%;transform:translateY(-50%);width:460px" id="s7txt">
+      <div class="pill">📱 On mobile</div>
+      <div class="big" style="text-align:left;font-size:50px;margin-top:18px">Search.<br><span class="t">Challenge.</span><br>Review.</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-top:26px"><span class="streak" id="s7n">0</span><span style="font:600 18px 'Noto Sans CJK SC';color:var(--muted)">天连续学习 · day streak</span></div>
+    </div>
+    <div style="position:absolute;right:200px;top:24px" id="s7phone" data-x>
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="ph-h">英语学习</div>
+        <div class="ph-s">⌕ <span id="s7q">查一个词</span></div>
+        <div class="ph-card"><small style="color:var(--teal);font:600 12px Inter">Reader · 120 积分</small><h4>来一轮语境挑战</h4><div class="serif" style="font-size:16px;color:var(--ink2)">consider · require · close</div><span class="ph-btn">开始挑战 · 3 题</span></div>
+        <div class="ph-tiles"><div>词汇训练营<small>拼写与听力</small></div><div>专项自测<small>按题型验证</small></div><div>主题词汇<small>按话题巩固</small></div><div>个人词汇库<small>复习学过的词</small></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- S8 teacher -->
+  <section class="scene" id="s8">
+    <div class="center">
+      <div class="card tboard" id="s8card">
+        <div style="display:flex;align-items:center;gap:14px"><span class="pill">🧑‍🏫 Teacher</span><span style="font:700 26px 'Noto Sans CJK SC'">能力矩阵 · Skill matrix</span></div>
+        <div class="mx" id="s8mx"></div>
+        <div class="rec"><span style="font:600 17px 'Noto Sans CJK SC';color:var(--muted)">下一课推荐 →</span><span class="chip s8r" style="border-color:var(--teal);color:var(--teal);font-weight:600">语境多义 · consider / issue</span><span class="chip s8r">搭配辨析 · credit … to</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 marquee -->
+  <section class="scene" id="s9">
+    <div id="s9rows"></div>
+    <div class="center" style="text-align:center" id="s9h"><div class="big" style="background:rgba(245,248,247,.92);padding:18px 34px;border-radius:24px">That was <span class="t">one word.</span><br><span style="font-size:34px;color:var(--ink2)">Plus English for every subject.</span></div></div>
+  </section>
+
+  <!-- S10 end -->
+  <section class="scene" id="s10">
+    <div class="center" style="text-align:center">
+      <div class="logo" id="s10logo" style="margin:0 auto;width:84px;height:84px;font-size:48px;line-height:84px">P</div>
+      <div style="font:700 44px Inter;margin-top:22px;letter-spacing:-.02em" id="s10a">在语境里学词，<span style="color:var(--teal)">真正会用。</span></div>
+      <div style="font:500 20px Inter;color:var(--muted);margin-top:14px" id="s10b">Pathless English · 无径英语</div>
+      <div class="pill" style="margin-top:22px;font-size:17px" id="s10c">pathless-english-demo.kyleforarsenal.chatgpt.site</div>
+    </div>
+  </section>
+
+  <svg class="cursor" id="cursor" viewBox="0 0 30 30"><path d="M4 2 L4 24 L10 18 L14 27 L18 25 L14 16 L22 16 Z" fill="#14293d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+  <div class="ripple" id="ripple"></div>
+  <div id="sub"><div class="box" id="subbox"><div class="en" id="suben"></div><div class="zh" id="subzh"></div></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const spring=x=>x>=1?1:1-Math.exp(-6*x)*Math.cos(12*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+// scene windows [in, out]
+const S={s0:[0,3.2],s1:[3.2,7.0],s2:[7.0,10.7],s3:[10.7,14.0],s4:[14.0,19.0],s5:[19.0,24.0],s6:[24.0,28.3],s7:[28.3,32.8],s8:[32.8,38.2],s9:[38.2,43.4],s10:[43.4,48]};
+const T=0.45; // transition length
+function sceneAlpha(id,t){const [a,b]=S[id];const i=id==='s0'?1:eo(P(t,a,a+T));const o=id==='s10'?1:1-eio(P(t,b-T*.8,b));return Math.min(i,o)}
+function sceneMove(id,t){const [a,b]=S[id];const i=id==='s0'?1:eo(P(t,a,a+T*1.2));const o=id==='s10'?0:eio(P(t,b-T*.8,b));return {y:(1-i)*28-o*20,s:lerp(.97,1,i)*lerp(1,1.03,o)}}
+// subtitles: [start,end,en,zh]
+const SUB=[[3.4,6.9,"Separate entrances for students, parents, and teachers.","学生和家长、老师，各有自己的入口。"],[7.2,10.6,"A word goes from new to known in three steps.","一个词，从遇见到会用，分三步。"],[10.9,13.9,"New word? Look it up at the top.","遇到生词，在顶部直接查。"],[14.3,18.9,"Guide, meanings, examples — one page per word.","导读、义项、例句，一页看懂一个词。"],[19.3,23.9,"Then test it in new question types, with instant explanations.","再换着题型验证：答完马上看解析。"],[24.3,28.2,"Get one wrong, and it returns in a different form.","答错的词，会换一种题型再测一次。"],[28.6,32.7,"On mobile too: search, challenge, review.","手机上也一样：查词、挑战、复习。"],[33.1,38.1,"Teachers get profiles, a skill matrix, and next-lesson picks.","老师这边：学生档案、能力矩阵、下一课推荐。"],[38.6,43.3,"Plus English for economics, politics, history, and math.","还有经济、政治、历史、数学的学科英语。"]];
+window.SUB=SUB;
+// build dynamic bits
+const skills=['词义','语境','近义','填空','多义','迁移','搭配'];
+const students=['Mei','Leo','Ava','Kai'];
+const mx=$('#s8mx');mx.innerHTML='<div></div>'+skills.map(s=>'<div class="h">'+s+'</div>').join('');
+const vals=[[.9,.8,.6,.85,.4,.7,.5],[.7,.55,.8,.6,.75,.35,.65],[.95,.9,.7,.8,.6,.55,.85],[.5,.65,.45,.7,.3,.6,.4]];
+students.forEach((n,i)=>{mx.innerHTML+='<div class="n">'+n+'</div>'+vals[i].map(v=>'<div class="c" data-v="'+v+'"></div>').join('')});
+const word='consider';$('#s6slots').innerHTML=[...word].map(()=>'<div class="slot"></div>').join('');
+const W1=['structure','compare','atmosphere','resolution','industry','constraint','guidance','continent','distinct','examination','specific','embrace','oppose','export','agriculture','departure','coverage','household'];
+const W2=['inflation','scarcity','demand','parliament','democracy','treaty','dynasty','empire','revolution','equation','fraction','probability','theorem','tariff','supply','citizen','reform','ratio'];
+const rows=$('#s9rows');
+[[W1,0],[W2.map((w,i)=>i%5===0?['Economics','Politics','History','Math'][(i/5)%4|0]:w),1],[W1.slice().reverse(),2],[W2.slice().reverse(),3]].forEach(([ws,r])=>{const d=document.createElement('div');d.className='row';d.style.top=(70+r*150)+'px';d.innerHTML=(ws.concat(ws)).map(w=>/^[A-Z]/.test(w)?'<span class="s">'+({Economics:'经济 Economics',Politics:'政治 Politics',History:'历史 History',Math:'数学 Math'})[w]+'</span>':'<span>'+w+'</span>').join('');rows.append(d)});
+
+function cursorAt(x,y,show){const c=$('#cursor');c.style.opacity=show;c.style.transform=`translate(${x}px,${y}px)`}
+function ripple(x,y,p){const r=$('#ripple');r.style.left=(x-30)+'px';r.style.top=(y-30)+'px';r.style.opacity=p>0&&p<1?(1-p):0;r.style.transform=`scale(${.3+p*1.2})`}
+function el(id){return document.getElementById(id)}
+function center(e){const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+
+window.seek=function(t){
+  // background drift
+  el('glow').style.transform=`translate(${Math.sin(t/6)*80}px,${Math.cos(t/7)*40}px)`;
+  for(const id in S){const s=el(id),a=sceneAlpha(id,t);s.style.opacity=a;s.style.visibility=a>0.001?'visible':'hidden';const m=sceneMove(id,t);s.style.transform=`translateY(${m.y}px) scale(${m.s})`}
+  let cx=-100,cy=-100,cshow=0;ripple(0,0,-1);
+  // S0
+  {const p=P(t,.15,1.0);el('s0logo').style.transform=`scale(${spring(p)}) rotate(${(1-eo(p))*-20}deg)`;el('s0logo').style.opacity=clamp(p*3);
+   const q=eo(P(t,.8,1.5));el('s0t').style.opacity=q;el('s0t').style.transform=`translateY(${(1-q)*20}px)`;el('s0t').style.letterSpacing=lerp(.12,-.02,q)+'em';
+   const z=eo(P(t,1.2,1.9));el('s0z').style.opacity=z;el('s0z').style.transform=`translateY(${(1-z)*14}px)`}
+  // S1
+  {const h=eo(P(t,3.3,3.9));el('s1h').style.opacity=h;el('s1h').style.transform=`translateY(${(1-h)*18}px)`;
+   $$('#s1 .e').forEach((e,i)=>{const p=P(t,3.7+i*.22,4.4+i*.22);e.style.opacity=clamp(p*2);e.style.transform=`translateY(${(1-back(p))*60}px) scale(${lerp(.9,1,back(p))})`})}
+  // S2
+  {const p=eio(P(t,7.4,9.6));el('s2path').style.strokeDashoffset=1000*(1-p);
+   $$('#s2 .node').forEach((n,i)=>{const q=P(t,7.3+i*.8,7.8+i*.8);n.style.opacity=clamp(q*2);n.style.transform=`translate(-50%,-50%) scale(${spring(q)})`})}
+  // S3 typing
+  {const typed=Math.floor(clamp((t-11.2)/0.13,0,8));el('s3q').textContent='consider'.slice(0,typed);el('s3caret').style.opacity=(Math.floor(t*2.2)%2===0||typed<8)?1:0;
+   const box=P(t,10.75,11.3);el('s3box').style.transform=`scale(${lerp(.92,1,back(box))})`;
+   const sg=eo(P(t,11.9,12.3));el('s3sugg').style.opacity=sg;el('s3sugg').style.transform=`translateY(${(1-sg)*-10}px)`;
+   $$('#s3sugg div').forEach((d,i)=>d.style.opacity=clamp((t-11.95-i*.08)/.15));
+   if(t>12.4&&t<14.0){const [x,y]=center($('#s3sugg .on'));const p=eio(P(t,12.4,13.1));cx=lerp(900,x+40,p);cy=lerp(560,y,p);cshow=clamp((t-12.4)*4)*(1-P(t,13.6,13.9));ripple(x+40,y,P(t,13.15,13.6));
+     $('#s3sugg .on').style.transform=`scale(${t>13.15&&t<13.35?.97:1})`}}
+  // S4 word card expands from the suggestion
+  {const p=P(t,14.0,14.7);el('s4card').style.transform=`scale(${lerp(.55,1,back(p))})`;el('s4card').style.opacity=clamp(p*2.5);
+   $$('#s4 .s4i').forEach((e,i)=>{const q=eo(P(t,14.8+i*.45,15.3+i*.45));e.style.opacity=q;e.style.transform=`translateX(${(1-q)*-30}px)`});
+   const mk=P(t,16.4,17.0);$('#s4 mark').style.backgroundSize=`${mk*100}% 100%`;$('#s4 mark').style.background=`linear-gradient(transparent 55%,rgba(242,184,75,.55) 55%) no-repeat 0 0 / ${mk*100}% 100%`;
+   const zz=P(t,14.7,19.0);el('s4card').style.transform+=` translateY(${-zz*6}px)`}
+  // S5 question
+  {const p=eo(P(t,19.0,19.6));$$('#s5 .s5o').forEach((o,i)=>{const q=back(P(t,19.6+i*.18,20.1+i*.18));o.style.opacity=clamp(q);o.style.transform=`translateX(${(1-q)*40}px)`});
+   const o1=el('o1'),o2=el('o2'),bl=el('s5blank'),ex=el('s5ex');
+   o1.classList.toggle('bad',t>21.0);o2.classList.toggle('good',t>22.2);
+   const shake=P(t,21.0,21.45);o1.style.transform+=` translateX(${Math.sin(shake*Math.PI*6)*(1-shake)*10}px)`;
+   bl.textContent=t>22.2?'to':(t>21.0&&t<21.6?'as':' ');bl.style.color=t>22.2?'var(--teal)':'var(--red)';
+   const e=eo(P(t,22.4,22.9));ex.style.opacity=e;ex.style.maxHeight=(e*90)+'px';ex.style.marginTop=(e*16)+'px';ex.style.padding=`${e*14}px 18px`;
+   if(t>20.2&&t<23.6){const [x1,y1]=center(o1),[x2,y2]=center(o2);let x,y;
+     if(t<21.0){const q=eio(P(t,20.2,20.85));x=lerp(1050,x1+120,q);y=lerp(650,y1,q)}else if(t<21.6){x=x1+120;y=y1}else{const q=eio(P(t,21.6,22.1));x=lerp(x1+120,x2+120,q);y=lerp(y1,y2,q)}
+     cx=x;cy=y;cshow=clamp((t-20.2)*4)*(1-P(t,23.2,23.6));if(t<21.6)ripple(x1+120,y1,P(t,20.9,21.35));else ripple(x2+120,y2,P(t,22.1,22.55))}}
+  // S6 flip + spelling
+  {const f=eio(P(t,25.0,25.9));el('s6flip').style.transform=`rotateY(${f*180}deg) scale(${1-Math.sin(f*Math.PI)*.08})`;
+   const n=Math.floor(clamp((t-26.1)/.16,0,8));$$('#s6slots .slot').forEach((s,i)=>{s.textContent=i<n?word[i]:'';s.classList.toggle('f',i<n);s.style.transform=`scale(${i===n-1?1.08:1})`});
+   const ok=back(P(t,27.5,27.9));el('s6ok').style.opacity=clamp(ok);el('s6ok').style.transform=`scale(${lerp(.8,1,ok)})`}
+  // S7 phone
+  {const ph=P(t,28.3,29.2);el('s7phone').style.transform=`translateX(${(1-eo(ph))*420}px) rotate(${(1-eo(ph))*8}deg)`;
+   const tx=eo(P(t,28.6,29.3));el('s7txt').style.opacity=tx;el('s7txt').style.transform=`translateY(-50%) translateX(${(1-tx)*-30}px)`;
+   el('s7n').textContent=Math.round(eo(P(t,29.4,31.2))*27);
+   const typed=Math.floor(clamp((t-30.0)/.12,0,6));el('s7q').textContent=typed?'ethics'.slice(0,typed):'查一个词';el('s7q').style.color=typed?'var(--ink)':''}
+  // S8 teacher
+  {const c=P(t,32.8,33.5);el('s8card').style.transform=`scale(${lerp(.94,1,eo(c))})`;
+   $$('#s8mx .c').forEach((e,i)=>{const r=Math.floor(i/7),k=i%7;const q=eo(P(t,33.6+(r+k)*.13,34.1+(r+k)*.13));const v=+e.dataset.v;
+     const col=v>.75?[8,127,117]:v>.55?[63,168,150]:v>.4?[242,184,75]:[217,83,79];e.style.background=`rgba(${col},${q*(.25+v*.75)})`;e.style.transform=`scale(${lerp(.6,1,back(q))})`});
+   $$('#s8 .s8r').forEach((e,i)=>{const q=back(P(t,36.0+i*.25,36.5+i*.25));e.style.opacity=clamp(q);e.style.transform=`translateY(${(1-q)*14}px)`})}
+  // S9 marquee
+  {$$('#s9rows .row').forEach((r,i)=>{const dir=i%2?1:-1,speed=70+i*12;const w=r.scrollWidth/2;let x=((t-38.2)*speed)%w;r.style.transform=`translateX(${dir<0?-x-100:x-w+100}px)`;r.style.opacity=eo(P(t,38.3+i*.12,38.9+i*.12))});
+   const h=back(P(t,38.9,39.5));el('s9h').style.opacity=clamp(h);el('s9h').style.transform=`translate(-50%,-50%) scale(${lerp(.85,1,h)})`}
+  // S10 end
+  {const p=P(t,43.5,44.3);el('s10logo').style.transform=`scale(${spring(p)})`;el('s10logo').style.opacity=clamp(p*3);
+   [['s10a',44.0],['s10b',44.4],['s10c',44.7]].forEach(([id,a])=>{const q=eo(P(t,a,a+.6));el(id).style.opacity=q;el(id).style.transform=`translateY(${(1-q)*16}px)`})}
+  cursorAt(cx,cy,cshow);
+  // subtitles
+  const s=SUB.find(([a,b])=>t>=a-.05&&t<=b);const box=el('subbox');
+  if(s){el('suben').textContent=s[2];el('subzh').textContent=s[3];const a=Math.min(P(t,s[0]-.05,s[0]+.2),1-P(t,s[1]-.2,s[1]));box.style.opacity=eo(a);box.style.transform=`translateY(${(1-eo(a))*8}px)`}else box.style.opacity=0;
+};
+seek(0);
+</script></body></html>
