@@ -159,3 +159,9 @@ dialog small > a[href*="tatoeba.org"]:hover{text-decoration:underline}
 @media (min-width:821px){#student .daily-round{padding:28px 36px}#student .daily-round h3{font-size:36px}}
 .ur-more-label{margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--muted,#6b7a86)}
 .ur-settings-hint{margin:8px 0 10px;padding:10px 12px;border-radius:10px;background:#e8f5f2;color:#0b5c55;font-size:14px}
+
+/* Header 查词 button, shown on 英语学习 once the page search has scrolled away. */
+.ur-head-search{margin-left:auto;margin-right:12px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid var(--line,#dce7e9);border-radius:999px;background:#fff;color:var(--teal,#087f75);font-weight:600;font-size:14px;cursor:pointer}
+.ur-head-search:hover{border-color:var(--teal,#087f75)}
+.ur-head-search[hidden]{display:none}
+@media (max-width:600px){.ur-head-search{display:none}}

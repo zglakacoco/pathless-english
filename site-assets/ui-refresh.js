@@ -206,3 +206,15 @@
     d.querySelector('form').addEventListener('submit',()=>{if(f.value.trim())p.remove()});return true};
   if(!go()){const mo=new MutationObserver(()=>{if(go())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}
 })();
+// 英语学习: once the word search scrolls out of view, show a small 查词 button in the header (opens the dictionary search).
+(()=>{
+  const header=document.querySelector('header');if(!header)return;
+  const btn=document.createElement('button');btn.type='button';btn.className='ur-head-search';btn.hidden=true;btn.innerHTML='<span aria-hidden="true">⌕</span> 查词';btn.setAttribute('aria-label','查词');
+  btn.onclick=()=>window.PathlessLexicon?.open('');
+  const nav=header.querySelector('nav');(nav||header).before(btn);
+  let visible=true;
+  const update=()=>{const box=document.querySelector('#student .ur-search');btn.hidden=!(box&&box.offsetParent&&!visible)};
+  const watch=()=>{const box=document.querySelector('#student .ur-search');if(!box)return false;new IntersectionObserver(([e])=>{visible=e.isIntersecting;update()},{rootMargin:'-'+(Math.ceil(header.getBoundingClientRect().height)||0)+'px 0px 0px 0px'}).observe(box);return true};
+  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}
+  addEventListener('hashchange',()=>setTimeout(update,50));document.addEventListener('click',()=>setTimeout(update,60));
+})();
