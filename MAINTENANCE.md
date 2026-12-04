@@ -1,5 +1,11 @@
 # Maintenance log
 
+## 2026-12-04 — Offline dictionary expansion (+2,557 entries, on 7f11e6c)
+
+- Expanded `site-assets/dictionary-core.js` from 166 to 2,723 entries. All 2,557 additions are headwords verified absent from both the merged word-tools lexicon and the learner-lexicon index (2,938 entries) on main 7f11e6c, so every addition is newly searchable.
+- Composition: Gaokao syllabus gap words (Chinese meanings and parts of speech aligned to the syllabus wordlist) plus extension words frequent in Gaokao reading and cloze passages, selected from CET-4/CET-6 tagged ECDICT entries by corpus frequency; spelling variants of existing entries were excluded and do not count.
+- English definitions are original editorial explanations in the existing dictionary style; no scraped dictionary text is used.
+- Verified: count and uniqueness, zero overlap with the main searchable inventory, `node --check`, `scripts/build.mjs`, and the full `scripts/test.mjs` regression suite pass. Browser interaction QA not yet performed.
 ## 2026-12-04 — UI refresh and new homepage walkthrough (branch claude/ui-refresh)
 
 - New layer `site-assets/ui-refresh.css` + `ui-refresh.js`, loaded last; no question-bank scripts or dictionary data changed. Existing buttons are moved rather than recreated, so their handlers and routes are unchanged.
