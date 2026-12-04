@@ -36,7 +36,7 @@
     const h2=demo.querySelector('.demo-text h2');if(h2)h2.innerHTML='第一次来？<br>1 分钟看懂怎么用。';
     const p=demo.querySelector('.demo-text p');if(p)p.textContent='从选择身份、查词、做题、看解析，到老师备课，一遍走完。';
     const steps=demo.querySelector('.demo-text ol');if(steps)steps.innerHTML='<li>选择学生或老师入口</li><li>顶部查词，读导读和义项</li><li>换着题型自测，答完看解析</li><li>老师查看档案、准备下一课</li>';
-    const note=demo.querySelector('.demo-note');if(note)note.textContent='中文字幕 · 真实界面 · 示例数据';
+    const note=demo.querySelector('.demo-note');if(note)note.textContent='英文配音 · 中英字幕 · 真实界面 · 示例数据';
     const cap=demo.querySelector('.demo-caption span');if(cap)cap.textContent='Pathless English · 1 分钟功能导览';
   }
 
