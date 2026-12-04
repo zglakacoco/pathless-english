@@ -158,3 +158,4 @@ dialog small > a[href*="tatoeba.org"]:hover{text-decoration:underline}
 /* 英语学习: keep the main challenge prominent but shorter, so the other practice routes sit higher on laptop screens. */
 @media (min-width:821px){#student .daily-round{padding:28px 36px}#student .daily-round h3{font-size:36px}}
 .ur-more-label{margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--muted,#6b7a86)}
+.ur-settings-hint{margin:8px 0 10px;padding:10px 12px;border-radius:10px;background:#e8f5f2;color:#0b5c55;font-size:14px}

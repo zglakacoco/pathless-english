@@ -198,3 +198,11 @@
   const put=()=>{const g=document.querySelector('#student .role-shortcuts');if(!g||g.previousElementSibling?.classList.contains('ur-more-label'))return!!g;const l=document.createElement('p');l.className='ur-more-label';l.textContent='想换个练法？训练营练拼写和听力，专项自测按题型逐个验证，词汇库复习学过的词。';g.before(l);return true};
   if(!put()){const mo=new MutationObserver(()=>{if(put())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}
 })();
+
+// First visit with no vocabulary size yet: open 我的学习设置 and say why, so題目 can match the student's level.
+(()=>{
+  const go=()=>{const d=document.querySelector('#student .personal-settings');if(!d)return false;const f=d.querySelector('input[name="words"]');if(!f||f.value.trim()||d.dataset.urHint)return true;
+    d.dataset.urHint='1';d.open=true;const p=document.createElement('p');p.className='ur-settings-hint';p.textContent='第一次来？先填一下「当前词汇量」（不确定就写大概，比如 1500），题目会更贴合你的水平。';d.querySelector('form').before(p);
+    d.querySelector('form').addEventListener('submit',()=>{if(f.value.trim())p.remove()});return true};
+  if(!go()){const mo=new MutationObserver(()=>{if(go())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}
+})();
