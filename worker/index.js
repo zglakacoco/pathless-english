@@ -135,7 +135,7 @@ export default {async fetch(request,env){
       try{Object.assign(boot,await readState(env,workspaceId));if(role==='teacher'&&env.OWNER_EMAIL && email===env.OWNER_EMAIL){if(!('pathless-students-v1' in boot.data))boot.seed=boquan;boot.preparedLessons=yizeLessons;}}
       catch{boot.error=true;}
     }
-    const html=asset.data.replace('<head>','<head><script>window.__PATHLESS_BOOT__='+safeJson(boot)+'</script><script src="/sync.js"></script><script defer src="/school-reading.js"></script>');
+    const html=asset.data.replace('<head>','<head><script>window.__PATHLESS_BOOT__='+safeJson(boot)+'</script><script src="/sync.js"></script><script defer src="/school-reading.js"></script><script defer src="/my-reading.js"></script>');
     return new Response(html,{headers:{'Content-Type':asset.type,'Cache-Control':'private, no-store','Vary':'Cookie'}});
   }
   if(asset.type==='video/mp4'){
