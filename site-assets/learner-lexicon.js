@@ -578,11 +578,15 @@ window.PathlessEditorial = {
     // Vocabulary.com senses (muse's licensedSenses): shown first, original text with attribution
     const allForms=new Set([w,...d.f.map(([,value])=>value)].map(x=>x.toLowerCase()));
     const mark=line=>String(line).split(/([A-Za-z]+)/).map(token=>allForms.has(token.toLowerCase())?'<strong>'+esc(token)+'</strong>':esc(token)).join('');
-    const vsenses=(d.licensedSenses||[]).filter(x=>x&&x.def).map(x=>{
+    const vrows=(d.licensedSenses||[]).filter(x=>x&&x.def);
+    const vitem=x=>{
       const rel=(x.synonyms||[]).length?'<div class="lex-rel"><small>近义词</small> '+x.synonyms.map(link).join(' ')+'</div>':'';
-      const ex=(x.examples||[]).slice(0,3).map(e=>'<blockquote lang="en">'+mark(e)+'</blockquote>').join('');
+      const ex=(x.examples||[]).map(e=>String(e).trim()).filter(Boolean).slice(0,3).map(e=>'<blockquote lang="en">'+mark(e)+'</blockquote>').join('');
       return '<li><span class="lex-pos">'+esc(x.pos||'')+'</span> <b lang="en">'+esc(x.def)+'</b>'+ex+rel+'</li>';
-    }).join('');
+    };
+    // long entries (charge has 40 senses): first 8 open, the rest in a fold that keeps numbering
+    const VOPEN=8;
+    const vsenses=vrows.length?vrows.slice(0,VOPEN).map(vitem).join('')+(vrows.length>VOPEN?'</ol><details class="lex-fold"><summary>更多释义 · '+(vrows.length-VOPEN)+' 条</summary><ol class="lex-definitions lex-licensed" start="'+(VOPEN+1)+'">'+vrows.slice(VOPEN).map(vitem).join('')+'</ol></details><ol hidden>':''):'';
     const vcredit=licensed?.url?'<small class="lex-credit">释义来源 · <a href="'+esc(licensed.url)+'" target="_blank" rel="noopener">Vocabulary.com</a></small>':'<small class="lex-credit">释义来源 · Vocabulary.com</small>';
     const vexamples=(d.licensedExamples||[]).slice(0,6).map(e=>{const line=typeof e==='string'?e:e.text,src=typeof e==='string'?'':e.source||'';return '<blockquote lang="en">'+mark(line)+'</blockquote>'+(src?'<small>'+esc(src)+'</small>':'')}).join('');
     const licensedBlock=vsenses?section('释义','<ol class="lex-definitions lex-licensed">'+vsenses+'</ol>'+vcredit)+(vexamples?section('书刊例句',vexamples+vcredit.replace('释义来源','例句来源')):''):'';
