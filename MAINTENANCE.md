@@ -10,6 +10,13 @@
 - New words: say, take, come, want, give, tell, good, ask, really, put, let, seem, help, start, again, hold, bring, mother, area, young, four, side, far, important, father, away, political, among, bad, almost, continue, five, learn, real, social, together, guy, remember, maybe, toward, able, love, including, appear, actually, probably, wait, serve, send, death, yeah, perhaps, economic, leader, whole, finally, free, hope, drive, true, federal, receive, building, player, especially, event, eat, street, quite, piece, news, certain, simply, catch, attention, republican, nearly, hundred, likely, congress, medical, wrong, officer, performance, fill, blood, upon, movement, enter, common, natural, response, dead, tv, stock, despite, treatment, happy, occur, media, ready, simple, pressure, meeting, determine, whatever, cup, particularly, indicate, growth, everybody, election, analysis, environmental, ok, strategy, however, although, because, therefore.
 - Verified: shard deep-equality check (above), `node scripts/build.mjs`, full `node scripts/test.mjs` pass.
 
+## 2026-12-06 — Synonym restore after full-definitions recheck (muse)
+
+- Re-scraped the full (untruncated) vocabulary.com definitions for the 8 words whose `definitions` synonyms were validated earlier (charge, consider, close, maintain, responsibility, capital, interest, require) and re-checked every cleared synonym at sense level.
+- Restored 4 synonyms that vocabulary.com lists for the matching sense and part of speech: consider → regard (opinion sense); close → near (space/time), tight (small margin), shut (verb).
+- Kept cleared: charge → bill (listed by vocabulary.com for "demand payment", but bill's teaching entry has no verb sense and the user rejected it), fee (not listed as a charge synonym), recharge (only a subtype under "load"), rush (listed only for the noun "thrill" sense, not the verb sense shown); consider → examine, maintain → service / insist, responsibility → accountability (none listed by vocabulary.com for the matching senses).
+- Verified: `scripts/build.mjs` and full `scripts/test.mjs` pass.
+
 ## 2026-12-04 — Reading-case stem fixes (infer / concede)
 
 - `reading-cases.js`, infer （知识迁移）: the old stem asked students to spot "an inference from indirect evidence" without ever showing the word. Rewritten so the passage first uses inferred in a warm-engine scene, then asks which other sentence shows someone working something out from a clue; options and per-option feedback rewritten to match (observation / hearsay / instruction as distractors).
