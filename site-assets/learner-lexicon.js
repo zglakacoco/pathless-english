@@ -575,13 +575,24 @@ window.PathlessEditorial = {
       const drill=sense?'<button type="button" class="lex-link" data-drill="'+esc(sense.id)+'">练这个义项</button>':'';
       return '<li tabindex="-1" data-sense="'+esc(sense?.id||'')+'"><span class="lex-pos">'+esc(part)+'</span> <b lang="en">'+esc(meaning)+'</b><p>'+esc(zh)+'</p><blockquote lang="en">'+example+'</blockquote>'+synonyms+fold('辨析与更多例句',(expansion[index]||'')+extra)+drill+'</li>';
     }).join('');
-    const senses=definitions?section('常用义项','<ol class="lex-definitions">'+definitions+'</ol>'):'';
+    // Vocabulary.com senses (muse's licensedSenses): shown first, original text with attribution
+    const allForms=new Set([w,...d.f.map(([,value])=>value)].map(x=>x.toLowerCase()));
+    const mark=line=>String(line).split(/([A-Za-z]+)/).map(token=>allForms.has(token.toLowerCase())?'<strong>'+esc(token)+'</strong>':esc(token)).join('');
+    const vsenses=(d.licensedSenses||[]).filter(x=>x&&x.def).map(x=>{
+      const rel=(x.synonyms||[]).length?'<div class="lex-rel"><small>近义词</small> '+x.synonyms.map(link).join(' ')+'</div>':'';
+      const ex=(x.examples||[]).slice(0,3).map(e=>'<blockquote lang="en">'+mark(e)+'</blockquote>').join('');
+      return '<li><span class="lex-pos">'+esc(x.pos||'')+'</span> <b lang="en">'+esc(x.def)+'</b>'+ex+rel+'</li>';
+    }).join('');
+    const vcredit=licensed?.url?'<small class="lex-credit">释义来源 · <a href="'+esc(licensed.url)+'" target="_blank" rel="noopener">Vocabulary.com</a></small>':'<small class="lex-credit">释义来源 · Vocabulary.com</small>';
+    const vexamples=(d.licensedExamples||[]).slice(0,6).map(e=>{const line=typeof e==='string'?e:e.text,src=typeof e==='string'?'':e.source||'';return '<blockquote lang="en">'+mark(line)+'</blockquote>'+(src?'<small>'+esc(src)+'</small>':'')}).join('');
+    const licensedBlock=vsenses?section('释义','<ol class="lex-definitions lex-licensed">'+vsenses+'</ol>'+vcredit)+(vexamples?section('书刊例句',vexamples+vcredit.replace('释义来源','例句来源')):''):'';
+    const senses=licensedBlock+(definitions?(vsenses?fold('课程义项 · '+(d.definitions||[]).length+' 条','<ol class="lex-definitions">'+definitions+'</ol>'):section('常用义项','<ol class="lex-definitions">'+definitions+'</ol>')):'');
     const practice=curated?fold('用一道题试试','<p lang="en">“We consider the bridge unsafe.” What have the speakers decided?</p><div class="lex-choices"><button type="button" data-bridge="choice">They are thinking about crossing it.</button><button type="button" data-bridge="opinion">They believe it is dangerous.</button></div><p role="status" class="lex-result"></p>'):recall(w,d);
     const resources=section('课程中的用法',teaching(d.t))+section('搭配与辨析',d.usage?'<p>'+esc(d.usage[0])+'</p>'+quote(d.usage[1]):'')+section('书中用例',published);
     const references=curated?'<ol>'+d.s.map(reference).join('')+'</ol>':senseSections;
     return '<header class="lex-title"><h2 lang="en">'+esc(w)+'</h2></header><div class="lex-sound"><button type="button" data-pronounce="'+esc(w)+'">听发音</button>'+(d.i?'<span>美式 '+esc(d.i)+'</span>':'')+'</div>'+forms+reading+senses+
       (curated?'':definitions?fold('更多课程与语境',resources):resources)+practice+fold('查看全部 '+d.s.length+' 个参考义项',d.s.length?references:'')+
-      '<footer>课程释义来自 Pathless。参考释义与词汇关系来自 Princeton WordNet，中文对应词来自 Chinese Open WordNet。词形来自 ECDICT，美式音标来自 ipa-dict。 <a href="/lexicon-credits.json" target="_blank">资料署名与许可</a></footer>';
+      '<footer>'+(vsenses?'释义、导读与例句来自 Vocabulary.com，保留原文并标注出处。':'')+'课程释义来自 Pathless。参考释义与词汇关系来自 Princeton WordNet，中文对应词来自 Chinese Open WordNet。词形来自 ECDICT，美式音标来自 ipa-dict。 <a href="/lexicon-credits.json" target="_blank">资料署名与许可</a></footer>';
   }
   const dialog=document.createElement('dialog');dialog.className='lex-dialog';
   dialog.innerHTML='<div class="lex-top"><button type="button" data-search aria-controls="lex-search-form">搜索</button><form id="lex-search-form"><label>内置词典<input type="search" required placeholder="搜索英文单词或词组" aria-label="搜索英文单词或词组" list="lex-matches"></label><datalist id="lex-matches"></datalist><button class="btn">查词</button></form><button type="button" class="btn secondary" data-close>关闭</button></div><article aria-live="polite"></article>';
@@ -617,7 +628,7 @@ window.PathlessEditorial = {
       const shard=/^[a-z]/.test(w)?w[0]:'other';
       const data=/^[a-z]/.test(w)?await load(shard):{};
       if(token!==serial)return;
-      if(Object.hasOwn(data,w)){article.innerHTML=body(w,data[w]);const target=senseId&&[...article.querySelectorAll('[data-sense]')].find(el=>el.dataset.sense===senseId);if(target){target.querySelector('details').open=true;target.focus()}return}
+      if(Object.hasOwn(data,w)){article.innerHTML=body(w,data[w]);const target=senseId&&[...article.querySelectorAll('[data-sense]')].find(el=>el.dataset.sense===senseId);if(target){target.closest('details.lex-fold')?.setAttribute('open','');target.querySelector('details').open=true;target.focus()}return}
       const core=(window.PathlessOfflineDictionary||[]).filter(r=>r[0]===w);
       if(core.length){article.innerHTML='<h2>'+esc(w)+'</h2><button data-pronounce="'+esc(w)+'">听发音</button>'+teaching(core.map(([,def,zh,pos])=>[def,zh,pos]))+'<footer>Pathless 内置词典</footer>';return}
       const raw=await window.PathlessReferenceLookup?.(w);if(token!==serial)return;
