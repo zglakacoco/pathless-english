@@ -24,6 +24,19 @@ function record(word,event,source=''){
 function state(word){const r=readAll()[word];if(!r||!(r.l||r.r||r.w))return null;if(r.b>=4&&r.due>Date.now())return 0;if(r.w>r.r||r.due<=Date.now())return 2;return 1}
 function label(s){return s===null?'新词':['已掌握','学习中','待巩固'][s]}
 window.PathlessMastery={get,record,state,all:readAll,label};
+// Bridge to the 词汇学习档案 (school-reading.js, Sites v51): its 按档案自测 also
+// pulls words that 我的精读 marked shaky or due, so both features share one queue.
+addEventListener('DOMContentLoaded',()=>{
+  const paper=window.PathlessPaper;if(!paper||paper.__mastery)return;
+  const base=paper.recommend.bind(paper);
+  paper.recommend=(choices,type,dates)=>{
+    const out=base(choices,type,dates),seen=new Set(out.map(q=>q.word));
+    const shaky=Object.keys(readAll()).filter(w=>state(w)===2&&!seen.has(w));
+    for(const w of shaky){const q=choices.filter(x=>x.word===w&&(type==='all'||x.type===type)).sort((a,b)=>(dates[a.id]||0)-(dates[b.id]||0))[0];if(q){out.push(q);seen.add(w)}if(out.length>=8)break}
+    return out;
+  };
+  paper.__mastery=true;
+});
 
 if(window.PathlessEntry!=='student')return;
 addEventListener('DOMContentLoaded',()=>{
