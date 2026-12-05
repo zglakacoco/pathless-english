@@ -68,7 +68,7 @@ window.PathlessPaper={
 document.addEventListener('DOMContentLoaded',()=>{
  if(window.PathlessEntry!=='student')return;
  const card=document.createElement('section');card.className='card';card.style.cssText='margin:16px 0;padding:20px';
- card.innerHTML='<h3>我的词汇学习档案</h3><p data-summary></p><button class="btn" data-practice>按档案自测</button> <button class="btn secondary" data-import>导入错题</button><div data-body hidden><h4>从作业或试卷找重点词</h4><p>上传错题所在页，或粘贴做错题目的原句。选出影响答题的词；推理失误可跳过。</p><input aria-label="上传错题" type="file" accept=".txt,image/jpeg,image/png,image/webp"><p><textarea aria-label="错题原句" rows="4" style="width:100%" placeholder="粘贴错题原句，或修改识别结果"></textarea></p><button data-find class="btn secondary">从原句提取词汇</button><details><summary>本次校测 · 按错题号定位</summary><p>输入做错或不确定的题号（24–55），例如 29、33。</p><input data-nos aria-label="错题号"><button data-exam>匹配考点</button></details><p role="status"></p><div data-list></div><button class="btn" data-save hidden>将勾选词加入档案</button></div>';
+ card.innerHTML='<h3>我的词汇学习档案</h3><p data-summary></p><button class="btn" data-practice>按档案自测</button> <button class="btn secondary" data-import>导入错题</button><div data-body hidden><h4>从作业或试卷找重点词</h4><p>导入 TXT 或粘贴做错题目的原句。选出影响答题的词；推理失误可跳过。</p><input aria-label="导入错题文本（TXT）" type="file" accept=".txt,text/plain"><p><textarea aria-label="错题原句" rows="4" style="width:100%" placeholder="粘贴错题原句"></textarea></p><button data-find class="btn secondary">从原句提取词汇</button><details><summary>本次校测 · 按错题号定位</summary><p>输入做错或不确定的题号（24–55），例如 29、33。</p><input data-nos aria-label="错题号"><button data-exam>匹配考点</button></details><p role="status"></p><div data-list></div><button class="btn" data-save hidden>将勾选词加入档案</button></div>';
  document.querySelector('#student').prepend(card);
  const at=s=>card.querySelector(s),note=at('[role=status]'),list=at('[data-list]'),area=at('textarea');
  const learner=()=>id(),summary=()=>{at('[data-summary]').textContent=priority().length?'待复习 · '+priority().map(w=>{const r=read(evidenceKey(learner()),{})[w];return w+'（'+(r?r.source+(r.number?' '+r.number:''):'自测')+'）'}).join('、'):'完成自测或导入错题后，这里会显示重点复习词。'};
@@ -91,10 +91,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  at('[data-find]').onclick=()=>extract().catch(()=>note.textContent='词典暂时读取失败，请重试。');
  at('input[type=file]').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;display([]);area.value='';try{
-   if(f.name.toLowerCase().endsWith('.txt'))area.value=await f.text();
-   else{note.textContent='正在本机识别英文图片…';if(!window.Tesseract)await new Promise((ok,fail)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=fail;document.head.append(s)});const r=await window.Tesseract.recognize(f,'eng');area.value=r.data.text}
+   if(!f.name.toLowerCase().endsWith('.txt')){note.textContent='请选择 TXT 文本文件。';return}
+   area.value=await f.text();
    note.textContent='请只保留做错或不确定的题目，再提取词汇。'
-  }catch{note.textContent='识别失败，可粘贴错题文字或按校测题号导入。'}
+  }catch{note.textContent='文本读取失败，可粘贴错题原句。'}
  };
  at('[data-save]').onclick=()=>{const learnerId=learner();if(!learnerId)return;const data=read(evidenceKey(learnerId),{});let n=0;
  list.querySelectorAll('input').forEach((ck,i)=>{if(ck.checked){const r=candidates[i];data[r.word]={...r,source};n++}});
