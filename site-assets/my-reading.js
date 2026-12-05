@@ -42,8 +42,8 @@ const shards={};
 function shard(c){return shards[c]||(shards[c]=fetch('/lexicon-'+c+'.json').then(r=>r.json()).catch(()=>({})))}
 async function entry(w){if(!/^[a-z]/.test(w))return null;return (await shard(w[0]))[w]||null}
 const known=w=>lexIndex.has(w)||topic.has(w)||!!levelOf(w);
-// word-levels.json (muse): {word:{rank,gaokao,band}}; tolerant of array rows too
-function levelOf(w){if(!levels)return null;const x=Array.isArray(levels)?null:levels[w]||levels.words?.[w];if(!x)return null;return Array.isArray(x)?{rank:x[0],gaokao:!!x[1],band:x[2]}:x}
+// word-levels.json (muse, compacted): {word:[COCA rank or 0, gaokao 0/1]}
+function levelOf(w){const x=levels?.[w];if(!x)return null;return Array.isArray(x)?{rank:x[0]||null,gaokao:!!x[1]}:{rank:x.frq??x.rank??null,gaokao:!!x.gaokao}}
 // fallback ranks from the topic bands when muse's table is absent
 const bandRank=[0,1500,3500,6000];
 function rankOf(w){const l=levelOf(w);if(l?.rank)return l.rank;const t=topic.get(w);if(t?.band)return bandRank[t.band];return null}
@@ -66,14 +66,20 @@ function lemma(raw){
   if(/ly$/.test(t))c.push(t.slice(0,-2),t.slice(0,-3)+'le');
   return c.find(known)||t;
 }
-const FUNCTION=new Set('a an the and or but if so as at by for from in into of off on onto out over to up with without about above after again against all am are be been being before below between both can could did do does doing down during each few further had has have having he her here hers herself him himself his how i is it its itself just me more most my myself no nor not now once only other our ours ourselves own same she should some such than that their theirs them themselves then there these they this those through too under until very was we were what when where which while who whom why will would you your yours yourself yourselves also may might must shall upon yet one two three'.split(' '));
+// function words from docs/key-word-selection.md
+const FUNCTION=new Set(('a an the i you he she it we they me him her us them my your his its our their mine yours hers ours theirs this that these those who whom whose which what myself yourself himself herself itself ourselves themselves someone anyone everyone something anything everything one '+
+'of to in on at by for with about against between into through after over before under above below from up down out off during without within along across behind beyond plus per via '+
+'be am is are was were been being have has had do does did can could will would shall should may might must '+
+'and but or nor so yet if when while because although though since unless until as than then thus hence however therefore moreover furthermore nevertheless meanwhile otherwise instead besides '+
+'not no yes very just also too only even still already ever never always often once there here how why where all any some each every both few more most other another same such own').split(' '));
 
 // vocab size V from personal settings; grade defaults when it is blank
 function vocab(){
   const p=roster()?.byId?.(learner())||{},n=String(p.words||'').replace(/,/g,'').match(/\d+(?:\.\d+)?/g)?.map(Number);
   if(n?.length)return {v:n.reduce((a,b)=>a+b,0)/n.length,from:'设置'};
   const d=String(p.desc||'');
-  const v=/高三|高考/.test(d)?3500:/高二/.test(d)?3000:/高一|高中/.test(d)?2500:/初三|中考/.test(d)?1800:/初/.test(d)?1500:2500;
+  // grade defaults from docs/key-word-selection.md
+  const v=/高三|高考/.test(d)?4500:/高二/.test(d)?3800:/高一|高中/.test(d)?3000:/初三|中考/.test(d)?2500:/初二/.test(d)?1800:/初一|初中/.test(d)?1200:3000;
   return {v,from:d?'年级默认':'默认'};
 }
 
@@ -81,14 +87,15 @@ function vocab(){
 function keyWords(counts,V,cap=12){
   const rows=[];
   for(const [w,n] of counts){
-    if(FUNCTION.has(w)||w.length<3||!lexIndex.has(w)&&!topic.has(w))continue;
+    // must open in the site's dictionary, and be in muse's level table when it is loaded
+    if(FUNCTION.has(w)||w.length<2||!lexIndex.has(w)&&!topic.has(w)||levels&&!levelOf(w))continue;
     const r=rankOf(w),s=state(w);
     if(s===0)continue;
     const due=s===2;
     if(!(r&&r>V||!r&&gaokao(w)||due))continue;
-    // i+1: closest above V first; repeated words and shaky words move up
-    let score=r?Math.abs(r-V)/V:1.5;
-    if(n>=3)score-=.4;if(due)score-=.8;if(s===1)score-=.3;
+    // i+1: sort by (rank - V); unranked = V+1500; ≥3 occurrences −300; mastery nudges
+    let score=(r||V+1500)-V;
+    if(n>=3)score-=300;if(due)score-=1000;if(s===1)score-=400;
     rows.push({w,n,r,s,score});
   }
   return rows.sort((a,b)=>a.score-b.score).slice(0,cap);
@@ -215,13 +222,11 @@ async function readView(){
   if(!keys.length){el(right,'p','可以在「我的学习设置」里调高词汇量，或者换一篇更难的文章。','muted');return}
   // practice
   el(right,'h3','重点词练习');
-  const score=el(right,'div','','muted');let done=0,ok=0;const total=keys.length;
+  // spec: 2 questions per key word (weaker words get the easier kinds first); gap words get a guide card
+  const plan=keys.map(k=>{const qs=topic.get(k.w)?.questions||[],pref=k.s===2||k.s===null?['definition','synonym','fill']:['fill','synonym','definition'];return [k,pref.map(kind=>qs.find(x=>x.kind===kind)).filter(Boolean).slice(0,2)]});
+  const score=el(right,'div','','muted');let done=0,ok=0;const total=plan.reduce((n,[,q])=>n+Math.max(1,q.length),0);
   const upd=()=>{score.textContent='已做 '+done+' / '+total+' · 对 '+ok};upd();
-  for(const k of keys){
-    const t=topic.get(k.w),qs=t?.questions||[];
-    // weaker words get the easier kind first
-    const pref=k.s===2||k.s===null?['definition','synonym','fill']:['fill','synonym','definition'];
-    const q=pref.map(kind=>qs.find(x=>x.kind===kind)).find(Boolean);
+  for(const [k,list] of plan)for(const q of list.length?list:[null]){
     const card=el(right,'fieldset');
     if(q){
       el(card,'strong',k.w);
