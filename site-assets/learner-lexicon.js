@@ -577,7 +577,7 @@ window.PathlessEditorial = {
     }).join('');
     const senses=definitions?section('常用义项','<ol class="lex-definitions">'+definitions+'</ol>'):'';
     const practice=curated?fold('用一道题试试','<p lang="en">“We consider the bridge unsafe.” What have the speakers decided?</p><div class="lex-choices"><button type="button" data-bridge="choice">They are thinking about crossing it.</button><button type="button" data-bridge="opinion">They believe it is dangerous.</button></div><p role="status" class="lex-result"></p>'):recall(w,d);
-    const resources=section('课程中的用法',teaching(d.t))+section('搭配与辨析',d.usage?'<p>'+esc(d.usage[0])+'</p>'+quote(d.usage[1]):'')+section('双语语境',parallel)+section('书中用例',published);
+    const resources=section('课程中的用法',teaching(d.t))+section('搭配与辨析',d.usage?'<p>'+esc(d.usage[0])+'</p>'+quote(d.usage[1]):'')+section('书中用例',published);
     const references=curated?'<ol>'+d.s.map(reference).join('')+'</ol>':senseSections;
     return '<header class="lex-title"><h2 lang="en">'+esc(w)+'</h2></header><div class="lex-sound"><button type="button" data-pronounce="'+esc(w)+'">听发音</button>'+(d.i?'<span>美式 '+esc(d.i)+'</span>':'')+'</div>'+forms+reading+senses+
       (curated?'':definitions?fold('更多课程与语境',resources):resources)+practice+fold('查看全部 '+d.s.length+' 个参考义项',d.s.length?references:'')+

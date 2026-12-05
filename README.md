@@ -21,4 +21,4 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v46, commit `e408ea01e125a5264d9c2a42167f41c47aca4747`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Third-party licensed dictionary guides are excluded.
+Current public source baseline: Sites v50, commit `fa28da64361f780fae65c013e2ab59f036e25c94`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.

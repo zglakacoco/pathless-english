@@ -5,6 +5,7 @@ const rows=new Map();
 const env={OWNER_EMAIL:'owner@example.org',DB:{prepare(sql){return {bind(...args){return {
   async first(){return rows.get(args[0])||null},
   async run(){
+    if(sql.startsWith("DELETE FROM workspace_state"))return rows.delete(args[0]);
     if(sql.startsWith('INSERT')){if(rows.has(args[0]))return {meta:{changes:0}};rows.set(args[0],{data:args[1],revision:1});return {meta:{changes:1}}}
     const old=rows.get(args[1]);if(!old||old.revision!==args[2])return {meta:{changes:0}};
     rows.set(args[1],{data:args[0],revision:old.revision+1});return {meta:{changes:1}}
@@ -23,7 +24,7 @@ assert.deepEqual(teacherLessons,[]);
 assert.equal(bootFrom(await html({})).preparedLessons,undefined);
 assert.equal(bootFrom(await html(other)).preparedLessons,undefined);
 assert.equal((await worker.fetch(new Request(origin+'/yize-lessons.js'),env)).status,404);
-const post=async(headers,revision,data,source=origin,role='teacher')=>worker.fetch(new Request(origin+'/api/workspace?role='+role,{method:'POST',headers:{...headers,Origin:source,'Content-Type':'application/json'},body:JSON.stringify({revision,data})}),env);
+const post=async(headers,revision,data,source=origin,role='teacher',account=headers['oai-authenticated-user-id'])=>worker.fetch(new Request(origin+'/api/workspace?role='+role,{method:'POST',headers:{...headers,Origin:source,'Content-Type':'application/json'},body:JSON.stringify({revision,data,account})}),env);
 const data={'pathless-students-v1':JSON.stringify([{name:'Demo Learner',id:'demo-learner',words:'1500–2000'}])};
 assert.equal((await post({},0,data)).status,401);
 assert.equal((await post(owner,0,data,'https://untrusted.example')).status,403);
@@ -213,3 +214,27 @@ try{
   assert.equal((await worker.fetch(new Request(origin+'/api/dictionary?word=sampleword',{method:'POST'}),env)).status,405);
   console.log('Dictionary validation, multiple senses, translations, caching, missing-word and failure handling passed.');
 }finally{globalThis.fetch=previousFetch}
+if((await post(other,0,{},origin,'student','owner')).status!==412)throw Error('stale account');
+{
+ const jar=new Map(), cookie=()=>Array.from(jar,([k,v])=>k+'='+v).join('; '),current=()=>jar.get('__Host-pl-active')||'';
+ async function act(action,params={}){
+   const res=await worker.fetch(new Request(origin+'/api/learner',{method:'POST',headers:{Origin:origin,Cookie:cookie()},body:JSON.stringify({action,current:current(),email:'test@example.org',remember:true,...params})}),env);
+   for(const line of res.headers.getSetCookie()){
+     const [k,v]=line.split(';')[0].split('=');
+     v?jar.set(k,v):jar.delete(k);
+   }
+   return res.status;
+ }
+ assert.equal(await act('create',{secret:'a'.repeat(40)}),200);
+ const first=current();assert.ok(first);
+ assert.equal(await act('create',{secret:'b'.repeat(40)}),200);
+ assert.notEqual(current(),first);
+ assert.equal((await post({Cookie:cookie()},0,{},origin,'student','learner:'+first)).status,412);
+ assert.equal(await act('select',{uid:first}),200);
+ assert.equal((await post({Cookie:cookie()},0,{},origin,'student','learner:'+first)).status,200);
+ assert.equal(await act('remove',{uid:first}),200);
+ assert.equal(await act('select',{uid:first}),401);
+ assert.equal(await act('login',{secret:'c'.repeat(40)}),401);
+ assert.equal(await act('login',{secret:'a'.repeat(40)}),200);
+ assert.equal(current(),first);
+}

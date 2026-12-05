@@ -45,8 +45,61 @@ export default {async fetch(request,env){
     if(!validWord(word))return json({error:'invalid_word'},400);
     return dictionaryResponse(word);
   }
-  const id=request.headers.get('oai-authenticated-user-id');
-  const email=request.headers.get('oai-authenticated-user-email')?.toLowerCase();
+  let id=request.headers.get('oai-authenticated-user-id');
+  let email=request.headers.get('oai-authenticated-user-email')?.toLowerCase();
+  const studentPage=url.searchParams.get('role')!=='teacher' && (['/','/index.html'].includes(url.pathname)||url.pathname==='/api/workspace'&&url.searchParams.get('role')==='student');
+  let accounts=[], active=null;
+  if(studentPage||url.pathname==='/api/learner'){
+    const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
+    const read=async k=>(await readState(env,k)).data;
+    const add=(k,d)=>env.DB.prepare('INSERT INTO workspace_state(user_id,data,revision) VALUES(?,?,1) ON CONFLICT(user_id) DO NOTHING').bind(k,JSON.stringify(d)).run();
+    const cookies=Object.fromEntries((request.headers.get('Cookie')||'').split(';').map(x=>x.trim().split('=')));
+    const name='__Host-pl-',selected=cookies[name+'active'];
+    const sessions=new Map();
+    for(const key of Object.keys(cookies).filter(k=>/^__Host-pl-[a-f0-9-]{36}$/.test(k)).slice(0,12)){
+      const sid='session:'+await hash(cookies[key]),record=await read(sid);
+      if(record.until>Date.now()&&name+record.uid===key){
+        sessions.set(record.uid,{sid,...record});
+        accounts.push({uid:record.uid,label:record.label});
+      }
+    }
+    active=sessions.get(selected);
+    if(url.pathname==='/api/learner'){
+      if(request.method!=='POST'||request.headers.get('Origin')!==url.origin)return json({},403);
+      const b=await request.json().catch(()=>null);
+      if(!b||!['create','login','select','remove','default'].includes(b.action))return json({},400);
+      if(b.current!==(active?.uid||''))return json({error:'账号状态已变化，请核对当前页面'},409);
+      const response=json({ok:true});
+      const cookie=(k,v,age)=>response.headers.append('Set-Cookie',name+k+'='+v+'; Path=/; Secure; HttpOnly; SameSite=Lax'+(age===null?'':'; Max-Age='+age));
+      let next=null;
+      if(b.action==='login'||b.action==='create'){
+        const address=String(b.email||'').trim().toLowerCase();
+        if(address.length>180||!/^\S+@[^@\s]+\.\S+$/.test(address)||! /^[a-f0-9]{40}$/.test(b.secret))return json({error:'请检查邮箱和 40 位登录密钥'},400);
+        if(accounts.length>=6)return json({error:'请先移除一个本机账号'},400);
+        const key='credential:'+await hash(address+'|'+b.secret);
+        if(b.action==='create')await add(key,{uid:crypto.randomUUID(),label:address.replace(/^(.{1,3})[^@]*@/,'$1***@')});
+        const profile=await read(key);
+        if(!profile.uid)return json({error:'邮箱与密钥不匹配'},401);
+        const token=crypto.randomUUID(),age=b.remember===true?2592000:null;
+        next={...profile,age,until:Date.now()+(age||43200)*1000};
+        await add('session:'+await hash(token),next);
+        cookie(next.uid,token,age);
+      }else if(b.action!=='default'){
+        if(!sessions.has(b.uid))return json({error:'请重新登录'},401);
+        next=b.action==='select'?sessions.get(b.uid):active?.uid===b.uid?null:active;
+      }
+      for(const [uid,s] of sessions){
+        if((b.action==='remove'&&uid===b.uid)||(!s.age&&uid!==next?.uid)||(uid===next?.uid&&next!==s)){
+          await env.DB.prepare('DELETE FROM workspace_state WHERE user_id=?').bind(s.sid).run();
+          if(uid!==next?.uid)cookie(uid,'',0);
+        }
+      }
+      cookie('active',next?.uid||'',next?next.age:0);
+      return response;
+    }
+    if(active){id='learner:'+active.uid;email=undefined;}
+    else if(selected){id=null;email=undefined;}
+  }
   // Student and teacher workspaces belong to the same authenticated user but
   // are stored independently. The legacy (unqualified) API remains teacher-only.
   const role=url.searchParams.get('role')==='teacher'?'teacher':'student';
@@ -60,6 +113,7 @@ export default {async fetch(request,env){
       const raw=await request.text();
       if(raw.length>800000)return json({error:'记录超过容量'},413);
       const body=JSON.parse(raw);
+      if(body.account!==id)return json({error:"账号已变化，请核对原账号"},412);
       if(!Number.isInteger(body.revision)||body.revision<0||!body.data||Array.isArray(body.data)||typeof body.data!=='object'||Object.entries(body.data).some(([k,v])=>!k.startsWith('pathless-')||k.length>250||typeof v!=='string'))return json({error:'Invalid data'},400);
       const encoded=JSON.stringify(body.data);
       if(body.revision===0){
@@ -76,12 +130,12 @@ export default {async fetch(request,env){
   const asset=ASSETS[path];
   if(!asset)return new Response('Not found',{status:404});
   if(path==='/index.html'){
-    let boot={signedIn:!!id,revision:0,data:{},seed:null,role,entry:url.searchParams.has('role')?role:'landing'};
+    let boot={accounts,learner:active?.uid,account:id,label:active?.label||email?.replace(/^(.{1,3})[^@]*@/,"$1***@"),signedIn:!!id,revision:0,data:{},seed:null,role,entry:url.searchParams.has('role')?role:'landing'};
     if(id&&boot.entry!=='landing'){
       try{Object.assign(boot,await readState(env,workspaceId));if(role==='teacher'&&env.OWNER_EMAIL && email===env.OWNER_EMAIL){if(!('pathless-students-v1' in boot.data))boot.seed=boquan;boot.preparedLessons=yizeLessons;}}
       catch{boot.error=true;}
     }
-    const html=asset.data.replace('<head>','<head><script>window.__PATHLESS_BOOT__='+safeJson(boot)+'</script><script src="/sync.js"></script>');
+    const html=asset.data.replace('<head>','<head><script>window.__PATHLESS_BOOT__='+safeJson(boot)+'</script><script src="/sync.js"></script><script defer src="/school-reading.js"></script>');
     return new Response(html,{headers:{'Content-Type':asset.type,'Cache-Control':'private, no-store','Vary':'Cookie'}});
   }
   if(asset.type==='video/mp4'){
