@@ -1,5 +1,9 @@
 # Maintenance log
 
+## 2026-12-06 · Reading warmup (v54, based on v53)
+
+Student entry → 我的精读 → 先练三题. Three original passages test meaning and textual evidence separately. Results stay in the open exercise. The return action restores the passage draft. Build, full regression suite and two-step interaction test passed with synthetic inputs. Site: https://pathless-english-demo.kyleforarsenal.chatgpt.site/. Follow-up: observe which clue choices confuse beginners before expanding the set.
+
 ## 2026-12-06 — Licensed senses integration + 120 new shard entries (branch muse/licensed-senses)
 
 - Added `licensedSenses` (Vocabulary.com senses: pos / definition / examples / synonyms, from the full structured re-scrape `full-defs2.jsonl`, 5,351 words with senses) to 2,793 existing lexicon entries across all shards; no other field of existing entries changed (verified by deep-equality against the pre-patch shards after stripping the added keys), except the two items below.

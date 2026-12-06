@@ -181,12 +181,88 @@ const backBtn=el(top,'button','换一篇');const closeBtn=el(top,'button','关�
 const body=el(d,'div');
 let current='';
 
+const warmupItems=[
+  {
+    word:'require',
+    passage:'You can bring a hat if you like. We require a ticket: everyone must show one at the gate.',
+    meanings:['允许','要求','推荐'], meaning:1,
+    clues:['if you like','at the gate','everyone must show one'], clue:2,
+    feedback:'帽子可以自选。说到票时，must show 说明每个人都必须出示，所以 require 在这里是“要求”。'
+  },
+  {
+    word:'consider',
+    passage:'The bus is cheap. The train is fast. Before we choose, let’s consider both ways to travel.',
+    meanings:['考虑','取消','选择'], meaning:0,
+    clues:['The bus is cheap','Before we choose','The train is fast'], clue:1,
+    feedback:'Before we choose 告诉你选择还没做出。此时要考虑两个方案，所以 consider 是“考虑”。'
+  },
+  {
+    word:'maintain',
+    passage:'The room is warm now. Close the door to maintain the temperature so it stays the same.',
+    meanings:['测量','提高','保持'], meaning:2,
+    clues:['it stays the same','The room','Close the door'], clue:0,
+    feedback:'stays the same 表示温度维持原样，所以 maintain 是“保持”。关门是动作，温度不变才是目的。'
+  }
+];
+
+function startWarmup(returnToEntry){
+  backBtn.hidden=false;
+  backBtn.textContent='返回精读';
+  backBtn.onclick=returnToEntry;
+  let index=0, meanings=0, clues=0;
+  function render(){
+    body.replaceChildren();
+    const box=el(body,'div','','entry');
+    const heading=el(box,'h3','读句找线索 · '+(index+1)+' / '+warmupItems.length);
+    heading.tabIndex=-1;heading.focus();
+    const item=warmupItems[index];
+    el(box,'blockquote',item.passage);
+    function choose(prompt,options,handle){
+      const group=el(box,'fieldset');
+      const legend=el(group,'legend',prompt);
+      legend.tabIndex=-1;
+      for(const [i,option] of options.entries()){
+        const button=el(group,'button',option,'opt');
+        button.onclick=()=>{
+          if(group.disabled)return;
+          group.disabled=true;
+          button.textContent='已选 · '+option;
+          handle(i);
+        };
+      }
+      return legend;
+    }
+    choose('① '+item.word+' 在句中是什么意思？',item.meanings,meaning=>{
+      choose('② 哪处原文最能支持词义判断？',item.clues,clue=>{
+        const meaningOK=meaning===item.meaning, clueOK=clue===item.clue;
+        meanings+=Number(meaningOK);clues+=Number(clueOK);
+        const feedback=el(box,'div');
+        feedback.setAttribute('role','status');
+        feedback.textContent=(meaningOK?'词义正确':'词义需要再看')+' · '+(clueOK?'线索正确':'再核对线索')+'。'+item.feedback;
+        const last=index===warmupItems.length-1;
+        el(box,'button',last?'查看小结':'下一题','primary').onclick=()=>{
+          if(!last){index++;render();return}
+          body.replaceChildren();
+          const end=el(body,'div','','entry'),title=el(end,'h3','热身小结');
+          title.tabIndex=-1;title.focus();
+          el(end,'p','词义判断 '+meanings+' / 3 · 原文线索 '+clues+' / 3');
+          el(end,'p',clues<3?'下次先找表示必须、先后或变化的词，再用它核对你选的中文意思。':meanings<3?'你找到了三处线索。试着把选中的中文词义代回原句，再读一遍。':'三次判断都有原文依据。可以用自己的文章继续精读。');
+          el(end,'button','回到我的精读','primary').onclick=returnToEntry;
+        };
+      }).focus();
+    });
+  }
+  render();
+}
+
 function entryView(){
-  backBtn.hidden=true;body.replaceChildren();
+  backBtn.hidden=true;backBtn.textContent='换一篇';body.replaceChildren();
   const box=el(body,'div','','entry');
   const {v,from}=vocab();
+  const warmup=el(box,'button','先练三题 · 读句找线索');
   el(box,'div','把校内阅读、试卷或作业的英文原文贴进来。拍照的试卷，可以先在大模型对话里转成文字再贴。','muted');
   const ta=el(box,'textarea');ta.placeholder='在这里粘贴英文文章…';ta.value=current;ta.setAttribute('aria-label','英文原文');
+  warmup.onclick=()=>{const draft=ta.value;startWarmup(()=>{entryView();body.querySelector('textarea').value=draft})};
   const row=el(box,'div','','row');
   const file=el(row,'input');file.type='file';file.accept='.txt,.docx,text/plain';file.setAttribute('aria-label','上传 .txt 或 .docx');
   const go=el(row,'button','生成精读','primary');
