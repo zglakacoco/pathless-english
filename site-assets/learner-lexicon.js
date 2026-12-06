@@ -588,7 +588,13 @@ window.PathlessEditorial = {
     const VOPEN=8;
     const vsenses=vrows.length?vrows.slice(0,VOPEN).map(vitem).join('')+(vrows.length>VOPEN?'</ol><details class="lex-fold"><summary>更多释义 · '+(vrows.length-VOPEN)+' 条</summary><ol class="lex-definitions lex-licensed" start="'+(VOPEN+1)+'">'+vrows.slice(VOPEN).map(vitem).join('')+'</ol></details><ol hidden>':''):'';
     const vcredit=licensed?.url?'<small class="lex-credit">释义来源 · <a href="'+esc(licensed.url)+'" target="_blank" rel="noopener">Vocabulary.com</a></small>':'<small class="lex-credit">释义来源 · Vocabulary.com</small>';
-    const vexamples=(d.licensedExamples||[]).slice(0,6).map(e=>{const line=typeof e==='string'?e:e.text,src=typeof e==='string'?'':e.source||'';return '<blockquote lang="en">'+mark(line)+'</blockquote>'+(src?'<small>'+esc(src)+'</small>':'')}).join('');
+    // licensedExamples: strings, or {text, title, author, date, url} (legacy {text, source} too); 5 shown
+    const vexamples=(d.licensedExamples||[]).filter(e=>e&&(typeof e==='string'||e.text)).slice(0,5).map(e=>{
+      if(typeof e==='string')return '<blockquote lang="en">'+mark(e)+'</blockquote>';
+      const label=[e.title||e.source,e.author,e.date&&String(e.date).slice(0,4)].filter(Boolean).map(String).join(' · ');
+      const src=label?(e.url&&/^https?:\/\//.test(e.url)?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>':esc(label)):'';
+      return '<blockquote lang="en">'+mark(e.text)+'</blockquote>'+(src?'<small class="lex-credit">'+src+'</small>':'');
+    }).join('');
     const licensedBlock=vsenses?section('释义','<ol class="lex-definitions lex-licensed">'+vsenses+'</ol>'+vcredit)+(vexamples?section('书刊例句',vexamples+vcredit.replace('释义来源','例句来源')):''):'';
     const senses=licensedBlock+(definitions?(vsenses?fold('课程义项 · '+(d.definitions||[]).length+' 条','<ol class="lex-definitions">'+definitions+'</ol>'):section('常用义项','<ol class="lex-definitions">'+definitions+'</ol>')):'');
     const practice=curated?fold('用一道题试试','<p lang="en">“We consider the bridge unsafe.” What have the speakers decided?</p><div class="lex-choices"><button type="button" data-bridge="choice">They are thinking about crossing it.</button><button type="button" data-bridge="opinion">They believe it is dangerous.</button></div><p role="status" class="lex-result"></p>'):recall(w,d);
