@@ -238,3 +238,5 @@ if((await post(other,0,{},origin,'student','owner')).status!==412)throw Error('s
  assert.equal(await act('login',{secret:'a'.repeat(40)}),200);
  assert.equal(current(),first);
 }
+
+await import('./test-reading-warmup.mjs');
