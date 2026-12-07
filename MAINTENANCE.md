@@ -1,5 +1,12 @@
 # Maintenance log
 
+## 2026-12-06 — Licensed examples integration (branch muse/licensed-examples)
+
+- Added `licensedExamples` (Vocabulary.com "Examples from books and articles", fetched from the corpus.vocabulary.com examples feed; source data `licensed-examples.jsonl`, 5,496 words scraped) to 3,057 of the 3,058 lexicon entries across all shards, 5 examples per word (15,274 items total); each item is {text, title, author, date, url} with date as a 4-digit year and url the article source link where available (Gutenberg items link to gutenberg.org/ebooks/<id>). Items with a book/article title were preferred when choosing the 5.
+- The one entry without examples is `id number`: Vocabulary.com returns no examples for it. The other two words with no examples (oceania, ottawa) are not shard entries. 2,436 further scraped words are not shard entries; their examples stay in the data file only, for future entry-building / 精读 use.
+- No other field of any entry changed (verified by deep-equality against the pre-patch shards after stripping the added key, on all 26 shards, including byte-level re-serialization).
+- Verified: `node scripts/build.mjs`, full `node scripts/test.mjs` pass. Frontend rendering is on Claude's branch `feature/licensed-examples` (5 examples per word, target word bolded, attribution line under each).
+
 ## 2026-12-06 · Reading warmup (v54, based on v53)
 
 Student entry → 我的精读 → 先练三题. Three original passages test meaning and textual evidence separately. Results stay in the open exercise. The return action restores the passage draft. Build, full regression suite and two-step interaction test passed with synthetic inputs. Site: https://pathless-english-demo.kyleforarsenal.chatgpt.site/. Follow-up: observe which clue choices confuse beginners before expanding the set.
