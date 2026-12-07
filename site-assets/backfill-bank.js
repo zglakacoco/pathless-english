@@ -1,23 +1,36 @@
 // Gap-word question bank (muse, checked by Grok, 2026-12-07).
 // Rows live in backfill-bank.json and are fetched only when a page needs them, so first paint is not slowed.
 // Row format matches practice.js WORDS: [word, 中文释义, sentence with [word], synonym, fill stem with ___, fill answer, band]
+// plus an 8th field: part of speech of the tested sense (n/v/adj/adv/prep/pron/det, from muse's POS table).
 (function(){
   let rows=null,loading=null,byWord=new Map();
-  const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
   const plain=s=>s.replace(/[\[\]]/g,'');
   function load(){
     if(rows)return Promise.resolve(rows);
     return loading||(loading=fetch('/backfill-bank.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(list=>{
-      rows=Array.isArray(list)?list.filter(r=>Array.isArray(r)&&r.length===7):[];
+      groups=null;rows=Array.isArray(list)?list.filter(r=>Array.isArray(r)&&(r.length===7||r.length===8)):[];
       byWord=new Map(rows.map(r=>[r[0].toLowerCase(),r]));
       return rows;
     }));
   }
-  // three wrong options from the same band (falls back to all rows), never equal to the answer
+  // three wrong options, never equal to the answer: same part of speech and band first,
+  // then same part of speech in any band, then same band, then anything (so the answer can't be spotted by word class)
+  let groups=null;
+  function group(key){
+    if(!groups){groups=new Map();const add=(k,r)=>{if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)};for(const r of rows){add('pb:'+r[7]+':'+r[6],r);add('p:'+r[7],r);add('b:'+r[6],r);add('all',r)}}
+    return groups.get(key)||[];
+  }
   function wrong(row,col){
-    const same=rows.filter(x=>x!==row&&x[6]===row[6]);
-    const pool=(same.length>=4?same:rows.filter(x=>x!==row)).map(x=>x[col]).filter(x=>x&&x!==row[col]);
-    return shuffle([...new Set(pool)]).slice(0,3);
+    const out=[],seen=new Set([row[col]]);
+    const keys=row[7]?['pb:'+row[7]+':'+row[6],'p:'+row[7],'b:'+row[6],'all']:['b:'+row[6],'all'];
+    for(const k of keys){
+      const g=group(k);
+      for(let tries=0;tries<g.length*2&&tries<200;tries++){
+        const x=g[Math.floor(Math.random()*g.length)];const v=x[col];
+        if(x!==row&&v&&!seen.has(v)){seen.add(v);out.push(v);if(out.length===3)return out}
+      }
+    }
+    return out;
   }
   // Practice items, same shape and wording as practice.js builds for WORDS rows.
   function practiceItems(){
