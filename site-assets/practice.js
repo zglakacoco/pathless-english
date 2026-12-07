@@ -86,6 +86,7 @@ for (const [word,type,stem,question,options,explanation,band,focus] of skillItem
 }
 corpus.push(...window.PathlessBuildSkillBank(window.PATHLESS_VOCAB));
 corpus.push(...window.PathlessReadingCases);
+if(window.PathlessCollocBank){const have=new Set(corpus.map(q=>q.id));corpus.push(...window.PathlessCollocBank.items().filter(q=>!have.has(q.id)))}
 // Alternatives for the original sentence-level synonym questions.
 const synonymAlternatives = {
  close:'connected by train|inside|far from', notice:'install|design|point out', improve:'test|display|maintain',
