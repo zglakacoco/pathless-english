@@ -65,7 +65,7 @@ window.PathlessBuildSkillBank = function (basic) {
     const others=[...all.keys()].filter(w=>w!==word).sort((a,b)=>score(b)-score(a));
     function score(w){return Number(w[0]===word[0])*4+Number(w.slice(-2)===word.slice(-2))*3-Math.abs(w.length-word.length)/8}
     put(word,band,'拼写',line,'根据语境和释义拼写单词 · '+zh,[word],line.replace('___',word)+' · '+def,'spell');
-    put(word,band,'听音辨词','','听发音，选出听到的单词。',[word,...others.slice(0,3)],word+' · '+zh+' · '+def,'listen');
+    put(word,band,'听音辨词','','听发音，拼写听到的单词。',[word],word+' · '+zh+' · '+def,'listen');
   }
   return items;
 };
