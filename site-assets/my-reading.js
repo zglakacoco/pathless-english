@@ -278,6 +278,7 @@ function entryView(){
 async function readView(){
   backBtn.hidden=false;backBtn.onclick=entryView;body.replaceChildren();el(body,'div','正在准备…','entry');
   await ready;
+  if(window.PathlessBackfill)await window.PathlessBackfill.load();
   const paras=current.replace(/\r/g,'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean);
   const counts=new Map();
   for(const p of paras)for(const m of p.matchAll(/[A-Za-z][A-Za-z’'-]*/g)){const l=lemma(m[0]);counts.set(l,(counts.get(l)||0)+1)}
@@ -312,7 +313,7 @@ async function readView(){
   // practice
   el(right,'h3','重点词练习');
   // spec: 2 questions per key word (weaker words get the easier kinds first); gap words get a guide card
-  const plan=keys.map(k=>{const qs=topic.get(k.w)?.questions||[],pref=k.s===2||k.s===null?['definition','synonym','fill']:['fill','synonym','definition'];return [k,pref.map(kind=>qs.find(x=>x.kind===kind)).filter(Boolean).slice(0,2)]});
+  const plan=keys.map(k=>{const qs=topic.get(k.w)?.questions||window.PathlessBackfill?.reading(k.w)||[],pref=k.s===2||k.s===null?['definition','synonym','fill']:['fill','synonym','definition'];return [k,pref.map(kind=>qs.find(x=>x.kind===kind)).filter(Boolean).slice(0,2)]});
   const score=el(right,'div','','muted');let done=0,ok=0;const total=plan.reduce((n,[,q])=>n+Math.max(1,q.length),0);
   const upd=()=>{score.textContent='已做 '+done+' / '+total+' · 对 '+ok};upd();
   for(const [k,list] of plan)for(const q of list.length?list:[null]){
