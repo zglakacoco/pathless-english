@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" font-family="sans-serif">
+  <line x1="70" y1="350" x2="500" y2="350" stroke="#333" stroke-width="2"/>
+  <line x1="70" y1="350" x2="70" y2="40" stroke="#333" stroke-width="2"/>
+  <polygon points="500,350 488,344 488,356" fill="#333"/>
+  <polygon points="70,40 64,52 76,52" fill="#333"/>
+  <text x="480" y="375" font-size="15" text-anchor="middle">Quantity</text>
+  <text x="30" y="200" font-size="15" text-anchor="middle" transform="rotate(-90 30 200)">Price</text>
+  <!-- demand curve D -->
+  <line x1="110" y1="60" x2="430" y2="320" stroke="#1a7f64" stroke-width="3"/>
+  <text x="440" y="330" font-size="16" fill="#1a7f64" font-weight="bold">D</text>
+  <!-- shifted curve D1 -->
+  <line x1="180" y1="60" x2="500" y2="320" stroke="#1a7f64" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="508" y="330" font-size="16" fill="#1a7f64" font-weight="bold">D1</text>
+  <!-- label A in the empty top area, with a leader line to point A -->
+  <text x="85" y="55" font-size="14" fill="#c0392b" font-weight="bold">A — high price, small quantity</text>
+  <line x1="150" y1="62" x2="166" y2="100" stroke="#c0392b" stroke-width="1.5"/>
+  <circle cx="170" cy="109" r="6" fill="#c0392b"/>
+  <!-- label B in the empty lower-left area, with a leader line up to point B -->
+  <text x="90" y="305" font-size="14" fill="#2471a3" font-weight="bold">B — lower price: extension in demand</text>
+  <line x1="350" y1="262" x2="350" y2="302" stroke="#2471a3" stroke-width="1.5"/>
+  <circle cx="350" cy="255" r="6" fill="#2471a3"/>
+  <!-- shift note along the bottom -->
+  <text x="90" y="338" font-size="14" fill="#7d3c98" font-weight="bold">D shifts to D1: increase in demand</text>
+</svg>

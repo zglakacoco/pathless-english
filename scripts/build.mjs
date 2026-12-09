@@ -1,5 +1,5 @@
 import {mkdirSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
-const types={json:'application/json; charset=utf-8',html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',jpg:'image/jpeg',mp4:'video/mp4'};
+const types={json:'application/json; charset=utf-8',html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',jpg:'image/jpeg',mp4:'video/mp4',svg:'image/svg+xml'};
 const assets={};
 for(const file of readdirSync('site-assets')){
   const ext=file.split('.').pop();

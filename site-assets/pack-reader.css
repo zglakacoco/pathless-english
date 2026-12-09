@@ -1,0 +1,72 @@
+/* IGCSE 经济学课包 (pack-reader.js): browse + lesson views.
+   Visual language follows subjects.css / ui-refresh.css variables. */
+.pk-entry .pk-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#econ-pack{color:var(--ink)}
+.pk-hero{background:var(--navy);color:#fff;border-radius:20px;padding:28px 32px;margin:18px 0 8px}
+.pk-hero .eyebrow{color:#a4ead1}
+.pk-hero h2{margin:6px 0;color:#fff}
+.pk-hero p{color:#d0dfe5;margin:4px 0;max-width:720px;line-height:1.65}
+.pk-hero .pk-progress{margin-top:14px;font-weight:700;color:#a4ead1}
+.pk-topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.pk-topbar .spacer{flex:1}
+.pk-unit{margin:26px 0 6px}
+.pk-unit-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:8px}
+.pk-unit-head .pk-unit-no{color:var(--teal);font-weight:800;font-size:13px;letter-spacing:.08em}
+.pk-unit-head h3{margin:0;font-size:20px;color:var(--navy)}
+.pk-unit-head .pk-unit-cn{color:var(--muted);font-size:15px}
+.pk-unit-head .pk-unit-count{margin-left:auto;color:var(--muted);font-size:13px}
+.pk-lessons{display:grid;gap:10px;margin-top:12px}
+.pk-lesson-row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;font:inherit;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 17px;color:var(--ink);cursor:pointer}
+.pk-lesson-row:hover{border-color:var(--teal)}
+.pk-lesson-row .pk-lno{color:var(--teal);font-weight:800;font-size:13px;white-space:nowrap}
+.pk-lesson-row b{display:block;font-size:16.5px;color:var(--navy)}
+.pk-lesson-row .pk-lcn{color:var(--ink);font-size:14.5px}
+.pk-lesson-row small{display:block;color:var(--muted);margin-top:2px}
+.pk-lesson-row .pk-status{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pk-lesson-row .pk-status.done{color:var(--teal)}
+.pk-head{margin:14px 0 4px}
+.pk-head .pk-ref{color:var(--teal);font-weight:800;font-size:13px;letter-spacing:.06em}
+.pk-head h2{margin:6px 0 2px;color:var(--navy);font-size:clamp(1.55rem,3.6vw,2.2rem)}
+.pk-head .pk-titlecn{color:var(--muted);font-size:17px}
+.pk-head .pk-band{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:99px;background:var(--mint);color:var(--teal-dark);font-size:12.5px;font-weight:700}
+.pk-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:16px 0}
+.pk-para{font:18.5px/1.9 var(--serif);margin:0 0 1em;color:var(--ink)}
+.pk-para:last-child{margin-bottom:0}
+.pk-w{cursor:pointer;border-radius:4px}
+.pk-w:hover{background:#e3f1ef}
+.pk-termhl{background:var(--amber-soft);box-shadow:inset 0 -2px var(--amber);font-weight:700;cursor:pointer;border-radius:4px;padding:0 1px}
+.pk-termhl:hover{background:#ffe9bd}
+.pk-hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.pk-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pk-term{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:12px;padding:14px 16px;background:#fbfdfe;min-width:0}
+.pk-term b{font-size:17px;color:var(--navy)}
+.pk-term .pk-gloss{color:var(--teal-dark);font-weight:700;margin:3px 0 6px}
+.pk-term p{margin:0;line-height:1.6;font-size:15px}
+.pk-term small{display:block;color:var(--muted);margin-top:8px}
+.pk-term .pk-open{margin-top:10px;font-size:13.5px;padding:6px 10px}
+.pk-term.flash{outline:3px solid var(--amber);outline-offset:2px}
+.pk-figure{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.pk-figure img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.pk-figure figcaption{color:var(--muted);font-size:14px;line-height:1.6;margin-top:10px;text-align:center}
+.pk-sec-title{font-size:20px;color:var(--navy);margin:26px 0 4px}
+.pk-score{color:var(--muted);font-size:14px;margin:6px 0 2px}
+#econ-pack fieldset{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;min-width:0}
+#econ-pack fieldset>strong{font-size:16.5px;color:var(--navy)}
+#econ-pack fieldset .pk-qtext{margin:8px 0 4px;line-height:1.65}
+#econ-pack fieldset blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid #9cc9c2;background:var(--paper);font-family:var(--serif);line-height:1.65}
+#econ-pack fieldset .opt{display:block;text-align:left;width:100%;margin:6px 0;white-space:normal;font:inherit;border-radius:10px;padding:9px 12px;border:1px solid #accac5;background:#fff;color:var(--ink);cursor:pointer}
+#econ-pack fieldset .opt:hover:not(:disabled){border-color:var(--teal)}
+#econ-pack fieldset .opt:disabled{opacity:1;cursor:default}
+#econ-pack fieldset .pk-why{margin-top:8px;line-height:1.65}
+#econ-pack fieldset .pk-reason{color:var(--muted);font-size:13.5px;margin-top:8px}
+.pk-selfrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pk-selfrow button{font:inherit;border-radius:10px;padding:9px 14px;border:1px solid #accac5;background:#fff;color:var(--ink);cursor:pointer}
+.pk-selfrow button:disabled{opacity:1;cursor:default}
+.pk-done-banner{background:var(--mint);border:1px solid var(--teal);color:var(--teal-dark);border-radius:12px;padding:14px 16px;margin:14px 0;font-weight:700;line-height:1.6}
+.pk-chips{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 4px}
+.pk-chip{font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;color:var(--ink);cursor:pointer}
+.pk-chip:hover{border-color:var(--teal)}
+.pk-chip b{color:var(--teal-dark)}
+.pk-chip small{color:var(--muted);margin-left:6px}
+.pk-loading{color:var(--muted);padding:30px 0}
+@media(max-width:700px){.pk-hero{padding:22px}.pk-card{padding:17px}.pk-para{font-size:17px}.pk-lesson-row{grid-template-columns:1fr}.pk-lesson-row .pk-status{white-space:normal}}

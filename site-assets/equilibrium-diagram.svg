@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" font-family="sans-serif">
+  <line x1="70" y1="350" x2="500" y2="350" stroke="#333" stroke-width="2"/>
+  <line x1="70" y1="350" x2="70" y2="40" stroke="#333" stroke-width="2"/>
+  <polygon points="500,350 488,344 488,356" fill="#333"/>
+  <polygon points="70,40 64,52 76,52" fill="#333"/>
+  <text x="480" y="375" font-size="15" text-anchor="middle">Quantity</text>
+  <text x="30" y="200" font-size="15" text-anchor="middle" transform="rotate(-90 30 200)">Price</text>
+  <!-- demand -->
+  <line x1="110" y1="60" x2="430" y2="320" stroke="#1a7f64" stroke-width="3"/>
+  <text x="438" y="330" font-size="16" fill="#1a7f64" font-weight="bold">D</text>
+  <!-- supply -->
+  <line x1="110" y1="320" x2="430" y2="60" stroke="#b9770e" stroke-width="3"/>
+  <text x="438" y="55" font-size="16" fill="#b9770e" font-weight="bold">S</text>
+  <!-- equilibrium point: lines cross at x=270, y=190 -->
+  <circle cx="270" cy="190" r="6" fill="#c0392b"/>
+  <line x1="70" y1="190" x2="270" y2="190" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="270" y1="190" x2="270" y2="350" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="278" y="182" font-size="15" fill="#c0392b" font-weight="bold">E — equilibrium</text>
+  <text x="52" y="195" font-size="15" fill="#c0392b" font-weight="bold">P</text>
+  <text x="262" y="372" font-size="15" fill="#c0392b" font-weight="bold">Q</text>
+</svg>

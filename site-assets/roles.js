@@ -1,7 +1,7 @@
 (()=>{
   const role=window.PathlessRole||'student',entry=window.PathlessEntry||'landing';
   const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-  const studentPages=new Set(['student','context-lab','vocab','subjects','econ-studio']);
+  const studentPages=new Set(['student','context-lab','vocab','subjects','econ-studio','econ-pack']);
   const teacherPages=new Set(['teacher','reading']);
   const route=(kind,page)=>'/?role='+kind+(page?'#'+page:'');
   const baseGo=window.go;
@@ -10,7 +10,7 @@
     if(teacherPages.has(page)&&(role!=='teacher'||entry==='landing')){location.href=route('teacher',page);return}
     if(studentPages.has(page)&&entry==='landing'){location.href=route('student',page);return}
     baseGo(page);
-    const parent = ['context-lab','vocab'].includes(page) ? 'student' : page === 'econ-studio' ? 'subjects' : page;
+    const parent = ['context-lab','vocab'].includes(page) ? 'student' : page === 'econ-studio' || page === 'econ-pack' ? 'subjects' : page;
     for (const button of nav.querySelectorAll('[data-page]')) {
       const active = button.dataset.page === parent;
       button.classList.toggle('active', active);

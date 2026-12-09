@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" font-family="sans-serif">
+  <line x1="70" y1="350" x2="500" y2="350" stroke="#333" stroke-width="2"/>
+  <line x1="70" y1="350" x2="70" y2="40" stroke="#333" stroke-width="2"/>
+  <polygon points="500,350 488,344 488,356" fill="#333"/>
+  <polygon points="70,40 64,52 76,52" fill="#333"/>
+  <text x="480" y="375" font-size="15" text-anchor="middle">Quantity</text>
+  <text x="30" y="200" font-size="15" text-anchor="middle" transform="rotate(-90 30 200)">Price</text>
+  <!-- supply curve S -->
+  <line x1="110" y1="320" x2="430" y2="60" stroke="#b9770e" stroke-width="3"/>
+  <text x="440" y="55" font-size="16" fill="#b9770e" font-weight="bold">S</text>
+  <!-- shifted curve S1 -->
+  <line x1="180" y1="320" x2="500" y2="60" stroke="#b9770e" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="508" y="55" font-size="16" fill="#b9770e" font-weight="bold">S1</text>
+  <!-- points on S -->
+  <circle cx="200" cy="247" r="6" fill="#2471a3"/>
+  <text x="120" y="230" font-size="14" fill="#2471a3" font-weight="bold">A — low price, small quantity</text>
+  <circle cx="350" cy="125" r="6" fill="#c0392b"/>
+  <text x="290" y="108" font-size="14" fill="#c0392b" font-weight="bold">B — higher price: extension in supply</text>
+  <!-- shift arrow -->
+  <line x1="250" y1="290" x2="315" y2="290" stroke="#7d3c98" stroke-width="2"/>
+  <polygon points="315,290 305,285 305,295" fill="#7d3c98"/>
+  <text x="225" y="278" font-size="14" fill="#7d3c98" font-weight="bold">increase in supply</text>
+</svg>
