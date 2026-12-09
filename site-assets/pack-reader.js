@@ -168,7 +168,6 @@ function renderLesson(lesson){
       el(c,'b',t.term);
       if(t.glossCn)el(c,'div',t.glossCn,'pk-gloss');
       el(c,'p',t.defEn||'');
-      if(t.entryStatus)el(c,'small',t.entryStatus);
       if(!/\s/.test(String(t.term||'').trim())){
         const b=el(c,'button','打开完整词条','btn secondary pk-open');b.type='button';
         b.onclick=()=>{mrec(lemma(t.term),'lookup');openLex(String(t.term).toLowerCase())};
@@ -280,7 +279,6 @@ async function renderSelfCheck(host,lesson,item,tick){
     const x=await lexEntry(item.word);
     body.textContent=x?.licensedGuide?.opening||x?.g?.[0]||x?.t?.[0]?.[0]||'这个词暂时没有导读，点正文里的词可以看完整词条。';
   }
-  if(item.reason)el(card,'div',item.reason,'pk-reason');
   const row=el(card,'div','','pk-selfrow');
   const yes=el(row,'button','我认识');yes.type='button';
   const no=el(row,'button','还不熟');no.type='button';
@@ -323,7 +321,7 @@ function completeLesson(lesson,st,host){
   const p=progress();p.lessons=p.lessons||{};
   p.lessons[lesson.id]={done:true,conceptRight:st.right,conceptTotal:(lesson.conceptChecks||[]).length,at:Date.now()};
   saveProgress(p);
-  const banner=el(host,'div','本课完成 ✓ 概念检查 '+st.right+' / '+st.total+'。词汇掌握进度已记入你的熟练度档案，回到目录可以继续下一课。','pk-done-banner');
+  const banner=el(host,'div','本课完成 ✓ 概念检查 '+st.right+' / '+(lesson.conceptChecks||[]).length+'。词汇掌握进度已记入你的熟练度档案，回到目录可以继续下一课。','pk-done-banner');
   banner.setAttribute('role','status');
   const b=el(banner,'button','返回课包目录','btn');b.type='button';b.style.marginLeft='10px';b.onclick=renderBrowse;
 }
