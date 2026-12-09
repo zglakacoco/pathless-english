@@ -1,5 +1,12 @@
 # Maintenance log
 
+## 2026-12-08 — Seven-ability question bank, rebased onto main 716762a (by muse)
+
+- Rebased the seven-ability self-test bank (176 → 336 core questions; all 40 core words covered by 词义识别、语境理解、近义替换、搭配辨析、拼写、听音辨词、知识迁移) onto main 716762a (PRs #16/#17/#18 merged). The v4 patch was based on d64392d and no longer applied; the rebase keeps PR #17's dictation rule (listening items are typed dictation, not multiple choice) and PR #18's backfill bank untouched.
+- Core 语境填空/语境多义 fold into 语境理解; the skill-bank expansions keep their own types, so the type filter still lists all nine. Vocabulary camp gains a 近义替换 (synonym) mode alongside the existing six.
+- Note: if merged, the in-site self-test total rises by 160 in a browser (336 core − 176 existing: 40 collocation + 40 transfer + 40 spelling + 40 listening; the listening items are generated only where speechSynthesis exists, as before); Grok would need to re-lock its evaluation after this lands. Merging is still awaiting the user's decision.
+- Verified on 716762a: `node --check` on both files, `scripts/build.mjs`, and the full `scripts/test.mjs` regression suite pass. Browser interaction QA not yet performed. A GitHub push does not deploy; merging is via PR, publishing via the current route.
+
 ## 2026-12-06 — Licensed examples integration (branch muse/licensed-examples)
 
 - Added `licensedExamples` (Vocabulary.com "Examples from books and articles", fetched from the corpus.vocabulary.com examples feed; source data `licensed-examples.jsonl`, 5,496 words scraped) to 3,057 of the 3,058 lexicon entries across all shards, 5 examples per word (15,274 items total); each item is {text, title, author, date, url} with date as a 4-digit year and url the article source link where available (Gutenberg items link to gutenberg.org/ebooks/<id>). Items with a book/article title were preferred when choosing the 5.
@@ -10,7 +17,6 @@
 ## 2026-12-06 · Reading warmup (v54, based on v53)
 
 Student entry → 我的精读 → 先练三题. Three original passages test meaning and textual evidence separately. Results stay in the open exercise. The return action restores the passage draft. Build, full regression suite and two-step interaction test passed with synthetic inputs. Site: https://pathless-english-demo.kyleforarsenal.chatgpt.site/. Follow-up: observe which clue choices confuse beginners before expanding the set.
-
 ## 2026-12-06 — Licensed senses integration + 120 new shard entries (branch muse/licensed-senses)
 
 - Added `licensedSenses` (Vocabulary.com senses: pos / definition / examples / synonyms, from the full structured re-scrape `full-defs2.jsonl`, 5,351 words with senses) to 2,793 existing lexicon entries across all shards; no other field of existing entries changed (verified by deep-equality against the pre-patch shards after stripping the added keys), except the two items below.

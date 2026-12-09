@@ -64,11 +64,104 @@ const FIXED=[
 ['reputation','搭配辨析','The school has a reputation ___ excellent teaching.','选择正确介词。',['for','with','by','at'],'have a reputation for = 因……而有声誉。',3],
 ['adapt','搭配辨析','It is hard to adapt ___ a different climate.','选择正确介词。',['to','of','at','by'],'adapt to = 适应。',3]
 ];
-const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};const TYPES=['词义识别','语境理解','近义替换','语境填空','语境多义','知识迁移','搭配辨析','拼写','听音辨词'];const corpus=[];for(const [w,meaning,sentence,syn,blank,answer,band] of WORDS){const others=WORDS.filter(x=>x[0]!==w&&x[1]!==meaning);const pool=others.filter(x=>x[6]===band);const choices=(correct,col)=>[correct,...shuffle([...new Set((pool.length>=4?pool:others).map(x=>x[col]).filter(x=>x!==correct))]).slice(0,3)];corpus.push({id:w+'-d',word:w,type:'词义识别',stem:`[${w}]`,question:'请选择最准确的基本词义。',options:choices(meaning,1),answer:meaning,explanation:`${w}：${meaning}。例句：${sentence.replace(/[\[\]]/g,'')}`,band},{id:w+'-c',word:w,type:'语境理解',stem:sentence,question:'结合上下文，高亮单词是什么意思？',options:choices(meaning,1),answer:meaning,explanation:`在该语境中，${w} 表示「${meaning}」。可用上下文判断，而不只是记住孤立词义。`,band},{id:w+'-s',word:w,type:'近义替换',stem:sentence,question:'哪个词最接近高亮单词在当前句中的含义？',options:choices(syn,3),answer:syn,explanation:`在这个语境中，${syn} 与 ${w} 的意思相近。替换时还需留意词形与语法。`,band},{id:w+'-f',word:w,type:'语境填空',stem:blank,question:'哪个单词最适合填入空白处？',options:choices(answer,0),answer,explanation:`正确答案是 ${answer}。${blank.replace('___',answer)} ｜ ${meaning}`,band})}FIXED.forEach(([w,type,stem,question,options,explanation,band],i)=>corpus.push({id:'extra-'+i,word:w,type,stem,question,options,answer:options[0],explanation,band}));
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};const TYPES=['词义识别','语境理解','近义替换','语境填空','语境多义','知识迁移','搭配辨析','拼写','听音辨词'];const corpus=[];for(const [w,meaning,sentence,syn,blank,answer,band] of WORDS){const others=WORDS.filter(x=>x[0]!==w&&x[1]!==meaning);const pool=others.filter(x=>x[6]===band);const choices=(correct,col)=>[correct,...shuffle([...new Set((pool.length>=4?pool:others).map(x=>x[col]).filter(x=>x!==correct))]).slice(0,3)];corpus.push({id:w+'-d',word:w,type:'词义识别',stem:`[${w}]`,question:'请选择最准确的基本词义。',options:choices(meaning,1),answer:meaning,explanation:`${w}：${meaning}。例句：${sentence.replace(/[\[\]]/g,'')}`,band},{id:w+'-c',word:w,type:'语境理解',stem:sentence,question:'结合上下文，高亮单词是什么意思？',options:choices(meaning,1),answer:meaning,explanation:`在该语境中，${w} 表示「${meaning}」。可用上下文判断，而不只是记住孤立词义。`,band},{id:w+'-s',word:w,type:'近义替换',stem:sentence,question:'哪个词最接近高亮单词在当前句中的含义？',options:choices(syn,3),answer:syn,explanation:`在这个语境中，${syn} 与 ${w} 的意思相近。替换时还需留意词形与语法。`,band},{id:w+'-f',word:w,type:'语境理解',stem:blank,question:'结合语境，哪个单词最适合填入空白处？',options:choices(answer,0),answer,explanation:`正确答案是 ${answer}。${blank.replace('___',answer)} ｜ ${meaning}`,band})}FIXED.forEach(([w,type,stem,question,options,explanation,band],i)=>corpus.push({id:'extra-'+i,word:w,type:type==='语境多义'?'语境理解':type,stem,question,options,answer:options[0],explanation,band}));
 // Context-specific senses and curated fill-in distractors prevent another valid answer.
 const senses={close:'距离近的',available:'可获得的',earn:'赢得',experience:'经历',remain:'保持某种状态',release:'发行',purpose:'目的',award:'奖项',benefit:'益处',result:'结果',support:'支持某个决定'};
 const distractors={close:['arrive','begin','travel'],notice:['invent','carry','repeat'],improve:['hide','damage','forget'],avoid:['celebrate','enjoy','recommend'],provide:['borrow','destroy','refuse'],decide:['describe','repair','collect'],expect:['refuse','recommend','avoid'],support:['abandon','ignore','oppose'],experience:['weather','equipment','distance'],purpose:['price','shape','color'],result:['window','ticket','journey'],available:['broken','absent','silent'],earn:['lose','throw','paint'],career:['meal','ticket','secret'],achieve:['destroy','ignore','deny'],remain:['escape','arrive','travel'],consider:['avoid','regret','forget'],require:['prevent','forbid','avoid'],maintain:['destroy','lose','abandon'],influence:['measure','store','fold'],release:['hide','cancel','damage'],responsibility:['temperature','distance','height'],award:['object','address','argument'],significant:['invisible','unrelated','empty'],proof:['excuse','rumor','guess'],reputation:['temperature','shape','distance'],dominate:['visit','leave','clean'],distinctive:['identical','ordinary','invisible'],controversy:['celebration','agreement','harmony'],phenomenal:['mediocre','ordinary','minor'],legend:['stranger','beginner','visitor'],adapt:['refuse','ignore','forget'],predict:['repair','clean','carry'],compare:['erase','hide','lose'],benefit:['mistake','problem','risk'],challenge:['reward','routine','holiday'],independent:['dependent','careless','silent'],efficient:['wasteful','broken','slow'],identify:['forget','hide','remove'],essential:['optional','useless','irrelevant']};
 for(const q of corpus){if(q.id.endsWith('-c')&&senses[q.word]){const old=q.answer;q.answer=senses[q.word];q.options=q.options.map(o=>o===old?q.answer:o);q.explanation=`在这个句子中，${q.word} 表示「${q.answer}」。请结合句子里的语境线索理解。`}if(q.id.endsWith('-f')&&distractors[q.word]){q.options=[q.answer,...distractors[q.word]]}}
+// Seven-ability expansion, modelled on Vocabulary.com: every core word is also tested on
+// collocation, spelling (typed), listening discrimination and transfer to a new context.
+const COLLOC={
+close:['My house is [close] ___ the station, so I walk there every day.','to',['with','from','at'],'close to 表示「靠近」，是固定搭配。'],
+notice:['Please take [notice] ___ the safety instructions before the trip.','of',['to','with','at'],'take notice of 表示「注意到、留意」。'],
+improve:['He hopes to [improve] ___ his last exam score.','on',['at','with','to'],'improve on 表示「超过、比……做得更好」。'],
+avoid:['You should [avoid] ___ late for the interview.','being',['be','to be','been'],'avoid 后接动名词：avoid doing sth。'],
+provide:['The hotel will [provide] guests ___ fresh towels.','with',['for','to','at'],'provide sb with sth 表示「为某人提供某物」。'],
+decide:['They need to [decide] ___ a date for the school trip.','on',['for','at','with'],'decide on 表示「就……作出决定」。'],
+expect:['I [expect] him ___ call back before dinner.','to',['for','that','will'],'expect sb to do sth 表示「预计某人会做某事」。'],
+support:['Many fans spoke in [support] ___ the team.','of',['for','to','with'],'in support of 表示「支持……」。'],
+experience:['She has ten years of [experience] ___ teaching young children.','in',['on','at','with'],'experience in (doing) sth 表示「在……方面的经验」。'],
+purpose:['I think he broke it ___ [purpose], not by accident.','on',['in','by','with'],'on purpose 表示「故意地」。'],
+result:['As a [result] ___ the heavy rain, the match was cancelled.','of',['from','with','by'],'as a result of 表示「由于……的结果」。'],
+available:['Extra chairs are [available] ___ request at the front desk.','on',['by','at','in'],'available on request 表示「索取即可提供」。'],
+earn:['He works hard to [earn] money ___ his family.','for',['to','with','by'],'earn money for his family 表示「挣钱养家」。'],
+career:['She is planning a [career] ___ medicine.','in',['on','at','for'],'a career in + 行业，表示「从事……的职业」。'],
+achieve:['Nothing great is [achieved] ___ hard work.','without',['except','unless','despite'],'without hard work 表示「没有付出努力」，与句意一致。'],
+remain:['Let us [remain] ___ touch after the course ends.','in',['on','with','at'],'remain in touch 表示「保持联系」。'],
+consider:['Would you [consider] ___ our English club?','joining',['join','to join','joined'],'consider 后接动名词：consider doing sth。'],
+require:['The course [requires] students ___ write a report.','to',['for','that','will'],'require sb to do sth 表示「要求某人做某事」。'],
+maintain:['They still [maintain] contact ___ each other by email.','with',['to','between','among'],'maintain contact with sb 表示「与某人保持联系」。'],
+influence:['A good advertisement can [influence] people ___ buying things they do not need.','into',['for','at','with'],'influence sb into doing sth 表示「影响某人去做某事」。'],
+release:['The tiger was [released] ___ the wild after it recovered.','into',['onto','for','as'],'release into the wild 表示「放归野外」。'],
+responsibility:['It is now your [responsibility] ___ lock the door at night.','to',['for','that','of'],'responsibility to do sth 表示「做某事的责任」。'],
+award:['They [awarded] her a gold medal ___ her brave action.','for',['with','by','as'],'award sb sth for sth 表示「因某事授予某人某物」。'],
+significant:['Regular exercise plays a [significant] role ___ keeping healthy.','in',['on','at','with'],'play a role in 表示「在……中起作用」。'],
+proof:['Do you have any [proof] ___ your age?','of',['for','about','on'],'proof of 表示「……的证据」。'],
+reputation:['She has a [reputation] ___ a strict but fair teacher.','as',['for','like','of'],'a reputation as 表示「以某种身份闻名」；reputation for 后接品质或行为。'],
+dominate:['The team [dominated] the game from start ___ finish.','to',['at','by','with'],'from start to finish 表示「从头到尾」。'],
+distinctive:['A [distinctive] feature ___ this bird is its long red tail.','of',['from','with','in'],'a feature of 表示「……的一个特征」。'],
+controversy:['The article stirred ___ a lot of [controversy].','up',['on','out','off'],'stir up controversy 表示「激起争议」。'],
+phenomenal:['Sales grew at a [phenomenal] ___.','rate',['price','height','weight'],'at a phenomenal rate 表示「以惊人的速度」。'],
+legend:['He will go down ___ a football [legend].','as',['like','for','in'],'go down as 表示「以……身份被铭记」。'],
+adapt:['The famous novel was [adapted] ___ a film in 2020.','into',['onto','for','as'],'adapt A into B 表示「把 A 改编成 B」。'],
+predict:['It is hard to [predict] ___ the weather will be like tomorrow.','what',['that','which','it'],'predict what ... will be like 表示「预测……会是什么样」。'],
+compare:['After the exam, the students [compared] notes ___ each other.','with',['to','from','by'],'compare notes with sb 表示「与某人交流看法、对答案」。'],
+benefit:['You can [benefit] ___ reading the passage twice.','from',['with','of','at'],'benefit from 表示「从……中受益」。'],
+challenge:['She rose ___ the [challenge] and finished the race.','to',['for','at','with'],'rise to the challenge 表示「迎接挑战」。'],
+independent:['The country became [independent] ___ Britain in 1947.','of',['with','against','by'],'independent of 表示「独立于……」。'],
+efficient:['This washing machine is [efficient] ___ using water and power.','in',['on','for','with'],'efficient in (doing) sth 表示「在……方面效率高」。'],
+identify:['The witness [identified] the man ___ the robber.','as',['for','like','with'],'identify sb as 表示「确认某人是……」。'],
+essential:['Fresh water is [essential] ___ life on the island.','for',['in','with','at'],'essential for 表示「对……必不可少」。']
+};
+const TRANSFER={
+close:'The final was a ___ game, and either team could have won in the last minute.',
+notice:'If you look closely, you can ___ tiny insects moving under the leaf.',
+improve:'He trained every morning to ___ his best swimming time.',
+avoid:'To keep your teeth healthy, ___ sweet drinks before bed.',
+provide:'Tall trees ___ cool shade for the animals below.',
+decide:'After checking the map, we had to ___ which road to take.',
+expect:'After the long dry season, farmers ___ rain every day.',
+support:'Her parents always ___ her while she prepared for the dance competition.',
+experience:'Her summer job at the zoo was an unforgettable ___.',
+purpose:'The ___ of this red button is to restart the machine.',
+result:'The ___ of the science experiment surprised the whole class.',
+available:'Clean drinking water is not ___ in every mountain village.',
+earn:'He hopes to ___ a place on the school basketball team.',
+career:'His football ___ lasted twenty years before he became a coach.',
+achieve:'You can ___ a lot if you practise a little every day.',
+remain:'After the storm, only two old trees ___ standing by the river.',
+consider:'After the game, we ___ him the best player on the team.',
+require:'This job will ___ you to travel to other cities every month.',
+maintain:'It costs a lot of money to ___ an old house.',
+influence:'The weather can ___ the result of an outdoor match.',
+release:'At dawn, they will ___ the baby sea turtles back into the ocean.',
+responsibility:'Checking the tickets at the door is the guide’s ___.',
+award:'The judges will ___ the first prize to the youngest singer.',
+significant:'The new bridge made a ___ difference to travel time in the town.',
+proof:'The footprints in the snow were ___ that someone had passed this way.',
+reputation:'The little hotel has a ___ for being clean and quiet.',
+dominate:'One tall office building seems to ___ the whole skyline.',
+distinctive:'This butterfly has a ___ pattern of orange and black on its wings.',
+controversy:'The plan to cut down the old trees caused ___ in the town.',
+phenomenal:'The young chess player showed ___ memory for hundreds of past games.',
+legend:'According to an old ___, a dragon once lived inside this mountain.',
+adapt:'It took the new students a few weeks to ___ to life at the school.',
+predict:'No one could ___ that the small bookshop would become so popular.',
+compare:'In your essay, ___ the lives of children in the city and in the countryside.',
+benefit:'One ___ of living near the sea is the fresh air every morning.',
+challenge:'For a young dancer, the hardest ___ is keeping balance during turns.',
+independent:'After many years, the small country finally became ___.',
+efficient:'This new bus route is more ___ because it stops less often.',
+identify:'The police used the camera record to ___ the driver of the car.',
+essential:'A good map is ___ for hiking alone in the mountains.'
+};
+const CAN_SPEAK=typeof window!=='undefined'&&'speechSynthesis' in window;
+for(const [w,meaning,sentence,syn,blank,answer,band] of WORDS){
+const col=COLLOC[w];if(col)corpus.push({id:w+'-col',word:w,type:'搭配辨析',stem:col[0],question:'选择与句中词最常搭配的选项。',options:[col[1],...col[2]],answer:col[1],explanation:col[3],band});
+const ts=TRANSFER[w];if(ts){const pool=WORDS.filter(x=>x[0]!==w&&x[6]===band);const src=pool.length>=3?pool:WORDS.filter(x=>x[0]!==w);const opts=[w,...shuffle(src.map(x=>x[0])).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3)];corpus.push({id:w+'-t',word:w,type:'知识迁移',stem:ts,question:'这是一个新场景。哪个单词最适合填入空白处？',options:opts,answer:w,explanation:`新语境中仍然用 ${w}（${meaning}）：${ts.replace('___',w)} 把学过的词义迁移到没见过的句子里，才算真正会用。`,band})}
+corpus.push({id:w+'-sp',word:w,type:'拼写',mode:'spell',options:[w],stem:`${meaning} · ${syn}`,question:`根据释义拼写这个单词。提示句：${blank}`,hint:`首字母 ${w[0]} · 共 ${w.length} 个字母`,answer:w,explanation:`${w}：${meaning}。例句：${sentence.replace(/[\[\]]/g,'')}`,band});
+if(CAN_SPEAK){corpus.push({id:w+'-li',word:w,type:'听音辨词',mode:'listen',stem:'Listen carefully',question:'听发音，把你听到的单词拼写出来。',options:[w],answer:w,explanation:`你听到的是 ${w}：${meaning}。把发音和词形对上，是听力辨词的关键。`,band})}
+}
 const skillItems = [
   ['credit','语境多义','The poster gave [credit] to Mei for drawing the map.','What did Mei receive?',['recognition','a loan','permission','a refund'],'for drawing the map 交代了贡献。give someone credit for something 表示肯定某人的功劳。',2,'先看谁做了什么，再判断 credit 指金钱还是评价。'],
   ['close','语境多义','The final score was 51 to 50. It was a [close] game.','Which meaning fits?',['decided by a small margin','played nearby','kept private','ended early'],'比分只差一分，close 描述双方实力或结果很接近。',1,'看数字描述的是距离、时间，还是比赛结果。'],
