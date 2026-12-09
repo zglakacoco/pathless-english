@@ -1,5 +1,10 @@
 # Maintenance log
 
+## 2026-12-10 — Backfill bank: abortion / gay rows restored (by muse)
+
+- The user ruled (2026-12-10) that the two Phase 1 rows held out of PR #18 pending a decision — `abortion` and `gay` — stay in the bank exactly as generated. `backfill-bank.json` is regenerated from the verified `rows-all.json` order with the two rows back at their original positions (POS fields from `backfill-pos.json`: abortion n, gay adj). Bank grows 2,088 → 2,090 words (8,352 → 8,360 servable backfill questions); no other row changed.
+- Verified: `scripts/build.mjs` and the full `scripts/test.mjs` suite pass. A GitHub push does not deploy; publishing is via the current Sites route.
+
 ## 2026-12-08 — Seven-ability question bank, rebased onto main 716762a (by muse)
 
 - Rebased the seven-ability self-test bank (176 → 336 core questions; all 40 core words covered by 词义识别、语境理解、近义替换、搭配辨析、拼写、听音辨词、知识迁移) onto main 716762a (PRs #16/#17/#18 merged). The v4 patch was based on d64392d and no longer applied; the rebase keeps PR #17's dictation rule (listening items are typed dictation, not multiple choice) and PR #18's backfill bank untouched.
