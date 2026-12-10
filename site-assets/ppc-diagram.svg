@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" font-family="sans-serif">
+  <!-- axes -->
+  <line x1="70" y1="350" x2="480" y2="350" stroke="#333" stroke-width="2"/>
+  <line x1="70" y1="350" x2="70" y2="40" stroke="#333" stroke-width="2"/>
+  <polygon points="480,350 468,344 468,356" fill="#333"/>
+  <polygon points="70,40 64,52 76,52" fill="#333"/>
+  <text x="470" y="375" font-size="15" text-anchor="middle">Bicycles</text>
+  <text x="30" y="200" font-size="15" text-anchor="middle" transform="rotate(-90 30 200)">Rice (tonnes)</text>
+  <!-- PPC curve: from (70,70) to (450,350), concave to origin -->
+  <path d="M 70 70 Q 300 110 450 350" fill="none" stroke="#1a7f64" stroke-width="3"/>
+  <text x="330" y="120" font-size="15" fill="#1a7f64" font-weight="bold">PPC</text>
+  <!-- point A on curve (t=0.5 of the quadratic) -->
+  <circle cx="280" cy="160" r="6" fill="#c0392b"/>
+  <text x="294" y="154" font-size="15" fill="#c0392b" font-weight="bold">A — on the curve: full use of resources</text>
+  <!-- point B inside -->
+  <circle cx="200" cy="260" r="6" fill="#2471a3"/>
+  <text x="214" y="266" font-size="15" fill="#2471a3" font-weight="bold">B — inside: resources wasted</text>
+  <!-- point C outside -->
+  <circle cx="330" cy="90" r="6" fill="#7d3c98"/>
+  <text x="344" y="86" font-size="15" fill="#7d3c98" font-weight="bold">C — outside: impossible for now</text>
+</svg>

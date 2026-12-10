@@ -182,7 +182,7 @@
 
 // Sub-pages opened directly (vocab, context-lab, econ-studio) highlight their parent in the main nav.
 (()=>{
-  const parentOf={'context-lab':'student',vocab:'student','econ-studio':'subjects',reading:'teacher'};
+  const parentOf={'context-lab':'student',vocab:'student','econ-studio':'subjects','econ-pack':'subjects',reading:'teacher'};
   const mark=()=>{
     const id=document.querySelector('.page.active')?.id;const parent=parentOf[id];
     if(!parent)return;

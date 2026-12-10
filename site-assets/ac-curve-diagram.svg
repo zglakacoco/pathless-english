@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" font-family="sans-serif">
+  <line x1="70" y1="350" x2="500" y2="350" stroke="#333" stroke-width="2"/>
+  <line x1="70" y1="350" x2="70" y2="40" stroke="#333" stroke-width="2"/>
+  <polygon points="500,350 488,344 488,356" fill="#333"/>
+  <polygon points="70,40 64,52 76,52" fill="#333"/>
+  <text x="480" y="375" font-size="15" text-anchor="middle">Output</text>
+  <text x="30" y="200" font-size="15" text-anchor="middle" transform="rotate(-90 30 200)">Cost per unit</text>
+  <!-- U-shaped average cost curve -->
+  <path d="M 110 80 Q 260 330 430 100" fill="none" stroke="#1a7f64" stroke-width="3"/>
+  <text x="150" y="60" font-size="15" fill="#1a7f64" font-weight="bold">average cost</text>
+  <!-- lowest point of the U (t=0.52 of the quadratic) -->
+  <circle cx="270" cy="211" r="6" fill="#c0392b"/>
+  <text x="270" y="245" font-size="14" text-anchor="middle" fill="#c0392b" font-weight="bold">lowest average cost</text>
+  <text x="90" y="338" font-size="14" fill="#555">Falling: fixed costs spread over more units. Rising: diseconomies of scale.</text>
+</svg>
