@@ -345,24 +345,20 @@
      "source": "backfill"
     },
     {
-     "word": "profit",
+     "word": "risk",
      "count": 2,
      "source": "topic"
     },
     {
-     "word": "risk",
      "count": 2,
-     "source": "topic"
+     "source": "backfill",
+     "word": "entrepreneur"
     }
    ],
    "pendingPractice": [
     {
      "word": "labour",
      "reason": "题库暂无 labour 的题（只有美式 labor），见补齐清单 A 组"
-    },
-    {
-     "word": "entrepreneur",
-     "reason": "缺口词，无词条无题，见补齐清单 A 组优先项"
     }
    ]
   },
@@ -860,10 +856,6 @@
    "pendingPractice": [
     {
      "reason": "缺口词，无词条无题，见补齐清单 A 组",
-     "word": "substitute"
-    },
-    {
-     "reason": "缺口词，无词条无题，见补齐清单 A 组",
      "word": "complement"
     }
    ],
@@ -898,8 +890,8 @@
     },
     {
      "count": 2,
-     "source": "topic",
-     "word": "fashion"
+     "source": "backfill",
+     "word": "substitute"
     }
    ]
   },
@@ -2568,12 +2560,12 @@
     {
      "count": 2,
      "source": "topic",
-     "word": "expand"
+     "word": "primary"
     },
     {
      "count": 2,
-     "source": "topic",
-     "word": "primary"
+     "source": "backfill",
+     "word": "merger"
     }
    ]
   },
@@ -3836,7 +3828,7 @@
       "0.4%",
       "104%"
      ],
-     "q": "If the consumer prices index rises from 100 to 104 in one year, the inflation rate is…",
+     "q": "If the consumer price index rises from 100 to 104 in one year, the inflation rate is…",
      "why": "(104 − 100) / 100 = 4%. The index measures how much the average price level has risen."
     },
     {
@@ -3880,7 +3872,7 @@
      "defEn": "an index measuring the change in the average price of a typical basket of goods and services bought by households",
      "entryStatus": "术语短语，新建课包术语卡",
      "glossCn": "消费者价格指数（CPI）",
-     "term": "consumer prices index (CPI)"
+     "term": "consumer price index (CPI)"
     },
     {
      "defEn": "inflation caused by total demand growing faster than the economy's ability to supply goods and services",
@@ -3933,7 +3925,7 @@
      "word": "deflation"
     }
    ],
-   "text": "Inflation, from Lesson 22, is measured mainly by the **consumer prices index (CPI)**. Officials track the prices of a 'basket' of goods and services that a typical household buys — food, housing, transport, entertainment. If the index rises from 100 to 105 over a year, prices have risen by 5%: the inflation rate is 5%. Central banks watch the consumer prices index closely; many aim to keep inflation near 2%.\n\nInflation has two main causes. **Demand-pull inflation** happens when total demand grows faster than the economy can supply: 'too much money chasing too few goods'. It strikes when the economy is booming and close to full capacity. **Cost-push inflation** starts on the other side: production costs rise — wages, oil, imported materials, or a weaker currency making imports more expensive — and firms pass the higher costs into their prices.\n\nThe two causes feel different: demand-pull inflation at least arrives with a booming economy, while cost-push inflation can arrive together with falling output, which makes it much harder to fight. Why does inflation matter? It eats the purchasing power of money. Savers watch their savings shrink in real terms, while borrowers gain, because they repay their debts in money that is worth less. People on fixed incomes, such as pensioners, can buy less each year. Firms face constant repricing and planning becomes guesswork, so investment suffers. A country's exports become expensive abroad, hurting its trade. And if workers demand higher wages to catch up with prices, and firms raise prices to cover the wages, a dangerous wage-price spiral can begin.\n\nThe opposite problem, **deflation** — a general fall in prices — sounds pleasant but is dangerous too. If people expect prices to fall, they delay spending; debts grow heavier in real terms; and recessions can deepen. Once deflation takes hold, it is hard to escape. That is why central banks aim for low, stable, positive inflation — not zero, and never out of control.",
+   "text": "Inflation, from Lesson 22, is measured mainly by the **consumer price index (CPI)**. Officials track the prices of a 'basket' of goods and services that a typical household buys — food, housing, transport, entertainment. If the index rises from 100 to 105 over a year, prices have risen by 5%: the inflation rate is 5%. Central banks watch the consumer price index closely; many aim to keep inflation near 2%.\n\nInflation has two main causes. **Demand-pull inflation** happens when total demand grows faster than the economy can supply: 'too much money chasing too few goods'. It strikes when the economy is booming and close to full capacity. **Cost-push inflation** starts on the other side: production costs rise — wages, oil, imported materials, or a weaker currency making imports more expensive — and firms pass the higher costs into their prices.\n\nThe two causes feel different: demand-pull inflation at least arrives with a booming economy, while cost-push inflation can arrive together with falling output, which makes it much harder to fight. Why does inflation matter? It eats the purchasing power of money. Savers watch their savings shrink in real terms, while borrowers gain, because they repay their debts in money that is worth less. People on fixed incomes, such as pensioners, can buy less each year. Firms face constant repricing and planning becomes guesswork, so investment suffers. A country's exports become expensive abroad, hurting its trade. And if workers demand higher wages to catch up with prices, and firms raise prices to cover the wages, a dangerous wage-price spiral can begin.\n\nThe opposite problem, **deflation** — a general fall in prices — sounds pleasant but is dangerous too. If people expect prices to fall, they delay spending; debts grow heavier in real terms; and recessions can deepen. Once deflation takes hold, it is hard to escape. That is why central banks aim for low, stable, positive inflation — not zero, and never out of control.",
    "titleCn": "通货膨胀：物价为什么涨",
    "titleEn": "Inflation: Why Prices Rise",
    "vocabPractice": [
@@ -4741,14 +4733,6 @@
     {
      "reason": "缺口词，无词条无题，见补齐清单国际组",
      "word": "globalisation"
-    },
-    {
-     "reason": "缺口词，无词条无题，见补齐清单国际组",
-     "word": "tariff"
-    },
-    {
-     "reason": "缺口词，无词条无题，见补齐清单国际组",
-     "word": "quota"
     }
    ],
    "text": "**Globalisation** is the process that created the world of Lesson 33: economies becoming deeply interconnected through trade, investment, migration and flows of information. It was driven by collapsing transport and communication costs — container ships, the internet — by governments lowering trade barriers, and by **multinational companies**: firms like Apple, Toyota or Unilever that design in one country, manufacture in several others and sell everywhere. A multinational company buys, sells and pays wages in many currencies at once. It brings jobs, investment and technology to the countries it enters — but it can also shift production wherever costs are lowest, and its profits flow home to another country.\n\nDespite the gains from free trade, governments often restrict it. The main tools are protectionist measures. A **tariff** is a tax on imported goods: it raises the price of imports, making home products more competitive, and earns the government revenue. A **quota** is a direct limit on the quantity of a good that may be imported. Governments also subsidise their own exporters, or ban imports from a country entirely.\n\nWhether the tool is a tariff or a quota, the reasons given for protection are real: to shelter infant industries until they can compete; to protect jobs in declining industries, where import competition is creating structural unemployment; to stop dumping, where foreign firms sell below cost to destroy rivals; to keep strategic industries — food, energy, defence — safe at home; and to raise revenue.\n\nBut restrictions have costs, and they fall on the restricting country itself: consumers pay higher prices and get less choice; protected firms, safe from competition, grow lazy and inefficient; and other countries retaliate, starting trade wars in which everyone's exports suffer. Globalisation and protection are the two forces pulling world trade in opposite directions — and the balance between them shapes the prices in every shop you enter.",
@@ -4768,11 +4752,6 @@
     {
      "count": 2,
      "source": "topic",
-     "word": "currency"
-    },
-    {
-     "count": 2,
-     "source": "topic",
      "word": "export"
     },
     {
@@ -4782,8 +4761,13 @@
     },
     {
      "count": 2,
-     "source": "topic",
-     "word": "competition"
+     "source": "backfill",
+     "word": "tariff"
+    },
+    {
+     "count": 2,
+     "source": "backfill",
+     "word": "quota"
     }
    ]
   },
