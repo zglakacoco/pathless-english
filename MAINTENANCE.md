@@ -1,5 +1,13 @@
 # Maintenance log
 
+## 2026-12-12 — Economics gap-word backfill merged + CPI name normalised (branch muse/gap-backfill-merge)
+
+- The five economics gap words that passed Grok QA (batch 1: entrepreneur, tariff, quota, substitute; batch 2: merger) are integrated. `backfill-bank.json` gains the 5 rows in WORDS format + POS `n`: bank 2,090 → 2,095 words (8,360 → 8,380 backfill questions; site total 9,278 → 9,298). The other batch-1 candidates stay out per Grok rulings (inflation/deflation/productivity/depreciation/labour withdrawn; subsidy already in bank; immigration synonym ruled non-substitutable).
+- Lexicon: none of the five had entries; minimal teaching entries (definition/Chinese/example from the textbook glossary, IPA, empty reference fields — no licensedGuide/licensedSenses, since the content is not Vocabulary.com's) added to lexicon-e/t/q/s/m shards; `lexicon-index.json` 3,058 → 3,063.
+- Pack practice landings in `pack-lessons.json`: entrepreneur → L2, substitute → L6, tariff + quota → L34 (all moved out of pendingPractice, count 2, source backfill); merger → L18 (it was a key term there but had no pendingPractice entry). All five lessons were at the 6-word/12-question cap, so one word was displaced in each: L2 profit (practised in L7/L12/L20 as well), L6 fashion (subset of taste, the demand determinant), L34 currency (core of L35/L36) and competition (practised in six lessons), L18 expand (generic verb, not a key term). Remaining pendingPractice words stay as self-check cards.
+- CPI naming normalised to the standard term: "consumer prices index" → "consumer price index" (4 places in pack-lessons.json: L28 text ×2, term card, concept check; verified the site copy otherwise matched the local source exactly).
+- No test assertions hard-lock these counts, so `scripts/test.mjs` is unchanged. Verified: `node scripts/build.mjs` and full `node scripts/test.mjs` pass. Merging does not deploy; GPT publishes via Sites as usual.
+
 ## 2026-12-10 — IGCSE Economics course pack frontend (branch muse/econ-pack-frontend)
 
 - New student feature 「经济学课包 · 章节精读」 implementing pack spec v1.2 (data produced by muse, student-perspective QA by Grok; all 36 lessons finalized in the room). Entry card on the 学科能力 (subjects) page after #subjectChoices; opens a new `#econ-pack` page (added to roles.js studentPages with parent subjects, and to ui-refresh.js parentOf).
