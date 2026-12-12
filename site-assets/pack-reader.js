@@ -273,7 +273,10 @@ function renderLesson(lesson){
   }
   el(page,'p','点任意单词看小卡；黄色标出的是本课术语，点开有 Explain 讲解。','pk-hint');
   const checkState={answered:0,right:0,total:(lesson.conceptChecks||[]).length};
-  const summaryHost=el(page,'div');
+  // Created detached and appended at the very end of the lesson (after vocab
+  // practice + cross-links) so the completion banner / word cards land there,
+  // not under the hook. Concept-check closures fill it on completion.
+  const summaryHost=document.createElement('div');summaryHost.className='pk-summary';
   if(content?.pages?.length){
     content.pages.forEach((pg,pi)=>{
       const sec=el(page,'section','','pk-page');
@@ -327,6 +330,8 @@ function renderLesson(lesson){
       b.onclick=()=>{const target=byId.get(x.fromLesson);if(target)renderLesson(target)};
     }
   }
+  // completion summary (banner + 本课生词卡 + 今日复习) goes last
+  page.append(summaryHost);
   window.scrollTo?.(0,0);
 }
 function renderBlock(sec,block,lesson){
@@ -420,9 +425,21 @@ function ensurePop(){
   pop=document.createElement('aside');pop.className='pk-pop';pop.hidden=true;
   pop.setAttribute('role','dialog');pop.setAttribute('aria-label','单词小卡');
   document.body.append(pop);
-  document.addEventListener('click',e=>{if(pop&&!pop.hidden&&!pop.contains(e.target)&&e.target!==popAnchor)hideWordCard()});
+  // A click handler inside the card may remove its own button (e.g. Explain
+  // expands and removes itself); by the time the event bubbles here the
+  // target is detached and pop.contains() is false, which must not count
+  // as an outside click.
+  document.addEventListener('click',e=>{if(pop&&!pop.hidden&&e.target.isConnected!==false&&!pop.contains(e.target)&&e.target!==popAnchor)hideWordCard()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')hideWordCard()});
   window.addEventListener('resize',hideWordCard);
+  // The card is fixed-positioned next to its anchor word; any page scroll
+  // would detach it from that word, so close on scroll. Capture phase also
+  // catches nested scrollers; scrolling inside the card itself is exempt.
+  window.addEventListener('scroll',e=>{
+    if(pop.hidden)return;
+    if(e.target&&e.target.nodeType&&pop.contains(e.target))return;
+    hideWordCard();
+  },{capture:true,passive:true});
   return pop;
 }
 function hideWordCard(){if(pop)pop.hidden=true;popAnchor=null}
