@@ -76,7 +76,7 @@ function tone(f0,f1,t0,dur,type,vol){
 const sfx={
   tap:()=>tone(660,880,0,.07,'sine',.05),
   right:()=>{tone(784,784,0,.12,'sine',.1);tone(1047,1047,.09,.16,'sine',.1)},
-  wrong:()=>tone(220,164,0,.22,'triangle',.1),
+  wrong:()=>tone(196,174,0,.18,'sine',.05),
   done:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,f,i*.1,.22,'sine',.1))},
 };
 function soundToggle(parent){
@@ -467,13 +467,28 @@ function openWordCard(raw,lesson,anchor){
   const kt=findKeyTerm(lesson,w)||findKeyTerm(lesson,raw);
   showWordCard({display:raw,key:w,lesson,anchor,kt,showExplain:false});
 }
+// Closed-class function words: tapping one still opens the card, but it must
+// not enter the capture archive or the review queue — a `lookup` event makes
+// a word due today, so the/like-style taps flooded 今日复习 (Claude review
+// 2026-12-13). Key terms are exempt (none are function words, but the term
+// card path stays authoritative). 还不熟 still force-enqueues any word.
+const FUNCTION_WORDS=new Set(('the a an and or but if then else when while although though because since unless until so as than that which who whom whose what where why how '+
+'all any both each few more most other some such no nor not only own same too very can will just should now '+
+'i me my we our you your he him his she her it its they them their this these those there here '+
+'be am is are was were been being have has had having do does did doing would could shall may might must '+
+'of at by for with about against between into through during before after above below to from up down in out on off over under again further once '+
+'like per via upon among within without across behind beyond plus except also either neither whether quite almost already still yet ever never always often sometimes').split(' '));
 async function showWordCard({display,key,lesson,anchor,kt,showExplain}){
   ensurePop();popAnchor=anchor||null;
-  sfx.tap();
+  // No tap sound on word lookup (Claude review); answer/feedback sounds stay.
   const single=!/\s/.test(key);
-  // capture + lookup bookkeeping (same semantics as before: lookup = due today)
-  if(lesson)capture(lesson.id,lessonLabel(lesson),key,1);
-  if(single)mrec(key,'lookup');
+  const functionWord=single&&!kt&&FUNCTION_WORDS.has(key);
+  // capture + lookup bookkeeping. Lookup = due today, so skip it for function
+  // words and for words already mastered (state 0): a casual tap must not
+  // drag a mastered word back into today's queue. Capture (provenance +
+  // lesson-end word cards) still records mastered/content words.
+  if(lesson&&!functionWord)capture(lesson.id,lessonLabel(lesson),key,1);
+  if(single&&!functionWord&&masteryState(key)!==0)mrec(key,'lookup');
   const explain=explainByTerm.get(key)||(kt?explainByTerm.get(String(kt.term).toLowerCase()):null);
   pop.replaceChildren();
   const top=el(pop,'div','','pk-pop-top');
@@ -711,7 +726,9 @@ function renderReviewVocab(host,item,finish){
   const qs=tm.get(word)?.questions||window.PathlessBackfill?.reading?.(word)||[];
   const q=['definition','synonym','fill'].map(k=>qs.find(x=>x.kind===k)).find(Boolean);
   if(q){
-    el(card,'strong',word);
+    // No target-word header here: for fill/synonym items the word itself is
+    // among the options, so showing it above the stem leaks the answer
+    // (Claude review 2026-12-13). The self-check branch below keeps it.
     if(q.passage)el(card,'blockquote',String(q.passage).replace(/[{}]/g,''));
     el(card,'div',q.prompt||'','pk-qtext');
     const opts=shuffle([...new Set([q.answer,...(q.distractors||[])])]);

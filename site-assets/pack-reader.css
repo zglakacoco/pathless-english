@@ -125,3 +125,13 @@
 .pk-next{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.pk-page,.pk-check,.pk-pop,.pk-review-card{animation:none}#econ-pack fieldset .opt{transition:none}}
 @media(max-width:700px){.pk-page .pk-para{font-size:17px}.pk-hook p{font-size:16.5px}}
+/* Narrow screens: word card becomes a bottom drawer. The fixed
+   访客·切换账号 button (sync.js, bottom-right, z-index 10000) overlapped the
+   popover's 还不熟，加入复习 button (Claude review 2026-12-13), so the drawer
+   sits above it and spans the full width; inline left/top from positionPop
+   are overridden. Desktop keeps the anchored popover. */
+@media(max-width:700px){
+  .pk-pop{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:75vh;border-radius:18px 18px 0 0;z-index:10001;padding-bottom:calc(16px + env(safe-area-inset-bottom));animation:pkDrawer .22s ease both}
+  @keyframes pkDrawer{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.pk-pop{animation:none}}
