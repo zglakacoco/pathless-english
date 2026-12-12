@@ -1,0 +1,3343 @@
+{
+ "pack": "igcse-economics",
+ "note": "Wondering-style rewritten lesson content (hook + paged blocks), Grok-QA-passed 2026-12-12. keyTerms/conceptChecks/vocabPractice stay in pack-lessons.json; page.check indexes into conceptChecks.",
+ "lessons": {
+  "econ-u1-l1": {
+   "hook": "You have ¥100 and one free Saturday. A concert ticket costs ¥100. So does the game you want. You can only pick one. Why can't you just have both? That small, annoying problem is the whole of economics.",
+   "pages": [
+    {
+     "heading": "Wants never end",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Think of everything you'd like: a new phone, more holidays, a bigger home, better food. Got your list? Now add one more thing. And one more. It never really ends."
+      },
+      {
+       "type": "definition",
+       "term": "wants",
+       "text": "**wants** — the things people would like to have to make their lives better. Wants are unlimited: there is always something else to want."
+      },
+      {
+       "type": "example",
+       "text": "Even billionaires have wants — a bigger yacht, a trip to space. Getting richer changes the list; it doesn't finish it."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "But resources are finite",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Everything on your list has to be made by someone, from something. So what do we make things from?"
+      },
+      {
+       "type": "definition",
+       "term": "resources",
+       "text": "**resources** — the inputs used to produce goods and services: workers, machines, factories, raw materials and land."
+      },
+      {
+       "type": "para",
+       "text": "At any moment there are only so many workers, so much land, so many machines. Resources are finite — limited. Wants are not. **Unlimited wants. Finite resources.** That mismatch is where economics starts."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Scarcity: not poor, just not enough",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "scarcity",
+       "text": "**scarcity** — there are not enough resources to satisfy everyone's wants."
+      },
+      {
+       "type": "para",
+       "text": "Scarcity doesn't mean a country is poor. It means wants are bigger than resources, so choices have to be made. A city with limited water decides how much goes to homes, farms and factories."
+      },
+      {
+       "type": "definition",
+       "term": "the basic economic problem",
+       "text": "**the basic economic problem** — unlimited wants are greater than finite resources, so choices must be made."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Three questions every economy answers",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Because of scarcity, every economy — a village or a whole country — must answer three questions, all from the basic economic problem:"
+      },
+      {
+       "type": "list",
+       "items": [
+        "**What** should be produced?",
+        "**How** should it be produced?",
+        "**Who** should receive the products?"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "The answers decide how resources are used. Different countries answer them differently — that is most of what this course is about."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Why is sunlight free?",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Almost everything you buy is an **economic good**: resources were used to produce it, so its supply is limited. A car, a meal, your education — each one is an economic good with a price."
+      },
+      {
+       "type": "definition",
+       "term": "free good",
+       "text": "**free good** — no resources are needed to produce it, so there is no limit to its supply. Sunlight is a free good."
+      },
+      {
+       "type": "para",
+       "text": "Free goods are rare. Almost everything else runs into scarcity — because choosing one thing means giving up another. Next lesson gives that hidden cost a name."
+      }
+     ],
+     "check": 0
+    }
+   ]
+  },
+  "econ-u1-l2": {
+   "hook": "A loaf of bread costs ¥8. What are you paying for — the wheat field, the baker, the oven, or the person who risked money on the shop? All four.",
+   "pages": [
+    {
+     "heading": "Four ingredients for everything",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Last lesson, resources were the inputs we make things from. Now let's open that box: bread, a phone, a bus ride — different products, same four ingredients."
+      },
+      {
+       "type": "definition",
+       "term": "factors of production",
+       "text": "**factors of production** — the resources used to produce goods and services: **land**, **labour**, **capital** and **enterprise**."
+      },
+      {
+       "type": "list",
+       "items": [
+        "**Land** — nature's inputs",
+        "**Labour** — people's effort",
+        "**Capital** — machines and tools",
+        "**Enterprise** — risk-taking and decisions"
+       ]
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Land and labour",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "land",
+       "text": "**land** — all the natural resources used in production: fields, the ground under a factory, river water."
+      },
+      {
+       "type": "definition",
+       "term": "labour",
+       "text": "**labour** — the human effort used in production: the farmer, the baker at the oven, the bus driver."
+      },
+      {
+       "type": "example",
+       "text": "Land is not just soil — a fishing lake is land too. And labour is not just muscles: a programmer's thinking is labour, like a builder's lifting."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Capital: goods that make goods",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "capital / capital goods",
+       "text": "**capital**, also called **capital goods** — artificial goods used to produce other goods: ovens, machines, tools and delivery trucks."
+      },
+      {
+       "type": "example",
+       "text": "A bakery's delivery truck is a capital good. But the bread inside it is a **consumer good** — bought by households for their own satisfaction."
+      },
+      {
+       "type": "para",
+       "text": "The test is who uses it, and for what. Bread and cakes are **consumer goods**, made to be eaten; the oven is capital. Consumer goods satisfy us directly — capital goods help make them."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Enterprise: the risk-taker",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "enterprise",
+       "text": "**enterprise** — the risk-taking and key decision-making in a business, accepting that it might fail."
+      },
+      {
+       "type": "definition",
+       "term": "entrepreneur",
+       "text": "**entrepreneur** — the person who organises the other factors, makes the key decisions, and risks losing money if the business fails."
+      },
+      {
+       "type": "para",
+       "text": "Enterprise is the one factor you cannot touch. Land, labour and capital sit idle until an entrepreneur combines them. No entrepreneur, no bakery."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Every factor gets paid",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Nobody lends land, effort, machines or courage for free. Each factor earns a reward with its own name:"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Land earns **rent**",
+        "Labour earns **wages**",
+        "Capital earns **interest**",
+        "Enterprise earns **profit**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Profit is the entrepreneur's reward for taking the risk. If the bakery fails, the entrepreneur — not the baker — loses the money."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Factors can grow",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The quantity and quality of the factors can change. Training improves the quality of labour. New machines increase the quantity of capital."
+      },
+      {
+       "type": "para",
+       "text": "With more or better factors of production, an economy produces more, and the basic economic problem shrinks a little. It never disappears: wants are still unlimited."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u1-l3": {
+   "hook": "You choose to revise on Saturday afternoon. It costs you nothing — no money leaves your pocket. Or does it? The football game you skipped — the best alternative you gave up — was the price. Economists have a name for that hidden price.",
+   "pages": [
+    {
+     "heading": "Choosing means giving up",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Lesson 1 showed why choices are necessary: scarcity. Wants are unlimited, resources are finite. This lesson asks a sharper question — what does a choice really cost?"
+      },
+      {
+       "type": "para",
+       "text": "Imagine two free hours on Saturday. You can revise economics, play football with friends, or work a part-time job. You choose to revise. What did revising cost you?"
+      },
+      {
+       "type": "definition",
+       "term": "opportunity cost",
+       "text": "**opportunity cost** — the cost of a choice, measured by the best alternative that is given up."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Only the best alternative counts",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Here is the part students get wrong: opportunity cost is not everything you gave up added together. It is one thing only — the single best alternative."
+      },
+      {
+       "type": "list",
+       "items": [
+        "You chose: **revise economics**",
+        "Next best: **football with friends**",
+        "Third choice: **part-time job**"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "So the opportunity cost of revising is the football game — not football plus the job. And no money changed hands, yet the cost is real: your two hours were scarce."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Farmers and workers pay it too",
+     "blocks": [
+      {
+       "type": "example",
+       "text": "A farmer's field is land, one of the factors of production. If she grows tea on it, the same field cannot grow coffee. The opportunity cost of the tea is the coffee that could have been grown."
+      },
+      {
+       "type": "para",
+       "text": "A worker who takes extra evening shifts earns more money — but gives up rest and family time. That lost time is the opportunity cost of the extra pay."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Governments pay it as well",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A government that spends its budget on a new road gives up the hospital it could have built instead. The opportunity cost of the road falls on patients who wait longer for care."
+      },
+      {
+       "type": "example",
+       "text": "This is why budgets cause such fierce arguments. Every project a government funds is also a project it did not fund — and someone pays the opportunity cost."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Nothing chosen is truly free",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Opportunity cost matters because nothing chosen is truly free. Even when no money changes hands, every decision uses scarce time, land or resources."
+      },
+      {
+       "type": "para",
+       "text": "Good decision-makers — consumers, workers, firms, governments — always ask before choosing: what am I giving up? Next lesson, we draw that question as a curve."
+      }
+     ],
+     "check": 1
+    }
+   ]
+  },
+  "econ-u1-l4": {
+   "hook": "Can a country have more rice AND more bicycles at the same time? Sometimes yes, sometimes no — and one simple curve tells you which. Draw it, and you have drawn the whole basic economic problem.",
+   "pages": [
+    {
+     "heading": "One picture of the whole problem",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "An economy cannot produce everything. Lesson 1 told us why: resources are finite. Now we draw that problem as a picture."
+      },
+      {
+       "type": "definition",
+       "term": "production possibility curve (PPC)",
+       "text": "**production possibility curve (PPC)** — a curve that shows the maximum output of two goods an economy can produce with its existing resources and technology."
+      },
+      {
+       "type": "para",
+       "text": "Imagine a country producing only rice and bicycles. All resources to rice: 100 tonnes, no bicycles. All to bicycles: 50 bicycles, no rice. The production possibility curve (PPC) connects every combination in between."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Reading the curve",
+     "blocks": [
+      {
+       "type": "figure",
+       "file": "ppc-diagram.svg",
+       "caption": "A production possibility curve: A is on the curve (full use of resources), B is inside (resources wasted), C is outside (impossible for now)."
+      },
+      {
+       "type": "list",
+       "items": [
+        "**On the curve (A)** — resources fully used; the economy is efficient",
+        "**Inside the curve (B)** — resources wasted; more of both goods is possible",
+        "**Outside the curve (C)** — impossible for now; not enough resources"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Point B is the interesting one: inside the curve, workers are unemployed or machines sit idle. The country has the resources — it just isn't using them."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Moving along means giving up",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Now slide along the curve towards bicycles. To make more bicycles, the country moves workers and land out of rice fields — so rice output falls."
+      },
+      {
+       "type": "example",
+       "text": "Move from 80 tonnes of rice and 20 bicycles to 60 tonnes of rice and 35 bicycles. Fifteen extra bicycles cost 20 tonnes of rice. That rice is the opportunity cost — Lesson 3, drawn as a curve."
+      },
+      {
+       "type": "para",
+       "text": "On the curve, more of one good always means less of the other. No free lunch, even for a whole country."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "When the whole curve moves",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The curve itself can move. With more or better factors of production — more workers, better machines, new technology — the PPC shifts outwards, and more of both goods can be produced."
+      },
+      {
+       "type": "definition",
+       "term": "economic growth",
+       "text": "**economic growth** — an increase in the output of an economy, shown on a PPC diagram by the whole curve shifting outwards."
+      },
+      {
+       "type": "para",
+       "text": "It can shift inwards too. If workers leave, or a flood destroys factories, the economy produces less of both goods. Same curve, smaller world."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "The whole problem in one curve",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Back to the hook: more rice and more bicycles at once? Inside the curve, yes — use the wasted resources. On the curve, no — unless economic growth shifts the curve out."
+      },
+      {
+       "type": "para",
+       "text": "One curve shows scarcity, choice, opportunity cost and economic growth — the whole basic economic problem in a single picture."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l5": {
+   "hook": "A bakery sells out of croissants by 9 a.m. The shop next door throws away unsold bread every evening. Nobody planned that difference — so who decided how much each shop should make?",
+   "pages": [
+    {
+     "heading": "Buyers and sellers, trading",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Think of a street full of food stalls, a second-hand book group chat, and a stock exchange. They look nothing alike, yet economists call each one the same thing."
+      },
+      {
+       "type": "definition",
+       "term": "market",
+       "text": "**market** — any situation where buyers and sellers come together to trade goods and services. A market needs no building, only buyers, sellers and trade."
+      },
+      {
+       "type": "example",
+       "text": "There is a market for food, phones and houses — even for people's work. In the labour market, workers offer their time and firms offer wages."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "What should be produced?",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Lesson 1 asked three questions: what to produce, how to produce it, and who receives it. In a market, the first answer comes from buyers."
+      },
+      {
+       "type": "example",
+       "text": "Sellers offer products at a price and buyers choose. If buyers love the croissants, they sell out and earn profit, so the bakery uses more resources to make more. Buyers vote with their money."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "When nobody buys",
+     "blocks": [
+      {
+       "type": "example",
+       "text": "Now imagine a drink nobody likes. It sits unsold, earns no profit, and wastes shelf space and ingredients."
+      },
+      {
+       "type": "para",
+       "text": "Producers soon stop making it and move their resources to products buyers actually want. The market quietly deletes failures — no official has to ban them."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "How should it be produced?",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Sellers compete with each other. If one bakery produces at high cost, it must charge a high price, and buyers switch to cheaper rivals instead."
+      },
+      {
+       "type": "para",
+       "text": "So competition pushes producers to find cheaper, more efficient ways to produce. That answers the second question."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Who receives the products?",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Products go to people who are willing and able to pay the price. A rich buyer can outbid a poor one for a house, so markets can be efficient yet seem unfair."
+      },
+      {
+       "type": "para",
+       "text": "No single person plans any of this. Millions of buyers and sellers, each deciding alone, allocate resources through the market every day."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Back to the two bakeries",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "So who decided how many croissants each shop made? Nobody — and everybody. Yesterday's buyers, through the prices they paid, told each bakery what to do."
+      },
+      {
+       "type": "para",
+       "text": "Next lesson zooms in on the buyers: how much will people buy at each price?"
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l6": {
+   "hook": "Ice cream costs ¥5 on Monday and you buy two. At ¥15 on Friday you buy none. Nothing about you changed — only the price. Why does the amount you buy change?",
+   "pages": [
+    {
+     "heading": "Willing and able",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "demand",
+       "text": "**demand** — the amount of a product that people are willing and able to buy at each price. Wanting is not enough; buyers must be able to pay."
+      },
+      {
+       "type": "definition",
+       "term": "market demand",
+       "text": "**market demand** — the total demand for a product at each price, found by adding up everyone's individual demand. Market demand is what sellers actually face."
+      },
+      {
+       "type": "example",
+       "text": "You might demand two ice creams at ¥5. Add every buyer in the city: that total is the market demand."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Price changes: slide along the curve",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "extension in demand",
+       "text": "**extension in demand** — a rise in the quantity demanded caused by a fall in the product's own price. Ice cream drops to ¥5, you buy more: an extension in demand."
+      },
+      {
+       "type": "definition",
+       "term": "contraction in demand",
+       "text": "**contraction in demand** — a fall in the quantity demanded caused by a rise in the price. At ¥15 you buy none: a contraction in demand."
+      },
+      {
+       "type": "para",
+       "text": "Both are movements along the same demand curve, like sliding along a slide. The curve does not move; only the price changed."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Other changes: the whole curve moves",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "increase in demand",
+       "text": "**increase in demand** — a rise in demand at every price, shown by the whole curve shifting right. Higher incomes, new fashion or advertising can cause an increase in demand."
+      },
+      {
+       "type": "definition",
+       "term": "decrease in demand",
+       "text": "**decrease in demand** — a fall in demand at every price, shown by the whole curve shifting left. Falling incomes or fading fashion cause a decrease in demand."
+      },
+      {
+       "type": "figure",
+       "file": "demand-diagram.svg",
+       "caption": "The demand curve slopes downwards. A lower price moves buyers along the curve to B (extension in demand). When demand rises at every price, the whole curve shifts right to D1 (increase in demand)."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Related products pull too",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "substitute",
+       "text": "**substitute** — a product used instead of another. Tea is a substitute for coffee: if coffee gets expensive, drinkers switch to tea."
+      },
+      {
+       "type": "definition",
+       "term": "complement",
+       "text": "**complement** — a product used together with another. A phone case is a complement to a phone, so cheaper phones raise demand for cases."
+      },
+      {
+       "type": "para",
+       "text": "A substitute is an escape route when a price rises. A complement rises and falls with its partner."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Back to the ice cream",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "At ¥5 you bought two, at ¥15 none — that slide was extension and contraction in demand. A heatwave would shift the curve: an increase in demand at every price."
+      },
+      {
+       "type": "para",
+       "text": "Always the same test: the product's own price changes, slide along; anything else, the curve moves. Next lesson flips to the sellers."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l7": {
+   "hook": "When concert tickets sell at high prices, promoters add extra dates. When prices fall, shows get cancelled. Sellers respond to price too — but in the opposite direction to buyers.",
+   "pages": [
+    {
+     "heading": "Willing and able",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "supply",
+       "text": "**supply** — the amount of a product that firms are willing and able to sell at each price. Firms must also be able to produce it."
+      },
+      {
+       "type": "definition",
+       "term": "market supply",
+       "text": "**market supply** — the total supply of a product at each price, found by adding up every firm's individual supply. Market supply is what buyers actually face."
+      },
+      {
+       "type": "example",
+       "text": "One ice cream shop may supply 100 cones a day at ¥5. Add every shop in the city: that total is the market supply."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Price changes: slide along the curve",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "extension in supply",
+       "text": "**extension in supply** — a rise in the quantity supplied caused by a rise in the product's own price. Ice cream rises to ¥15, shops offer more: an extension in supply."
+      },
+      {
+       "type": "definition",
+       "term": "contraction in supply",
+       "text": "**contraction in supply** — a fall in the quantity supplied caused by a fall in the price. At ¥5 some shops offer less: a contraction in supply."
+      },
+      {
+       "type": "para",
+       "text": "A higher price covers extra production costs and offers more profit. Both changes slide along the same supply curve; the curve does not move."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Other changes: the whole curve moves",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "increase in supply",
+       "text": "**increase in supply** — a rise in supply at every price, shown by the whole curve shifting right. Better technology or cheaper materials cause an increase in supply."
+      },
+      {
+       "type": "definition",
+       "term": "decrease in supply",
+       "text": "**decrease in supply** — a fall in supply at every price, shown by the whole curve shifting left. Higher wages, dearer materials or a new tax cause a decrease in supply."
+      },
+      {
+       "type": "figure",
+       "file": "supply-diagram.svg",
+       "caption": "The supply curve slopes upwards. A higher price moves sellers along the curve (extension in supply). When supply rises at every price — for example after a fall in production costs — the whole curve shifts right to S1 (increase in supply)."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Help from government and weather",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "subsidy",
+       "text": "**subsidy** — money paid by the government to producers to lower their costs and encourage them to supply more. A subsidy shifts supply to the right."
+      },
+      {
+       "type": "example",
+       "text": "Weather shifts supply too. A summer of good weather gives wheat farmers a bigger harvest, so more wheat is supplied at every price — an increase in supply."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Back to the concert",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "High ticket prices pulled extra dates out of promoters — an extension in supply. A cheaper new venue would shift the whole curve: an increase in supply at every price."
+      },
+      {
+       "type": "para",
+       "text": "Same test as demand: the product's own price changes, slide along; anything else, the curve moves. Next lesson puts buyers and sellers together to set the price."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l8": {
+   "hook": "A bakery prices buns at ¥2 and sells every one by noon. At ¥6, trays sit unsold all day. Somewhere between, the trays empty exactly at closing time. How does the price find that point with nobody in charge?",
+   "pages": [
+    {
+     "heading": "No one sets the price",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "price mechanism",
+       "text": "**price mechanism** — the way prices are set by buyers and sellers in a market, without anyone planning the outcome. Nobody is in charge, yet prices settle."
+      },
+      {
+       "type": "definition",
+       "term": "equilibrium",
+       "text": "**equilibrium** — the position where demand and supply are equal and the market clears. Like a tug of war with equal pull, nothing pushes the price either way."
+      },
+      {
+       "type": "para",
+       "text": "Demand slopes down and supply slopes up. Where the two curves cross, buyers want exactly what sellers offer."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Reading the crossing point",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "equilibrium price",
+       "text": "**equilibrium price** — the price where demand and supply are equal. At the equilibrium price, the quantity buyers want matches the quantity sellers offer."
+      },
+      {
+       "type": "definition",
+       "term": "equilibrium quantity",
+       "text": "**equilibrium quantity** — the amount bought and sold at the equilibrium price. Read the equilibrium price on the price axis and the equilibrium quantity on the quantity axis."
+      },
+      {
+       "type": "para",
+       "text": "There is no queue and no unsold stock. The market is in equilibrium, and the price has no reason to move."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Priced too high: stock piles up",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "surplus (excess supply)",
+       "text": "**surplus (excess supply)** — the amount by which the quantity supplied is greater than the quantity demanded at a given price. At ¥6 the bakery offers 100 buns but sells only 40."
+      },
+      {
+       "type": "para",
+       "text": "That surplus (excess supply) of unsold buns pushes sellers to cut the price. As the price falls, demand extends and supply contracts, back towards equilibrium."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Priced too low: queues form",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "shortage (excess demand)",
+       "text": "**shortage (excess demand)** — the amount by which the quantity demanded is greater than the quantity supplied at a given price. At ¥2 buyers want 150 buns but only 60 are offered."
+      },
+      {
+       "type": "para",
+       "text": "That shortage (excess demand) means queues and empty trays. Sellers raise the price; demand contracts, supply extends, and equilibrium is restored."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "The price finds its level",
+     "blocks": [
+      {
+       "type": "figure",
+       "file": "equilibrium-diagram.svg",
+       "caption": "Demand and supply together set the price. Where the curves cross is the equilibrium: price P and quantity Q. Above P there is a surplus; below P, a shortage."
+      },
+      {
+       "type": "para",
+       "text": "Back to the buns: at ¥2 a shortage (excess demand), at ¥6 a surplus (excess supply), and between them the equilibrium price, where trays empty at closing time."
+      },
+      {
+       "type": "para",
+       "text": "That pushing and pulling is the price mechanism. Next lesson asks what happens when demand or supply shifts — and the price has to move."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l9": {
+   "hook": "Last month ice cream cost ¥5. This month, in a heatwave, it costs ¥8 — and the queues are longer, not shorter. Did sellers simply get greedy, or did something move?",
+   "pages": [
+    {
+     "heading": "When the crossing point moves",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "new equilibrium",
+       "text": "**new equilibrium** — the equilibrium reached after demand or supply shifts, with a new equilibrium price and a new equilibrium quantity. The crossing point moves house."
+      },
+      {
+       "type": "para",
+       "text": "The recipe is always the same: a curve shifts, a shortage or surplus appears at the old price, and then the price moves."
+      },
+      {
+       "type": "list",
+       "items": [
+        "Shift a curve: demand or supply moves",
+        "Check the old price: shortage or surplus?",
+        "Follow the price to the new equilibrium"
+       ]
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Demand rises: price and quantity rise",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A heatwave arrives. Demand for ice cream increases at every price, so the demand curve shifts right. At the old price of ¥5 there is a shortage: queues form."
+      },
+      {
+       "type": "para",
+       "text": "Sellers raise the price, and supply extends along the supply curve until the market reaches a new equilibrium — a higher price and a larger quantity."
+      },
+      {
+       "type": "figure",
+       "file": "price-change-diagram.svg",
+       "caption": "An increase in demand shifts D to the right (D1). At the old price there is a shortage, so the price rises to the new equilibrium E1, with a higher price and a larger quantity."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Supply falls: price rises, quantity falls",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Now milk, a key ingredient, gets dearer. Ice cream costs more to make, so supply decreases at every price and the supply curve shifts left."
+      },
+      {
+       "type": "para",
+       "text": "At the old price there is a shortage again, so the price is pushed up. But the new equilibrium has a smaller quantity: dearer ice cream, fewer cones sold."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "The reverse cases",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Run both stories backwards. A decrease in demand — a cold, rainy summer — lowers price and quantity. An increase in supply lowers the price but raises the quantity."
+      },
+      {
+       "type": "example",
+       "text": "Better technology lets smartphone firms supply more at every price. The surplus at the old price pushes the price down to a new equilibrium, with more phones sold."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Who gains, who loses?",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Higher prices hurt consumers, who pay more or go without, but reward producers who can still supply. Lower prices do the opposite."
+      },
+      {
+       "type": "para",
+       "text": "So the heatwave queue was no greed mystery: demand shifted, and the price followed to a new equilibrium. Next lesson, elasticity, asks how strongly quantity responds when price changes."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l10": {
+   "hook": "A cinema cuts prices 10% and the queue doubles. A pharmacy raises medicine prices 10% and almost nobody stops buying. Why such different reactions?",
+   "pages": [
+    {
+     "heading": "Measuring the stretch",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Think of demand as an elastic band. A price change pulls it; some bands stretch far, others barely move. Economists measure that stretch."
+      },
+      {
+       "type": "definition",
+       "term": "price elasticity of demand (PED)",
+       "text": "**price elasticity of demand (PED)** — how much quantity demanded changes when price changes: percentage change in quantity demanded ÷ percentage change in price."
+      },
+      {
+       "type": "example",
+       "text": "Cinema tickets fall 10% in price, quantity demanded rises 20%: price elasticity of demand (PED) = 20% ÷ 10% = 2. Use percentages, and ignore the minus sign."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Loose band, stiff band",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "elastic demand",
+       "text": "**elastic demand** — quantity demanded changes by a larger percentage than price (PED greater than 1). The band stretches easily."
+      },
+      {
+       "type": "definition",
+       "term": "inelastic demand",
+       "text": "**inelastic demand** — quantity demanded changes by a smaller percentage than price (PED less than 1). The band is stiff."
+      },
+      {
+       "type": "figure",
+       "file": "ped-diagram.svg",
+       "caption": "Two demand curves through the same starting point. The flatter curve is elastic demand: a price change causes a large change in quantity demanded. The steeper curve is inelastic demand: quantity demanded hardly responds."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "The dividing line",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "unitary elasticity",
+       "text": "**unitary elasticity** — the two percentage changes are exactly equal (PED = 1), the dividing line between elastic and inelastic."
+      },
+      {
+       "type": "para",
+       "text": "So one number sorts every product: above 1, buyers react strongly; below 1, weakly; exactly 1, in perfect step with price."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Why some bands are stiff",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Substitutes matter most. With rival brands to switch to, demand is elastic: raise your price and buyers walk away. With no close substitute, they stay."
+      },
+      {
+       "type": "example",
+       "text": "Basic medicine is a necessity with few substitutes, so it has inelastic demand. A luxury holiday can be postponed, so its demand is far more elastic."
+      },
+      {
+       "type": "para",
+       "text": "Products taking a large share of income, like cars, tend to be elastic too. Given time, buyers find alternatives."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "What it means for the till",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "total revenue",
+       "text": "**total revenue** — the money a firm receives from selling: price × quantity sold, before costs are taken off."
+      },
+      {
+       "type": "para",
+       "text": "With elastic demand, cutting price raises total revenue: extra buyers more than make up for charging each one less. Hence sales and discounts."
+      },
+      {
+       "type": "para",
+       "text": "With inelastic demand, raising price raises total revenue, because quantity falls only a little — as our pharmacy discovered."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Back to the cinema queue",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Unitary elasticity is the quiet middle: price and quantity change by the same percentage, so total revenue stays unchanged."
+      },
+      {
+       "type": "para",
+       "text": "The cinema's band stretched; the pharmacy's barely moved. Next lesson turns the band around: how strongly can sellers respond?"
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l11": {
+   "hook": "A heatwave sends ice-cream prices soaring, and factories make more within days. House prices soar too, yet almost no extra homes appear. Why can one seller react fast, the other barely at all?",
+   "pages": [
+    {
+     "heading": "The sellers' elastic band",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Last lesson measured buyers. Sellers have an elastic band too: when price rises, how much extra can they actually supply?"
+      },
+      {
+       "type": "definition",
+       "term": "price elasticity of supply (PES)",
+       "text": "**price elasticity of supply (PES)** — how much quantity supplied changes when price changes: percentage change in quantity supplied ÷ percentage change in price."
+      },
+      {
+       "type": "example",
+       "text": "T-shirt prices rise 10%, firms supply 20% more: price elasticity of supply (PES) = 20% ÷ 10% = 2."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Fast bands and slow bands",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "elastic supply",
+       "text": "**elastic supply** — quantity supplied changes by a larger percentage than price (PES greater than 1). Firms expand output quickly."
+      },
+      {
+       "type": "definition",
+       "term": "inelastic supply",
+       "text": "**inelastic supply** — quantity supplied changes by a smaller percentage than price (PES less than 1). Firms can barely expand."
+      },
+      {
+       "type": "figure",
+       "file": "pes-diagram.svg",
+       "caption": "Two supply curves through the same starting point. The steeper curve is inelastic supply: price changes bring only a small change in quantity supplied. The flatter curve is elastic supply."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Time is the biggest factor",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "In the short run, firms cannot build factories or grow another crop overnight, so most supply starts out inelastic."
+      },
+      {
+       "type": "example",
+       "text": "A failed wheat harvest cannot be replaced until next season. Given a year or two, farmers plant more and supply responds far more strongly."
+      },
+      {
+       "type": "para",
+       "text": "The longer firms have to react — building, hiring, planting — the more elastic supply becomes. Time turns a stiff band into a loose one."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Spare room, stocks and switching",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Spare capacity helps: a clothing factory with idle sewing machines has elastic supply, because it can raise output this week."
+      },
+      {
+       "type": "list",
+       "items": [
+        "**Stocks** — stored goods, like tinned food, can be released at once",
+        "**Easy switching** — land can move between wheat and barley quickly"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Goods that cannot be stored, and resources that cannot switch, keep inelastic supply — like houses in our hook."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Why some prices swing wildly",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Ice-cream factories have spare capacity and stored ingredients, so extra supply arrives fast, meets the heatwave demand, and calms the price rise."
+      },
+      {
+       "type": "para",
+       "text": "Farm goods and city housing cannot expand quickly, so price does almost all the adjusting — and shoots up. Next lesson zooms out: who should run an economy, markets or governments?"
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l12": {
+   "hook": "Imagine two towns. In one, officials decide what every shop sells. In the other, nobody is in charge, yet shelves stay full. How does the second town work — and what goes wrong in each?",
+   "pages": [
+    {
+     "heading": "Two ways to answer three questions",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Every economy must decide what to produce, how, and for whom. There are two opposite ways to answer."
+      },
+      {
+       "type": "definition",
+       "term": "planned economy",
+       "text": "**planned economy** — the government owns most resources, and officials decide what to produce, how, and who receives it."
+      },
+      {
+       "type": "definition",
+       "term": "market economy",
+       "text": "**market economy** — resources are owned by private individuals and firms, and the price mechanism answers the three questions."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Who owns, and what drives them",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "private sector",
+       "text": "**private sector** — the part of the economy owned by private individuals and firms, not the government: cafés, farms, phone companies."
+      },
+      {
+       "type": "definition",
+       "term": "profit motive",
+       "text": "**profit motive** — the desire to make profit, which guides what firms in a market economy produce."
+      },
+      {
+       "type": "para",
+       "text": "In a market economy, the private sector decides and the profit motive is its engine: a café adds a drink because customers will pay for it."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Why supporters love markets",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Competition is the great strength. Rival sellers must keep prices low, quality high and ideas fresh, or lose customers."
+      },
+      {
+       "type": "example",
+       "text": "Two bubble-tea shops on one street watch each other's prices and invent new flavours. A planned economy might keep one official menu for years."
+      },
+      {
+       "type": "para",
+       "text": "Consumers get wide choice, and resources move quickly towards whatever people demand most."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Where markets struggle",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "But a pure market economy has weaknesses. Products go to those who can pay, so inequality can grow while poor families go without."
+      },
+      {
+       "type": "para",
+       "text": "Some useful products are underproduced, some harmful ones overproduced, and public goods like street lighting may not appear at all."
+      },
+      {
+       "type": "para",
+       "text": "The profit motive pleases customers brilliantly — and can ignore everyone else. The next lesson examines that flaw."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Neither town really exists",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "No real country is a pure planned economy or a pure market economy. Every real economy mixes private ownership with some government role."
+      },
+      {
+       "type": "para",
+       "text": "So the question is not markets or government, but how much of each. Next lesson looks at where markets fail — the case for bringing government in."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l13": {
+   "hook": "A factory makes cheap shoes and good profits — and quietly ruins the river everyone else fishes in. The shoe price looks right, yet something is badly wrong. What has the market missed?",
+   "pages": [
+    {
+     "heading": "When the price tells the wrong story",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "market failure",
+       "text": "**market failure** — when the price mechanism misallocates resources: too much of some products, too little of others."
+      },
+      {
+       "type": "para",
+       "text": "Prices should guide resources to their best use. Market failure means the signal is distorted, so resources land in the wrong places."
+      },
+      {
+       "type": "para",
+       "text": "Often third parties are involved: people affected by a deal they were never part of, like fishers downstream."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Costs and benefits that spill over",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "external cost",
+       "text": "**external cost** — a cost falling on third parties. The factory pays wages and rent; neighbours pay for polluted air and water."
+      },
+      {
+       "type": "definition",
+       "term": "external benefit",
+       "text": "**external benefit** — a benefit enjoyed by third parties. Your vaccination protects you, and also your classmates."
+      },
+      {
+       "type": "para",
+       "text": "Ignore an external cost and the product is overproduced. Ignore an external benefit and buyers count only their own gain, so it is underproduced."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Too little of the good, too much of the bad",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "merit good",
+       "text": "**merit good** — a product with external benefits, like education or healthcare. Buyers count only their own benefit and ignore the gain to society, so it is under-consumed. People may also underestimate the benefit to themselves."
+      },
+      {
+       "type": "definition",
+       "term": "demerit good",
+       "text": "**demerit good** — a product with external costs, like cigarettes or alcohol. Buyers ignore the cost to society, so it is over-consumed."
+      },
+      {
+       "type": "para",
+       "text": "The pattern matches the spillovers: ignore an external benefit and a merit good is under-consumed; ignore an external cost and a demerit good is over-consumed."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "The streetlight nobody will buy",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "public good",
+       "text": "**public good** — a product that is non-excludable and non-rival: nobody can be stopped from using it, and one person's use leaves just as much for others."
+      },
+      {
+       "type": "example",
+       "text": "Street lighting is a public good: non-payers enjoy the light too, and your walk under it dims nobody else's."
+      },
+      {
+       "type": "para",
+       "text": "So everyone waits for someone else to pay — the free rider problem. With no way to charge users, firms usually do not provide a public good."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Other cracks, and what comes next",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Information failure and immobile resources also cause market failure: buyers may not know true costs; workers may be unable to move to jobs."
+      },
+      {
+       "type": "para",
+       "text": "The pattern: a merit good under-consumed, a demerit good over-consumed, a public good missing. Our factory's shoes were never cheap — the river paid part of the price."
+      },
+      {
+       "type": "para",
+       "text": "Next lesson asks how governments step in to fix failures like these."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u2-l14": {
+   "hook": "On one street: a private bubble-tea shop, a state school, a public park and a tax on cigarettes. Markets and government side by side — a muddle, or the normal way economies work?",
+   "pages": [
+    {
+     "heading": "A mixture, not a muddle",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "mixed economy",
+       "text": "**mixed economy** — an economy where some resources are allocated by the price mechanism and some by the government."
+      },
+      {
+       "type": "para",
+       "text": "Almost every real economy is a mixed economy. Some lean towards the market, others towards the state; all mix the two."
+      },
+      {
+       "type": "para",
+       "text": "Picture a line from planned economy to pure market. Every country sits somewhere along it — and can slide over time."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "The government's side of the street",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "public sector",
+       "text": "**public sector** — the part of the economy owned and run by the government, such as state schools and hospitals."
+      },
+      {
+       "type": "para",
+       "text": "Our street shows both halves: the tea shop is private, while the school and park sit in the public sector."
+      },
+      {
+       "type": "example",
+       "text": "Railways and hospitals are often run in the public sector; cafés, farms and phone companies usually are not."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Why governments step in",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The main reason is market failure: tax demerit goods like cigarettes, subsidise merit goods like education, provide public goods markets would skip."
+      },
+      {
+       "type": "para",
+       "text": "Education is subsidised partly for its external benefit — skilled workers and lower crime help everyone, so the market alone consumes too little."
+      },
+      {
+       "type": "list",
+       "items": [
+        "**Taxes** — make harmful products dearer",
+        "**Subsidies** — make beneficial products cheaper",
+        "**Laws** — ban smoking in public, set food safety standards"
+       ]
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Intervention has a price too",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Government action is not free. Taxes and regulations can raise firms' costs and prices, and officials may make poor decisions."
+      },
+      {
+       "type": "para",
+       "text": "Public sector organisations can be inefficient: no competition and no profit motive push them to cut waste."
+      },
+      {
+       "type": "example",
+       "text": "A state railway with no rival may run late, overstaffed trains for years. A private rival would lose customers within months."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Finding the balance",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Back on our street, that is the balance: markets allocate most resources through prices, government corrects failures and provides what markets cannot."
+      },
+      {
+       "type": "para",
+       "text": "Countries keep adjusting it, privatising in one decade, expanding public services in the next. Where your economy should sit is a great economics argument."
+      },
+      {
+       "type": "para",
+       "text": "That closes Unit 2. Unit 3 turns to the decision-makers inside the economy — what firms decide next, and why."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u3-l15": {
+   "hook": "You have wheat and want shoes. The shoemaker wants a haircut, not wheat. The barber wants bread. How do you ever get your shoes?",
+   "pages": [
+    {
+     "heading": "Swapping without money",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "With no cash and no bank accounts, trade means finding someone who has what you want and wants what you have — at the same time."
+      },
+      {
+       "type": "definition",
+       "term": "barter",
+       "text": "**barter** — the direct swapping of goods and services without using **money**. Barter is slow, uncertain and often impossible."
+      },
+      {
+       "type": "example",
+       "text": "How much wheat is one pair of shoes worth? And wheat rots while you search."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Money: the universal go-between",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The escape is something everyone accepts in between."
+      },
+      {
+       "type": "definition",
+       "term": "money",
+       "text": "**money** — anything widely accepted as a **medium of exchange**, a **measure of value** and a **store of value**. Coins, notes and bank deposits all count."
+      },
+      {
+       "type": "definition",
+       "term": "medium of exchange",
+       "text": "As a **medium of exchange**, money is the go-between in every trade, so buying and selling need no barter."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Money measures and stores value",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "measure of value",
+       "text": "As a **measure of value**, money gives every product a price, so different goods and services can be compared."
+      },
+      {
+       "type": "definition",
+       "term": "store of value",
+       "text": "As a **store of value**, money can be saved for the future because it keeps its value over time — unlike wheat, it does not rot."
+      },
+      {
+       "type": "example",
+       "text": "A $30 book and a $3 pen compare instantly — and the $30 can wait in your account."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Borrow now, pay later",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "standard of deferred payment",
+       "text": "As a **standard of deferred payment**, money lets people borrow now and repay later, settling debts in the future."
+      },
+      {
+       "type": "example",
+       "text": "A family borrows for a house today and repays over twenty years."
+      },
+      {
+       "type": "list",
+       "items": [
+        "medium of exchange — accepted in trade",
+        "measure of value — prices everyone understands",
+        "store of value — keeps its worth",
+        "standard of deferred payment — lenders can rely on it"
+       ]
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Banks, and the bank above them",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Most money today is numbers in bank accounts. Commercial banks take deposits, pay interest, and lend at a higher rate; current accounts handle everyday payments, savings accounts pay more interest."
+      },
+      {
+       "type": "definition",
+       "term": "central bank",
+       "text": "Above them stands the **central bank** — the bank of the government: it issues notes and coins, sets interest rates and supervises the banking system."
+      },
+      {
+       "type": "para",
+       "text": "The central bank can also lend to a bank in trouble. Our farmer never needs the barber at all — money is the plumbing of a market economy. Next: households who spend, save and borrow it."
+      }
+     ],
+     "check": 2
+    }
+   ]
+  },
+  "econ-u3-l16": {
+   "hook": "Two families earn exactly the same salary. One saves every month; the other is always borrowing. Same income — so what makes their choices so different?",
+   "pages": [
+    {
+     "heading": "One decision, three directions",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "household",
+       "text": "A **household** is a person living alone or a group of people living together and making economic decisions together."
+      },
+      {
+       "type": "para",
+       "text": "Every household makes three big decisions: how much to spend, save and borrow. Really it is one decision — every unit of income can only be used once."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Spending: income leads",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Income is the main influence on spending. Richer households spend more in total, but the pattern changes: the share spent on necessities such as food falls, while the share spent on luxuries — travel, restaurants, entertainment — rises."
+      },
+      {
+       "type": "example",
+       "text": "A family earning twice as much does not eat ten dinners. Its food bill grows slowly, so food takes a smaller slice of a bigger budget, and holidays take a larger one."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "What else moves spending?",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "wealth — the value of what the household owns",
+        "confidence — how safe the future feels",
+        "family size and ages — children and grandparents change needs",
+        "interest rates — they change the cost of buying on credit"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Savings behind you, a secure job and low interest rates all make spending easier."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Saving: income not spent",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Saving is the part of income that is not spent. Households save for a future purchase, for retirement, or simply for safety — savings protect a household if income suddenly stops."
+      },
+      {
+       "type": "para",
+       "text": "Higher interest rates encourage saving, because the reward is bigger. Confidence works the other way: secure households save less and spend more. Age matters too — the young borrow, the middle-aged save most, the old spend their savings."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Borrowing: spending tomorrow's income today",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Borrowing lets a household spend more than its current income: a long-term loan called a mortgage to buy a house, a loan for a car, or sometimes just a holiday."
+      },
+      {
+       "type": "example",
+       "text": "Borrowing depends on the interest rate, on confidence, and on whether banks will lend. Big commitments are made when jobs feel safe."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Three sides of one coin",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "So the two families are no mystery: wealth, confidence and age turn the same income into different mixes of spending, saving and borrowing."
+      },
+      {
+       "type": "para",
+       "text": "Next lesson: where household income comes from — work, and the price paid for it."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u3-l17": {
+   "hook": "A surgeon can earn ten times as much as a shop assistant. Both work hard and both help people — so why is one hour of their work priced so differently?",
+   "pages": [
+    {
+     "heading": "Wages are prices",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The wage a worker receives is a price — the price of labour. Like other prices, it is set by demand and supply. But the market for labour has its own special features, and they explain most wage differences."
+      },
+      {
+       "type": "example",
+       "text": "When many firms chase a few workers, wages are bid up. When many workers chase a few jobs, wages stay low."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Firms want what workers make",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "derived demand",
+       "text": "The demand for labour is a **derived demand**: demand that comes from the demand for another product. Firms want workers not for their own sake, but for what workers produce."
+      },
+      {
+       "type": "example",
+       "text": "If demand for cars rises, car firms demand more workers; if car sales fall, they demand fewer. That is derived demand at work: labour demand follows the product market."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Scarce skills, high wages",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Surgeons earn high wages because their skills are scarce: training takes many years, few people qualify, and the supply of surgeons is small. Jobs that many people can do, with short training, pay less."
+      },
+      {
+       "type": "para",
+       "text": "Wages are also higher in dangerous or unpleasant jobs, to compensate workers for the risk, and higher where workers have strong bargaining power. Non-wage factors also affect which jobs people choose, and so the supply of labour to an occupation:"
+      },
+      {
+       "type": "list",
+       "items": [
+        "holidays and working hours",
+        "job security",
+        "location",
+        "simple job satisfaction"
+       ]
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Stronger together",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "trade union",
+       "text": "Workers can act together through a **trade union** — an organisation of workers that bargains with employers over wages and working conditions."
+      },
+      {
+       "type": "para",
+       "text": "This collective bargaining gives workers more power than each would have alone. If bargaining fails, a trade union may call a strike: workers withdraw their labour to put pressure on the employer."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Power has limits",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "A strong trade union can push wages above the level the market alone would set — though if wages rise too far, firms may respond by employing fewer workers. The surgeon's wage, in the end, is scarcity speaking: few can do the job, and many need it done."
+      },
+      {
+       "type": "para",
+       "text": "Next lesson, we turn to the other side of the labour market: firms themselves — their types, mergers and scale."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u3-l18": {
+   "hook": "Your breakfast passed through a farm, a factory and a shop before it reached you. Why are some of those firms tiny family businesses — and others giants?",
+   "pages": [
+    {
+     "heading": "Three sectors of production",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "primary sector — extracts raw materials: farming, fishing, mining",
+        "secondary sector — manufactures and builds: factories, construction",
+        "tertiary sector — provides services: shops, banks, schools, hospitals"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Firms are the organisers of production: they bring together the factors of production and decide what to make. Every product you use has passed through firms in one or more of these sectors."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Why small firms survive",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Most firms are small: a family café, a local builder, a one-person design studio. They survive because they offer personal service, detailed local knowledge and products for niches too small to interest giant rivals."
+      },
+      {
+       "type": "example",
+       "text": "The café owner knows your usual order; the giant chain does not. Small firms can also keep costs low, with no layers of managers to pay."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Two ways to grow",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Firms that serve consumers well get the chance to grow. They can grow internally, by selling more — or externally, by joining with other firms."
+      },
+      {
+       "type": "definition",
+       "term": "merger",
+       "text": "A **merger** is when two or more firms join together to form one firm."
+      },
+      {
+       "type": "list",
+       "items": [
+        "horizontal merger — same stage, such as two bakeries",
+        "vertical merger — different stages, such as a bakery buying its flour mill",
+        "conglomerate merger — completely different products"
+       ]
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Bigger can mean cheaper per unit",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "economies of scale",
+       "text": "Firms grow because of **economies of scale**: the fall in average cost per unit as a firm increases its scale of production."
+      },
+      {
+       "type": "example",
+       "text": "A big firm buys materials in bulk at lower prices, can afford better machines, spreads its advertising cost over millions of units and borrows money more cheaply."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "But too big gets clumsy",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "diseconomies of scale",
+       "text": "Growth has limits. **Diseconomies of scale** are the rise in average cost per unit when a firm grows beyond a certain size, caused by management and communication problems."
+      },
+      {
+       "type": "para",
+       "text": "In a very large firm, managers cannot watch everything, communication slows down, and workers who feel like tiny parts of a machine may work less hard. When diseconomies of scale set in, average costs rise again — size has an optimum, the point where economies of scale run out."
+      },
+      {
+       "type": "para",
+       "text": "Next lesson: how firms actually produce, whether with many hands or with many machines."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u3-l19": {
+   "hook": "A haircut needs a person standing over you. A car rolls off a line of robots. Why do firms produce in such different ways — and how do they squeeze more from every worker?",
+   "pages": [
+    {
+     "heading": "Hands or machines?",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "labour-intensive production",
+       "text": "**Labour-intensive production** uses a large proportion of labour compared with capital: hairdressing, teaching and handmade furniture are labour-intensive."
+      },
+      {
+       "type": "definition",
+       "term": "capital-intensive production",
+       "text": "**Capital-intensive production** uses a large proportion of capital (machinery) compared with labour: car factories and oil refineries are capital-intensive."
+      },
+      {
+       "type": "example",
+       "text": "You cannot automate a haircut, nor build cars entirely by hand. The product often decides."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Choosing the mix",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The right choice between labour-intensive production and capital-intensive production depends on the product, on the relative prices of labour and capital, and on the size of the market."
+      },
+      {
+       "type": "para",
+       "text": "Where wages are low, firms lean on labour; where wages are high, machines look cheaper. And as Lesson 17 showed, demand for these factors is a derived demand."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "More output per worker",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "productivity",
+       "text": "Whichever method a firm chooses, it wants high **productivity** — the amount of output produced per worker in a given period of time."
+      },
+      {
+       "type": "example",
+       "text": "If ten workers make 200 chairs a day, productivity is 20 chairs per worker. Higher productivity means a lower average cost for each unit, so firms chase it through better technology, training and organisation."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Split the job, speed the line",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "division of labour",
+       "text": "One powerful method of organisation is specialisation — the **division of labour**: splitting production into small tasks, each performed by a different worker who specialises in that task."
+      },
+      {
+       "type": "example",
+       "text": "Instead of one worker making a whole chair, one cuts wood, another assembles, another polishes. Adam Smith described a pin factory where the division of labour let ten workers match thousands working alone."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Why splitting works — and its risks",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "workers become fast and skilled at their single task",
+        "no time is lost switching between tasks",
+        "machines can be designed for each small step"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "But the division of labour has costs: repeating one task all day is boring, quality may suffer, and one breakdown stops the whole line."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "A balance of gains and risks",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Hands or machines, whole jobs or split tasks — production balances gains and risks, and specialisation feeds the economies of scale from Lesson 18."
+      },
+      {
+       "type": "para",
+       "text": "Next lesson, we count what production costs, what it earns, and what firms are really aiming at."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u3-l20": {
+   "hook": "A bakery sells 100 loaves a day and still loses money. Another sells fewer loaves and makes money. What is the second bakery doing differently?",
+   "pages": [
+    {
+     "heading": "Costs that never move",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "fixed cost",
+       "text": "Every firm faces two families of costs. A **fixed cost** does not change with the level of output, such as rent or insurance."
+      },
+      {
+       "type": "example",
+       "text": "Rent, insurance and managers' salaries must be paid even if the firm produces nothing this week. The bill arrives whether the ovens are hot or cold."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Costs that move with output",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "variable cost",
+       "text": "A **variable cost** changes with the level of output, such as raw materials or packaging."
+      },
+      {
+       "type": "para",
+       "text": "Flour, packaging and the wages of casual workers all rise when more is produced — and fall to almost nothing when production stops. Add fixed and variable costs together and you get total cost."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "The cost of each unit",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "average cost",
+       "text": "From total cost comes the figure firms watch most closely: **average cost** — the cost of producing each unit: total cost divided by output."
+      },
+      {
+       "type": "example",
+       "text": "Rent of $1,000 spread over 100 loaves is $10 a loaf; over 1,000 loaves, only $1. Average cost falls as the fixed cost is shared by more units, though each loaf still carries its own variable cost."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "The U-shaped curve",
+     "blocks": [
+      {
+       "type": "figure",
+       "file": "ac-curve-diagram.svg",
+       "caption": "The U-shaped average cost curve. Average cost falls as fixed costs are spread over more units, reaches its lowest point, then rises when diseconomies of scale set in."
+      },
+      {
+       "type": "para",
+       "text": "Later, if diseconomies of scale set in, average cost rises again. This U-shaped curve is exactly the story of economies of scale and diseconomies of scale from Lesson 18, drawn as one picture."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Revenue minus cost",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "profit",
+       "text": "On the other side of the account is revenue — price multiplied by quantity sold. **Profit** is what remains: total revenue minus total cost."
+      },
+      {
+       "type": "example",
+       "text": "A café sells 200 cups at $4 each: total revenue is $800. If total cost is $650, profit is $150. A firm that cannot cover its total cost makes a loss, and a firm that makes losses for long will close."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "What do firms actually want?",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "profit maximisation — the output where profit is greatest",
+        "survival — a new firm's first aim",
+        "sales and market share — lower profit today, strength tomorrow",
+        "service or social goals — public sector and some private firms"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Owners and managers may even disagree about the objective. And the second bakery? It kept its average cost below its price — that, in the end, is the whole secret. Next lesson: how much competition a firm faces, and why it changes everything."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u3-l21": {
+   "hook": "One street has twenty noodle stalls fighting for your lunch money. Another town has exactly one water company. In which place do customers hold the power?",
+   "pages": [
+    {
+     "heading": "Many sellers, no power",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "competitive market",
+       "text": "At one extreme is the **competitive market**: a market with many buyers and sellers, none of whom can influence the price, with similar products and free entry for new firms."
+      },
+      {
+       "type": "para",
+       "text": "Each firm is a price taker — it accepts the price set by the market as a whole, because its own share is far too small to move that price."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Competition keeps firms honest",
+     "blocks": [
+      {
+       "type": "example",
+       "text": "In a competitive market, any firm that raises its price loses all its customers to its rivals. The noodle stall that charges double simply watches the queue move next door."
+      },
+      {
+       "type": "para",
+       "text": "Similar products, informed buyers and free entry keep prices close to costs and force firms to serve consumers well."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "One seller, protected",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "monopoly",
+       "text": "At the opposite extreme is **monopoly**: a market supplied by only one firm, protected by **barriers to entry**."
+      },
+      {
+       "type": "definition",
+       "term": "barriers to entry",
+       "text": "**Barriers to entry** are obstacles that make it difficult or impossible for new firms to enter a market, such as patents or huge start-up costs."
+      },
+      {
+       "type": "list",
+       "items": [
+        "a patent on a drug",
+        "the huge start-up cost of a railway network",
+        "ownership of the only supply of a key resource",
+        "a licence from the government"
+       ]
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "The price maker",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Protected by barriers to entry, a monopolist is a price maker: it can choose the price it charges, although even a monopolist sells less when it charges more."
+      },
+      {
+       "type": "example",
+       "text": "The water company faces no rival pipes. Customers cannot switch, so they pay its price or go without."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Monopoly: bad for consumers?",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Monopoly has clear disadvantages for consumers: higher prices, lower output, less choice, and less pressure on the firm to cut costs or innovate."
+      },
+      {
+       "type": "example",
+       "text": "But a monopolist's profits can fund research a small firm could never afford — one reason drug companies get patents. And one water network is cheaper than two competing ones: a natural monopoly."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Between the extremes",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Most real markets lie between the competitive market and monopoly. What matters is how much competition a firm actually faces — that decides how it behaves and how customers are treated."
+      },
+      {
+       "type": "para",
+       "text": "Next unit, we zoom out to the whole economy — and what governments want for it."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u4-l22": {
+   "hook": "One government, four wishes: a growing economy, jobs for everyone, stable prices, and trade that pays for itself. Can it really have all four at once?",
+   "pages": [
+    {
+     "heading": "Zooming out",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "So far this course has looked at single markets — one product, one price. This unit zooms out to the whole economy, and to the government that tries to steer it. Economists call this big picture macroeconomics."
+      },
+      {
+       "type": "para",
+       "text": "Governments in almost every country share four main macroeconomic aims. They sound simple. Holding all four at the same time, year after year, is the hard part — as you are about to see."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "More output, more jobs",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The first aim is economic growth: the economy producing more goods and services year after year, so living standards can rise."
+      },
+      {
+       "type": "definition",
+       "text": "The second aim is low **unemployment** — most people who are able and willing to work can find a job. High unemployment wastes the economy's most important resource, its people, and causes poverty and misery."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Stable prices",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "The third aim is stable prices: a low, steady rate of **inflation**, a general rise in prices over time."
+      },
+      {
+       "type": "example",
+       "text": "At 2% a year, inflation is barely noticed. At 20%, savings melt, wages chase prices, and nobody can plan — inflation destroys the value of money itself."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Paying our way",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The fourth aim looks outward: the country should pay its way in trade, earning enough from exports to cover what it spends on imports. Many governments add further aims of their own:"
+      },
+      {
+       "type": "list",
+       "items": [
+        "protecting the environment",
+        "a fairer distribution of income, so growth does not only benefit the rich"
+       ]
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Aims that fight each other",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Here is the catch: the aims conflict. Boost demand to cut unemployment and prices may rise faster — the jobs aim fights the inflation aim. Fast growth can suck in imports and damage the environment."
+      },
+      {
+       "type": "para",
+       "text": "Choosing which aim comes first is the art of macroeconomic policy. Next, the three toolboxes governments use: fiscal policy, monetary policy and supply-side policy."
+      }
+     ],
+     "check": 1
+    }
+   ]
+  },
+  "econ-u4-l23": {
+   "hook": "Imagine the government as a giant household with one wallet: money flows in as taxes, flows out as spending. What happens when it deliberately spends more than it collects?",
+   "pages": [
+    {
+     "heading": "The government wallet",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Every government has a budget. Money in, money out — and the gap between them is a steering wheel for the whole economy."
+      },
+      {
+       "type": "definition",
+       "text": "**Fiscal policy** is the government's use of its own budget — taxation and spending — to influence the economy. It is the first of the three toolboxes."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Two kinds of tax",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "A **direct tax** is taken straight from income or wealth: income tax from wages, corporation tax from firms' profits, paid directly to the government."
+      },
+      {
+       "type": "definition",
+       "text": "An **indirect tax** is added to the price of goods and services — VAT in shops, heavy taxes on cigarettes and fuel — and paid by buyers as they spend."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Where the money goes",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "On the spending side: health, education, defence, infrastructure, and benefits for people who are sick, old or unemployed."
+      },
+      {
+       "type": "example",
+       "text": "Much of this spending supports merit goods — schools and hospitals above all — things people would under-buy if left to the market alone."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Deficit or surplus?",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "When spending is greater than revenue, the result is a **budget deficit**, and the government must borrow the difference."
+      },
+      {
+       "type": "definition",
+       "text": "When revenue is greater than spending, there is a **budget surplus** — and a budget surplus can repay past borrowing."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Steering with the budget",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "To fight unemployment, governments use expansionary fiscal policy: spend more, or cut taxes. Households keep more disposable income, demand rises, firms produce more and take on workers."
+      },
+      {
+       "type": "para",
+       "text": "To fight inflation, they reverse it: cut spending or raise taxes — a higher direct tax or indirect tax alike — cooling demand down."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Powerful, but slow",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Fiscal policy has weaknesses. A big budget deficit adds to the national debt, whose interest must be paid every year before a single school is built. High taxes may discourage work and enterprise."
+      },
+      {
+       "type": "para",
+       "text": "And it is slow: budgets are set once a year, and changes take time to work through. Next toolbox: monetary policy, run not by the government but by the central bank."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u4-l24": {
+   "hook": "One small number — the interest rate — can cool a booming economy or wake a sleeping one. Who controls it, and how does it reach your pocket?",
+   "pages": [
+    {
+     "heading": "Not the government",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Monetary policy** is the second toolbox, and it belongs not to the government but to the central bank you met in Lesson 15."
+      },
+      {
+       "type": "para",
+       "text": "The central bank sets the interest rate and watches over the money in the economy, independent of day-to-day politics."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "The price of borrowing",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "The **money supply** is all the notes, coins and bank deposits in the economy — every wallet and account added together."
+      },
+      {
+       "type": "para",
+       "text": "The interest rate is the price of borrowing money. Change that price, and you change how much households spend and how much firms invest."
+      },
+      {
+       "type": "example",
+       "text": "A family with a mortgage feels a rate rise within months; a saver finally earns something on deposits. One number, millions of decisions."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Turning the tap down",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "When the central bank raises the rate, loans become expensive and saving more rewarding. Households borrow less and spend less; firms postpone investment."
+      },
+      {
+       "type": "example",
+       "text": "Demand falls and pressure on prices eases — this is how monetary policy fights inflation. The cost: slower growth, possibly more unemployment."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Turning the tap up",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Cut the rate and everything runs in reverse. Cheaper loans encourage households to spend and firms to invest in machines and factories."
+      },
+      {
+       "type": "example",
+       "text": "Demand and output rise, and jobs are created. The risk this time is inflation: too much spending chasing too few goods."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Powerful, but not instant",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "In a deep crisis the central bank can expand the money supply directly, creating new money to buy financial assets so banks lend more — quantitative easing."
+      },
+      {
+       "type": "para",
+       "text": "But a rate change may take a year or more to bite fully, and it works partly through expectations: if workers and firms believe inflation will stay low, they moderate wage demands and price rises, and inflation stays low partly because everyone expects it to. Next: supply-side policy, which grows capacity itself."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u4-l25": {
+   "hook": "Fiscal and monetary policy push demand up or down. But what if the economy simply cannot produce more? Then the only cure is to grow its capacity itself.",
+   "pages": [
+    {
+     "heading": "The other side of the economy",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Supply-side policy** works on the supply side: it improves the quantity or quality of the factors of production so the economy can produce more."
+      },
+      {
+       "type": "para",
+       "text": "In Lesson 4 language, it pushes the production possibility curve outwards. In market language, it shifts supply to the right — permanently. Demand policies move the economy along its limits; supply-side policy moves the limits."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Better workers, better roads",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Education and training create more skilled workers and raise productivity in every industry — the same people, producing more per hour."
+      },
+      {
+       "type": "example",
+       "text": "Better infrastructure — motorways, ports, railways, broadband — lowers the cost of moving goods and information for every firm in the country."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Freer, sharper firms",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Deregulation** removes unnecessary rules that raise costs and slow down new businesses — fewer forms, faster starts."
+      },
+      {
+       "type": "definition",
+       "text": "**Privatisation** sells state-owned industries to the private sector, where competition and the profit motive may make them more efficient."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "More people, more ideas",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Labour-market measures — training schemes, help with job search, reforms that make work pay better than benefits — bring more people into the workforce."
+      },
+      {
+       "type": "para",
+       "text": "Tax incentives can encourage firms to invest and to do research, so tomorrow's factories are smarter than today's."
+      },
+      {
+       "type": "example",
+       "text": "A tax break on research spending today might become a new product, a new export and a hundred jobs in five years' time."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Growth without inflation — slowly",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Here is the great strength: supply-side policy is the only route to faster growth without inflation. If capacity itself grows, extra demand meets extra supply instead of higher prices. Deregulation can cut costs within a year, though privatisation still sparks arguments about running public services for profit."
+      },
+      {
+       "type": "para",
+       "text": "The weakness is time. A new school system takes a generation to transform the workforce; a railway takes a decade to build. Supply-side policy is essential, but it is never quick. Next: economic growth itself."
+      }
+     ],
+     "check": 2
+    }
+   ]
+  },
+  "econ-u4-l26": {
+   "hook": "Everyone wants a bigger pie. But how do we measure the pie — and how do we know it really grew, rather than just getting more expensive?",
+   "pages": [
+    {
+     "heading": "Measuring the whole pie",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**gross domestic product (GDP)** is the total value of all goods and services produced in a country in a year."
+      },
+      {
+       "type": "para",
+       "text": "Economic growth — the first government aim from Lesson 22 — means this total rising, year after year."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Real means after inflation",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The word 'real' matters. If the money value of output rises only because prices rose, the country has not produced more of anything."
+      },
+      {
+       "type": "example",
+       "text": "Prices up 5%, money GDP up 5%: real output is unchanged. Economists therefore watch real gross domestic product (GDP), with inflation removed."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Two ways to grow",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "In the short run, growth uses idle resources: unemployed workers find jobs, empty factories restart — moving from inside the production possibility curve towards it."
+      },
+      {
+       "type": "para",
+       "text": "In the long run, the curve itself must move out: more capital, new technology, a more skilled workforce, higher productivity. That is why supply-side policy matters so much — it is the long-run growth engine."
+      },
+      {
+       "type": "example",
+       "text": "Restarting an empty factory adds output this year. Building a better factory, with better-trained workers, adds output every year after."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Boom and bust",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Economies do not grow smoothly. In a boom, growth is fast and unemployment falls — but demand presses against capacity and inflation threatens."
+      },
+      {
+       "type": "definition",
+       "text": "In a **recession**, real GDP falls for two quarters in a row: firms close, unemployment rises, incomes drop. This up-and-down pattern is the business cycle."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Bigger pie, shared how?",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Growth brings higher living standards, more jobs, more investment by firms, and more tax revenue for schools, hospitals and help for the poor. A growing economy can afford things a stagnant one cannot."
+      },
+      {
+       "type": "para",
+       "text": "But fast growth can also mean more pollution, faster use of natural resources, and gains shared unequally — some incomes race ahead while others are left behind. The challenge is sustainable growth — and avoiding the next recession. Next: the jobs side of the story."
+      }
+     ],
+     "check": 2
+    }
+   ]
+  },
+  "econ-u4-l27": {
+   "hook": "Four people have no job: a graduate between interviews, a ski instructor in July, a miner whose pit closed forever, and a shop worker in a recession. Are they the same problem?",
+   "pages": [
+    {
+     "heading": "Counting the jobless",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "First, the labour force: everyone of working age who is working or actively looking for work. Students and retirees are not in it."
+      },
+      {
+       "type": "definition",
+       "text": "The **unemployment rate** is the percentage of that labour force without a job — unemployed divided by the labour force, times 100."
+      },
+      {
+       "type": "example",
+       "text": "If 2 million of a 40 million labour force are jobless, the rate is 5% — whatever the total population happens to be."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Between jobs, between seasons",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Frictional unemployment** is short and normal: workers between jobs, searching for a better match."
+      },
+      {
+       "type": "definition",
+       "text": "**Seasonal unemployment** follows the calendar: fruit pickers after the harvest, ski instructors in summer, when the job exists for only part of the year."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Skills that no longer fit",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Structural unemployment** is deeper: industries decline or technology changes, and workers' skills no longer match the jobs that exist."
+      },
+      {
+       "type": "example",
+       "text": "Factory workers replaced by robots cannot simply wait for the old jobs to return. The structure of the economy has moved; they must retrain or relocate."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "When the whole economy slows",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Cyclical unemployment** rises in a recession, when demand falls and firms in almost every industry cut staff together."
+      },
+      {
+       "type": "para",
+       "text": "Remember derived demand: when demand for products falls, demand for workers falls with it. The economy sits inside its production possibility curve, the government collects less tax and pays more in benefits, and long spells without work mean poverty, lost skills and lost confidence."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Match the cure to the type",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "frictional unemployment — better information about vacancies",
+        "seasonal unemployment — support in the off-season",
+        "structural unemployment — training and retraining",
+        "cyclical unemployment — fiscal and monetary demand policies"
+       ]
+      },
+      {
+       "type": "para",
+       "text": "One unemployment rate, four different diseases — and measuring that rate is itself tricky, since surveys and benefit counts give different numbers. Diagnose the type first, then pick the cure. Next: inflation, the other great macroeconomic headache."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u4-l28": {
+   "hook": "Your grandmother remembers when a cinema ticket cost almost nothing. Prices in general keep creeping up — how do we measure the creep, and who wins from it?",
+   "pages": [
+    {
+     "heading": "One basket to measure them all",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "Inflation is measured mainly by the **consumer price index (CPI)**: officials track the prices of a 'basket' of goods and services a typical household buys — food, housing, transport, entertainment."
+      },
+      {
+       "type": "para",
+       "text": "It is like pricing the same shopping list every month, so any change is pure price change, not a change in what people buy."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Reading the index",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "If the consumer price index (CPI) rises from 100 to 105 over a year, prices have risen by 5%: the inflation rate is 5%."
+      },
+      {
+       "type": "example",
+       "text": "Central banks watch this number closely; many aim to keep inflation near 2% — low, stable and predictable."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Too much money chasing too few goods",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Demand-pull inflation** happens when total demand grows faster than the economy can supply, pulling prices up."
+      },
+      {
+       "type": "example",
+       "text": "It strikes when the economy is booming and close to full capacity: keen buyers bid against each other for limited goods, and prices are pulled higher."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Costs push prices up",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Cost-push inflation** starts on the other side: production costs rise — wages, oil, imported materials — and firms pass the higher costs into their prices."
+      },
+      {
+       "type": "para",
+       "text": "The two feel different. Demand-pull inflation arrives with a booming economy; cost-push inflation can arrive with falling output, which makes it much harder to fight."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Who gains, who loses",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Inflation eats the purchasing power of money. Savers watch savings shrink in real terms; people on fixed incomes, such as pensioners, can buy less each year."
+      },
+      {
+       "type": "para",
+       "text": "Borrowers gain, repaying debts in money worth less. Firms face constant repricing, exports grow expensive, and a wage-price spiral can begin."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "The opposite danger",
+     "blocks": [
+      {
+       "type": "definition",
+       "text": "**Deflation** — a general fall in prices — sounds pleasant but is dangerous: if people expect prices to fall, they delay spending, debts grow heavier, and recessions deepen."
+      },
+      {
+       "type": "para",
+       "text": "Once deflation takes hold it is hard to escape. That is why central banks aim for low, stable, positive inflation — not zero, and never out of control. Next unit: living standards."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u5-l29": {
+   "hook": "Two countries have the same average income. In one, people live long, healthy lives and finish school; in the other, they do not. Are they equally well off?",
+   "pages": [
+    {
+     "heading": "One number for a whole country",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Suppose you had to judge life in a country with one number. Economists often start with output per person, because more output usually means more food, housing, medicine and services to share."
+      },
+      {
+       "type": "definition",
+       "term": "real GDP per capita",
+       "text": "**real GDP per capita** is total output divided by population, after removing inflation. If real GDP per capita rises, the average person has more output available, so living standards probably improve."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Comparing countries fairly",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Comparisons need care. Incomes are converted into one currency, often US dollars, but a meal or haircut may cost far less in a poorer country. The same dollar therefore stretches further there."
+      },
+      {
+       "type": "example",
+       "text": "Two workers may earn the same converted income, yet one can buy twice as many local services. Economists adjust incomes for price differences before comparing real living standards across countries."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "The average can hide the truth",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Even then, real GDP per capita is only an average. A small, very rich group can pull it up while most families still struggle to pay rent or buy food."
+      },
+      {
+       "type": "list",
+       "items": [
+        "It says nothing about how income is shared.",
+        "It leaves out unpaid housework, childcare and informal work.",
+        "It ignores health, education, leisure, clean air, safety and happiness."
+       ]
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "A wider scorecard",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "Human Development Index (HDI)",
+       "text": "The **Human Development Index (HDI)** combines income per person, life expectancy and years of schooling. The Human Development Index (HDI) therefore asks not only what people earn, but how long they live and what they learn."
+      },
+      {
+       "type": "example",
+       "text": "Two countries with equal income per person can score very differently: one spends on schools and hospitals, while the other does not. Their money is similar; their lives are not."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Money is not the whole life",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "So return to the two countries in the hook. Equal averages do not prove equal lives. Distribution, health, education and free time all matter."
+      },
+      {
+       "type": "para",
+       "text": "Next, poverty: what happens when income is too low to survive — and what it means to be poor in a rich society."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u5-l30": {
+   "hook": "Can someone be poor in a rich country if they have food and a roof? Yes — and the reason shows that poverty has two different meanings.",
+   "pages": [
+    {
+     "heading": "Too little to survive",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "absolute poverty",
+       "text": "**absolute poverty** means income is too low for the basic necessities of life. People in absolute poverty cannot reliably afford enough food, clothing and shelter, wherever they live."
+      },
+      {
+       "type": "example",
+       "text": "The World Bank has used an international line of about $2.15 per person per day. Below it, survival itself is uncertain; this kind of poverty is concentrated in the poorest countries."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Poor compared with your neighbours",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "relative poverty",
+       "text": "**relative poverty** is measured against your own society, often as income below 60% of median household income. People in relative poverty can survive, but cannot afford what most people around them treat as normal."
+      },
+      {
+       "type": "example",
+       "text": "Heating the home properly, repairing a broken fridge or paying for a child's activity may be impossible. In rich countries, most poverty is relative poverty."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Why poverty traps people",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "The causes overlap: unemployment, low wages and skills, sickness or disability, old age, discrimination, debt and living in a poor region."
+      },
+      {
+       "type": "para",
+       "text": "Then poverty feeds itself. With no savings, a family cannot pay for training or start a business, so income stays low and saving remains impossible."
+      },
+      {
+       "type": "example",
+       "text": "A parent who cannot afford childcare cannot take a better job; without the job, childcare stays unaffordable. Each problem locks the other in place."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Breaking the trap",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Governments use benefits and pensions, a minimum wage, free education and healthcare, progressive taxes and training that raises earning power. Richer countries may add foreign aid and debt relief."
+      },
+      {
+       "type": "example",
+       "text": "Help must be generous enough to free people, but designed so work still pays. Badly designed help can trap people instead of releasing them."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Two lines, two jobs",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "So yes: a person can survive yet still be poor beside their neighbours. One line measures survival; the other measures belonging to ordinary life."
+      },
+      {
+       "type": "para",
+       "text": "Next, population: how births, deaths and migration change a country — and whether bigger is better."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u5-l31": {
+   "hook": "A town gains babies, loses pensioners and welcomes new families from abroad. Which flow matters most — and can a country have too many people?",
+   "pages": [
+    {
+     "heading": "Two of the three doors: births and deaths",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "birth rate",
+       "text": "The **birth rate** is live births per 1,000 people each year. A birth rate of 22 means 22 babies are born for every 1,000 people."
+      },
+      {
+       "type": "definition",
+       "term": "death rate",
+       "text": "The **death rate** counts deaths per 1,000 people each year. If the death rate is 9, natural increase is 22 minus 9, or 13 per 1,000 — 1.3%."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "The third door: migration",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "net migration",
+       "text": "**net migration** is immigrants arriving minus emigrants leaving. Positive net migration adds people even if births only match deaths; negative net migration shrinks a country faster."
+      },
+      {
+       "type": "example",
+       "text": "Fast-growing countries often combine high natural increase with immigration. Shrinking countries often combine low birth rates with more people leaving than arriving."
+      },
+      {
+       "type": "para",
+       "text": "Migration also changes who lives in a country, not only how many: arrivals are often young workers, while leavers may take scarce skills with them."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "How many is just right?",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "optimum population",
+       "text": "The **optimum population** is the size giving the highest living standards with available resources and technology. Below the optimum population, resources lie idle and markets are small; above it, land, housing and jobs are stretched and average income falls."
+      },
+      {
+       "type": "para",
+       "text": "The optimum moves. Better farming, transport and energy let the same land support far more people than a century ago."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Who supports whom?",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "dependency ratio",
+       "text": "The **dependency ratio** compares children and retired people with the working-age population supporting them. A rising dependency ratio means fewer workers fund more pensions, healthcare and schools through taxes."
+      },
+      {
+       "type": "example",
+       "text": "Ageing rich countries face staff shortages and pension pressure. Young countries must build schools now, but gain a large workforce later."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Never just arithmetic",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Migration can rebalance an ageing country: young workers arrive ready to work, pay taxes and bring skills. That is why population policy touches culture and politics, not only numbers. A policy that ignores those feelings rarely survives contact with voters."
+      },
+      {
+       "type": "para",
+       "text": "Next, why some countries became rich while others remain poor."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u5-l32": {
+   "hook": "Two countries start with similar land and people. Fifty years later, one has hospitals and universities everywhere; the other still struggles for clean water. Why?",
+   "pages": [
+    {
+     "heading": "More than more money",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "economic development",
+       "text": "**economic development** means lives improving broadly: higher income, better health, more education and more freedom to choose. Economic development is therefore wider than economic growth, which only means more output."
+      },
+      {
+       "type": "para",
+       "text": "Growth asks whether the economy produces more. Development asks whether people's lives actually become better."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "The starting picture",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "developing country",
+       "text": "A **developing country** usually has low GDP per capita, many workers in agriculture and weaker schools and hospitals. A developing country differs from a developed one on almost every measure from Lesson 29."
+      },
+      {
+       "type": "example",
+       "text": "Most families may farm small plots, clinics may be far away, and few children finish secondary school. The problem is not one missing thing; many weaknesses arrive together."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Causes layer on each other",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Geography and climate shape farming and disease.",
+        "Natural resources can help, or fuel conflict and corruption.",
+        "Colonial history often built export routes, not local industry.",
+        "Weak institutions make saving and investment risky."
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Education and skills cut across all of these: without them, new technology and better jobs are hard to reach."
+      },
+      {
+       "type": "example",
+       "text": "A landlocked country with one crop, few roads and corrupt officials faces all four problems at once; fixing only one may change very little."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "The vicious circle",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Above all, poverty can reproduce itself: low income means low saving; low saving means low investment; low investment means slow growth; and slow growth keeps income low."
+      },
+      {
+       "type": "example",
+       "text": "Population growth tightens the trap. If GDP grows 3% while population also grows 3%, income per person does not move. Even standing still requires growth every year."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Breaking the circle",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Development policy attacks the weakest links: schools and clinics, infrastructure, honest government, access to world markets, foreign investment and well-aimed aid."
+      },
+      {
+       "type": "para",
+       "text": "No country has developed by aid alone. Next unit, countries trade with each other — and specialisation turns the world into one workshop."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u6-l33": {
+   "hook": "Your breakfast may contain coffee from Brazil, a phone designed abroad and clothes sewn on another continent. Why does no country make everything itself?",
+   "pages": [
+    {
+     "heading": "Countries divide the work",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Saudi Arabia specialises in oil, Switzerland in watches and banking, Bangladesh in clothing, Brazil in coffee and iron ore. Climate, resources, skills and history decide what each does relatively best."
+      },
+      {
+       "type": "definition",
+       "term": "specialisation",
+       "text": "**specialisation** means concentrating on a narrow range of goods and services a country produces relatively best. Through specialisation, each country trades its surplus for everything else instead of making it all badly."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Trade without barriers",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "free trade",
+       "text": "**free trade** is international trade without tariffs, quotas or other restrictions. Under free trade, imports compete directly with home products in the same shops."
+      },
+      {
+       "type": "para",
+       "text": "It is the division of labour from Lesson 19, scaled up from one factory to the whole planet."
+      },
+      {
+       "type": "example",
+       "text": "A Bangladeshi clothing firm can sell shirts in London, while British shoppers buy them far more cheaply than home-made shirts would cost."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Who gains?",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Consumers get lower prices and far more choice.",
+        "Producers gain world markets and economies of scale.",
+        "Competition forces firms to stay efficient and innovative.",
+        "World resources are used where they are most productive."
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Total world output rises, so living standards can rise in every trading country — not only the richest."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "The risk of one big bet",
+     "blocks": [
+      {
+       "type": "example",
+       "text": "An oil state feels rich while oil prices are high. If world demand collapses, government revenue, jobs and incomes can collapse with it."
+      },
+      {
+       "type": "para",
+       "text": "Specialisation also lets cheaper foreign competition wipe out whole industries, causing structural unemployment at home, and dependence on imported food or energy can feel dangerous in a crisis."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Powerful, not painless",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "So the world workshop raises total income while creating losers as well as winners. Specialisation is a bet on exchange continuing. The gains are real, but they are shared unevenly, and the losers know exactly who they are."
+      },
+      {
+       "type": "para",
+       "text": "Next, globalisation links countries even closer — and governments feel tempted to protect their own producers."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u6-l34": {
+   "hook": "A phone is designed in one country, assembled in another and sold everywhere — yet governments still tax or limit imports. Why connect the world, then build fences?",
+   "pages": [
+    {
+     "heading": "One connected world",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "globalisation",
+       "text": "**globalisation** is economies becoming deeply interconnected through trade, investment, migration and information flows. Globalisation was driven by cheaper transport and communication, lower trade barriers and firms operating across borders."
+      },
+      {
+       "type": "example",
+       "text": "Container ships move goods cheaply; the internet moves designs, orders and money instantly. Distance protects local producers far less than it once did."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Firms without one home",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "multinational company",
+       "text": "A **multinational company** operates in many countries, designing in one place, manufacturing in others and selling everywhere. A multinational company brings jobs, investment and technology, but can shift production to wherever costs are lowest and send profits home."
+      },
+      {
+       "type": "para",
+       "text": "Firms such as Apple, Toyota and Unilever buy, sell and pay wages in many currencies at once."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Fence one: tax the import",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "tariff",
+       "text": "A **tariff** is a tax on imported goods. A tariff raises import prices, makes home products more competitive and earns government revenue — but shoppers pay more."
+      },
+      {
+       "type": "example",
+       "text": "If imported shoes cost £40 and the tariff adds £8, the shop price rises. Home shoe makers gain shelter; every buyer helps pay for it."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Fence two: cap the quantity",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "quota",
+       "text": "A **quota** is a direct limit on the quantity that may be imported. Once a quota is filled, no more may enter, however strong demand is."
+      },
+      {
+       "type": "para",
+       "text": "Other tools differ again: a subsidy pays domestic producers or exporters, while a ban stops imports entirely. A tariff changes price; a quota changes quantity."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Why protect at all?",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Shelter an infant industry until it can compete.",
+        "Protect jobs where imports are causing structural unemployment.",
+        "Stop dumping: foreign firms selling below cost to destroy rivals.",
+        "Keep strategic industries — food, energy, defence — safe at home.",
+        "Raise government revenue."
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Notice the pattern: each argument promises a wider benefit later in exchange for higher prices or fewer choices now."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "Protection sends the bill home",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Restrictions also hurt the country imposing them: consumers pay more for less choice, protected firms grow lazy, and other countries retaliate with trade wars."
+      },
+      {
+       "type": "para",
+       "text": "Globalisation pulls trade open; protection pulls it shut. Next, the price that links every currency: the exchange rate."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u6-l35": {
+   "hook": "Last year £1 bought $1.20; today it buys $1.35. British holidays feel cheaper, but British exporters are worried. How can both be right?",
+   "pages": [
+    {
+     "heading": "A currency has a price",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "exchange rate",
+       "text": "The **exchange rate** is the price of one currency in terms of another, such as £1 = $1.27. In a floating system, the exchange rate is set where demand for pounds meets supply of pounds."
+      },
+      {
+       "type": "para",
+       "text": "Every international purchase needs an exchange, so currencies are bought and sold like any other product in Unit 2."
+      },
+      {
+       "type": "example",
+       "text": "At £1 = $1.27, a $127 hotel room costs £100. If the rate moves, the same room becomes cheaper or dearer without the hotel changing its price."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "The market for pounds",
+     "blocks": [
+      {
+       "type": "figure",
+       "file": "er-diagram.svg",
+       "caption": "The market for pounds. When demand for pounds rises from D to D1, the exchange rate rises from E to E1: the pound appreciates."
+      },
+      {
+       "type": "para",
+       "text": "Foreigners demand pounds to buy British exports, invest or visit. British residents supply pounds when they buy imports, invest abroad or holiday overseas. Rising demand pushes the price up."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "When the pound rises",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "appreciation",
+       "text": "An **appreciation** is a rise in a currency's value. After an appreciation, each pound buys more foreign currency, so imports become cheaper and inflation is easier to control."
+      },
+      {
+       "type": "example",
+       "text": "But British goods become dearer abroad. Exporters may sell less, and the trade balance can worsen: a strong currency helps shoppers while squeezing producers."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "When the pound falls",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "depreciation",
+       "text": "A **depreciation** is a fall in a currency's value. After a depreciation, exports are cheaper abroad and may sell more, while imports cost more at home and can feed inflation."
+      },
+      {
+       "type": "para",
+       "text": "Neither direction is simply good. Each creates winners and losers, which is why governments watch the rate so closely."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Float or fix?",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Some countries fix their rate against a big currency instead of letting it float. Traders gain stability, but the government gives up control and must defend the rate when markets push against it. Defending it can drain reserves and force painful interest-rate rises at home."
+      },
+      {
+       "type": "para",
+       "text": "Watching that price is watching trade, tourism and investment move together. Next and finally, the ledger that adds up all these flows between a country and the world."
+      }
+     ],
+     "check": null
+    }
+   ]
+  },
+  "econ-u6-l36": {
+   "hook": "A country sells cars and holidays abroad, buys fuel and food, receives profits and sends aid. At year end, did more money flow in or out?",
+   "pages": [
+    {
+     "heading": "The nation's scoreboard",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "balance of payments",
+       "text": "The **balance of payments** records all payments between a country and the rest of the world over a year. The balance of payments is the scoreboard for a whole year of dealing with foreigners."
+      },
+      {
+       "type": "definition",
+       "term": "current account",
+       "text": "The **current account** records trade in goods and services, income flows and transfers. The current account therefore covers far more than exports of physical products."
+      }
+     ],
+     "check": 0
+    },
+    {
+     "heading": "Four sections",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Goods: exports minus imports of cars, machines and food.",
+        "Services: tourism, shipping, banking and insurance.",
+        "Income: profits, interest and dividends earned abroad minus those paid out.",
+        "Transfers: foreign aid and money migrant workers send home."
+       ]
+      },
+      {
+       "type": "para",
+       "text": "Add the four sections together. The sign of the total tells the story of the year."
+      }
+     ],
+     "check": null
+    },
+    {
+     "heading": "Surplus or deficit?",
+     "blocks": [
+      {
+       "type": "definition",
+       "term": "current account surplus",
+       "text": "A **current account surplus** means more money flows in than out on current transactions. A current account surplus country effectively lends its extra earnings to the rest of the world."
+      },
+      {
+       "type": "definition",
+       "term": "current account deficit",
+       "text": "A **current account deficit** means more money flows out than in. A current account deficit must be financed by foreign investment or borrowing; year after year, lenders may ask how long they will keep funding it."
+      }
+     ],
+     "check": 1
+    },
+    {
+     "heading": "Causes and cures",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "Deficits have familiar causes: uncompetitive industries, a strong currency making imports cheap, or fast growth sucking in imports faster than exports grow."
+      },
+      {
+       "type": "para",
+       "text": "Cures match causes: a depreciation makes exports cheaper and imports dearer, supply-side improvements raise competitiveness, and slower demand growth cuts imports. Import restrictions may narrow a deficit, at protection's usual cost."
+      }
+     ],
+     "check": 2
+    },
+    {
+     "heading": "One story, start to finish",
+     "blocks": [
+      {
+       "type": "para",
+       "text": "So the ledger answers the hook: compare every inflow with every outflow, not just goods crossing borders."
+      },
+      {
+       "type": "para",
+       "text": "And the course closes where it began. From one person's choice in Lesson 1 to the accounts of nations, it is one story: scarce resources, choices, and the prices that guide them."
+      }
+     ],
+     "check": null
+    }
+   ]
+  }
+ }
+}

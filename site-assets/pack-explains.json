@@ -1,0 +1,1305 @@
+{
+ "note": "Pre-generated term Explain cards (analogy/why/example), Grok-QA-passed 2026-12-12.",
+ "explains": [
+  {
+   "term": "wants",
+   "lessons": [
+    1
+   ],
+   "analogyCn": "就像你的愿望清单：新手机、球鞋、演唱会门票，wants 总是越列越长，满足一个又冒出下一个。",
+   "whyCn": "它是整门课的起点：正因为 wants 无限，后面才有稀缺、选择和机会成本这些概念。",
+   "exampleEn": "Teenagers' wants keep growing, from new trainers to the latest phone.",
+   "hookCn": "want 是“想要”，加 s 就是一堆想要的东西——欲望清单永远写不完。"
+  },
+  {
+   "term": "resources",
+   "lessons": [
+    1
+   ],
+   "analogyCn": "做一杯奶茶要用到茶叶、牛奶、店员和机器，这些生产投入统称为 resources。",
+   "whyCn": "考试里判断稀缺、画 PPC，都先看 resources 有多少、能不能增加。",
+   "exampleEn": "The bakery needs resources such as flour, ovens and workers.",
+   "hookCn": "resources 就是生产时要找齐的全部原料、人手和设备。"
+  },
+  {
+   "term": "scarcity",
+   "lessons": [
+    1
+   ],
+   "analogyCn": "全班都想借图书馆仅有的三本参考书，想借的人比书多，这就是 scarcity。",
+   "whyCn": "scarcity 逼着个人、企业和政府做选择，是几乎所有经济学题的背景。",
+   "exampleEn": "Scarcity means there is not enough water for everyone during a drought.",
+   "hookCn": "scarce 是“稀少的”，scarcity 就是东西不够分的那种状态。"
+  },
+  {
+   "term": "the basic economic problem",
+   "lessons": [
+    1
+   ],
+   "analogyCn": "零花钱只有一百元，却想买游戏、零食和书，the basic economic problem 就是欲望无限、资源有限。",
+   "whyCn": "它解释了为什么任何社会都要回答“生产什么、怎么生产、为谁生产”。",
+   "exampleEn": "The basic economic problem forces every family to make choices.",
+   "hookCn": "记住一对矛盾：unlimited wants 对 finite resources。"
+  },
+  {
+   "term": "economic good",
+   "lessons": [
+    1
+   ],
+   "analogyCn": "一杯奶茶要用茶叶、牛奶和人工来做，数量有限，所以它是 economic good，要花钱买。",
+   "whyCn": "区分它和 free good，是理解“为什么大多数东西都有价格”的第一步。",
+   "exampleEn": "A bicycle is an economic good because resources are used to make it.",
+   "hookCn": "用了资源才生产得出来，就带上了 economic 这个标签，供给有限。"
+  },
+  {
+   "term": "free good",
+   "lessons": [
+    1
+   ],
+   "analogyCn": "山里的新鲜空气不用谁生产，吸多少都不会少，它就是 free good。",
+   "whyCn": "free good 不用分配也不用定价，正好反衬经济物品为什么稀缺。",
+   "exampleEn": "Sunlight is a free good because nobody has to produce it.",
+   "hookCn": "free 在这里不只是“免费”，而是供给无限、不用抢。"
+  },
+  {
+   "term": "factors of production",
+   "lessons": [
+    2
+   ],
+   "analogyCn": "开一家面包房要地皮、面包师、烤箱和老板的决策，这四样合称 factors of production。",
+   "whyCn": "后面讲成本、供给和经济增长，都是在讲这四种要素的数量和质量。",
+   "exampleEn": "Land, labour, capital and enterprise are the four factors of production.",
+   "hookCn": "四要素口诀：土地、劳动、资本、企业家才能，LLCE 记顺序。"
+  },
+  {
+   "term": "land",
+   "lessons": [
+    2
+   ],
+   "analogyCn": "种小麦的田地、养鱼的湖水、盖商场的那块地，在经济学里都算 land。",
+   "whyCn": "land 不只是“土地”，考试举例时写自然资源才不会丢分。",
+   "exampleEn": "The farm uses land, including fields and water from the river.",
+   "hookCn": "land 是大自然给的，不是人造的——凡是天然资源都归它。"
+  },
+  {
+   "term": "labour",
+   "lessons": [
+    2
+   ],
+   "analogyCn": "老师上课、快递员送货、程序员写代码，他们付出的体力和脑力都是 labour。",
+   "whyCn": "labour 的数量和技能决定产出，也连着后面的工资和失业话题。",
+   "exampleEn": "The factory employs labour to pack and check the products.",
+   "hookCn": "labour 是英式拼写，多一个 u；记住它指“人的努力”，不是工人本身。"
+  },
+  {
+   "term": "capital / capital goods",
+   "lessons": [
+    2
+   ],
+   "analogyCn": "面包房的烤箱不是用来吃的，而是用来烤面包卖的，这种 capital goods 就是资本。",
+   "whyCn": "分清 capital 和 consumer goods，才能理解投资为什么能提高未来产出。",
+   "exampleEn": "Machines and tools are capital goods used to produce other goods.",
+   "hookCn": "capital goods 是“生钱的工具”，买它是为了生产，不是为了享受。"
+  },
+  {
+   "term": "consumer goods",
+   "lessons": [
+    2
+   ],
+   "analogyCn": "你买来自己吃的薯片、穿的球鞋，都是直接满足自己的 consumer goods。",
+   "whyCn": "它和 capital goods 是一对常考对比：一个被消费掉，一个用来生产。",
+   "exampleEn": "Families buy consumer goods such as food, clothes and phones.",
+   "hookCn": "consumer 是消费者，consumer goods 就是买来自己用的东西。"
+  },
+  {
+   "term": "enterprise",
+   "lessons": [
+    2
+   ],
+   "analogyCn": "同学敢拿压岁钱开网店、自己定价进货，这种敢冒险拍板的能力就是 enterprise。",
+   "whyCn": "enterprise 把其他三要素组织起来，没有它，资源只是一堆闲置的东西。",
+   "exampleEn": "Enterprise involves taking risks and making key business decisions.",
+   "hookCn": "enterprise 是“才能”，entrepreneur 是“那个人”，一对别混。"
+  },
+  {
+   "term": "entrepreneur",
+   "lessons": [
+    2
+   ],
+   "analogyCn": "学校义卖时那个出主意、垫钱进货、卖不掉自己承担的人，就是 entrepreneur。",
+   "whyCn": "考试常问 entrepreneur 的回报是利润，风险和决策是答题关键词。",
+   "exampleEn": "An entrepreneur opened a small café near our school.",
+   "hookCn": "entrepreneur 拼写难：entre-preneur，像“在中间接下生意的人”。"
+  },
+  {
+   "term": "opportunity cost",
+   "lessons": [
+    3
+   ],
+   "analogyCn": "周六下午复习数学就不能去打球，放弃的打球快乐就是复习的 opportunity cost。",
+   "whyCn": "它是选择题和论述题的万能钥匙：做任何选择都要算放弃的最好选项。",
+   "exampleEn": "The opportunity cost of studying tonight is missing the football match.",
+   "hookCn": "机会成本只算“最好的那个被放弃选项”，不是所有放弃的东西之和。"
+  },
+  {
+   "term": "production possibility curve (PPC)",
+   "lessons": [
+    4
+   ],
+   "analogyCn": "假设小店只能做蛋糕或面包，production possibility curve (PPC) 画出两种产品最多各做多少。",
+   "whyCn": "PPC 一张图讲清稀缺、选择、机会成本和增长，考试年年出现。",
+   "exampleEn": "Points on the PPC show the maximum output the economy can produce.",
+   "hookCn": "PPC 是 production possibility curve 的缩写，曲线就是“产能天花板”。"
+  },
+  {
+   "term": "economic growth",
+   "lessons": [
+    4
+   ],
+   "analogyCn": "去年小镇一年产出一万件商品，今年产出一万一千件，这种产出变多就是 economic growth。",
+   "whyCn": "增长能让生活水平提高，但也要看它是否可持续、分配是否公平。",
+   "exampleEn": "Economic growth allows a country to produce more goods and services.",
+   "hookCn": "growth 是“长大”，经济长大看产出，PPC 上就是曲线外移。"
+  },
+  {
+   "term": "market",
+   "lessons": [
+    5
+   ],
+   "analogyCn": "二手书交易群里有人卖、有人买、谈好价格成交，这就是一个 market，不必有实体摊位。",
+   "whyCn": "理解 market 是买卖双方相遇的场合，才能进入需求、供给和价格的分析。",
+   "exampleEn": "The online market brings buyers and sellers of second-hand books together.",
+   "hookCn": "market 不是地点而是关系：只要有买卖双方相遇，就是市场。"
+  },
+  {
+   "term": "demand",
+   "lessons": [
+    6
+   ],
+   "analogyCn": "奶茶五元时你一周买三杯，涨到十五元只买一杯，这种“每个价格下想买多少”就是 demand。",
+   "whyCn": "demand 强调既愿意又买得起，考试定义题少一个词都可能扣分。",
+   "exampleEn": "There is strong demand for tickets for the school concert.",
+   "hookCn": "demand = willing + able，想买还要买得起，两个条件缺一不可。"
+  },
+  {
+   "term": "market demand",
+   "lessons": [
+    6
+   ],
+   "analogyCn": "把全班每个同学对奶茶的需求加总起来，得到的就是整个班级的 market demand。",
+   "whyCn": "画需求曲线画的是 market demand，个人需求只是它的组成部分。",
+   "exampleEn": "Market demand is found by adding up every buyer's demand.",
+   "hookCn": "market demand 是“加总版”需求：所有人横向相加。"
+  },
+  {
+   "term": "extension in demand",
+   "lessons": [
+    6
+   ],
+   "analogyCn": "同一家奶茶店降价，你从买一杯变成买两杯，沿着同一条需求曲线下滑，就是 extension in demand。",
+   "whyCn": "它只由商品自身价格变化引起，和曲线移动的 increase in demand 是考试最爱设的陷阱。",
+   "exampleEn": "A fall in price caused an extension in demand for the shoes.",
+   "hookCn": "extension 是沿曲线“伸展”，价格动、曲线不动。"
+  },
+  {
+   "term": "contraction in demand",
+   "lessons": [
+    6
+   ],
+   "analogyCn": "球鞋涨价后你少买一双，沿着同一条需求曲线往上缩，就是 contraction in demand。",
+   "whyCn": "和 decrease in demand 区分：这里是自身价格涨，不是收入等其他因素变了。",
+   "exampleEn": "Higher ticket prices led to a contraction in demand.",
+   "hookCn": "contraction 是沿曲线“收缩”，记住价格涨、量减少。"
+  },
+  {
+   "term": "increase in demand",
+   "lessons": [
+    6
+   ],
+   "analogyCn": "明星同款球鞋走红，价格没变想买的人却变多了，整条需求曲线右移，这叫 increase in demand。",
+   "whyCn": "收入、潮流、替代品价格等非价格因素引起的变化，都要用 increase 而不是 extension。",
+   "exampleEn": "Hot weather caused an increase in demand for ice cream.",
+   "hookCn": "increase 是整条曲线搬家向右，每个价格下都买得更多。"
+  },
+  {
+   "term": "decrease in demand",
+   "lessons": [
+    6
+   ],
+   "analogyCn": "天气转凉，冰淇淋价格没变却没人想吃了，整条需求曲线左移，就是 decrease in demand。",
+   "whyCn": "它和 contraction 的区别是必考判断题：看变化是不是由自身价格引起的。",
+   "exampleEn": "A health campaign led to a decrease in demand for sugary drinks.",
+   "hookCn": "decrease 是曲线整体左移，价格没动、意愿先降。"
+  },
+  {
+   "term": "substitute",
+   "lessons": [
+    6
+   ],
+   "analogyCn": "可乐涨价你改喝雪碧，雪碧就是可乐的 substitute，能顶替它满足你。",
+   "whyCn": "替代品价格变化会移动需求曲线，也是判断需求弹性的关键因素。",
+   "exampleEn": "Tea is a substitute for coffee for many people.",
+   "hookCn": "substitute 是“替补队员”，一个上场另一个就下场。"
+  },
+  {
+   "term": "complement",
+   "lessons": [
+    6
+   ],
+   "analogyCn": "买了打印机就得配墨盒，墨盒是打印机的 complement，两样一起用才行。",
+   "whyCn": "互补品涨价会让本商品需求减少，考试常拿汽车和汽油举例。",
+   "exampleEn": "Petrol is a complement to cars because they are used together.",
+   "hookCn": "complement 和 complete 同源：互补品是来“补全”使用的。"
+  },
+  {
+   "term": "supply",
+   "lessons": [
+    7
+   ],
+   "analogyCn": "奶茶卖五元时店家只做一百杯，卖十五元愿意做三百杯，这种每个价格下愿卖多少就是 supply。",
+   "whyCn": "supply 和 demand 相遇决定价格，是市场分析的另一半。",
+   "exampleEn": "There is a large supply of rice in the local shops.",
+   "hookCn": "supply = willing + able to sell，愿卖还要有能力供货。"
+  },
+  {
+   "term": "market supply",
+   "lessons": [
+    7
+   ],
+   "analogyCn": "把镇上每家奶茶店愿意卖的杯数加起来，就是奶茶的 market supply。",
+   "whyCn": "供给曲线画的是 market supply，单个企业的供给要先加总。",
+   "exampleEn": "Market supply rises when more firms enter the industry.",
+   "hookCn": "market supply 是所有卖家横向相加的“总供给”。"
+  },
+  {
+   "term": "extension in supply",
+   "lessons": [
+    7
+   ],
+   "analogyCn": "奶茶价格上涨，店家沿着同一条供给曲线多做几十杯，就是 extension in supply。",
+   "whyCn": "只因自身价格上涨引起的量增叫 extension，别和曲线右移混淆。",
+   "exampleEn": "A higher price caused an extension in supply of strawberries.",
+   "hookCn": "供给的 extension 沿曲线向上伸：价高、量多、曲线不动。"
+  },
+  {
+   "term": "contraction in supply",
+   "lessons": [
+    7
+   ],
+   "analogyCn": "奶茶降价后店家少做几十杯，沿着同一条供给曲线往回缩，就是 contraction in supply。",
+   "whyCn": "自身价格下跌是唯一原因；成本上升导致的那种减少要叫 decrease。",
+   "exampleEn": "Lower prices led to a contraction in supply of milk.",
+   "hookCn": "contraction 沿曲线收缩：价低、量少、曲线不动。"
+  },
+  {
+   "term": "increase in supply",
+   "lessons": [
+    7
+   ],
+   "analogyCn": "新机器让奶茶做得更快，价格没变也能多卖，整条供给曲线右移，这叫 increase in supply。",
+   "whyCn": "成本下降、技术进步、补贴等非价格因素，都会造成 increase in supply。",
+   "exampleEn": "Better technology caused an increase in supply of solar panels.",
+   "hookCn": "increase 是供给曲线整体右移，每个价格下都供得更多。"
+  },
+  {
+   "term": "decrease in supply",
+   "lessons": [
+    7
+   ],
+   "analogyCn": "茶叶涨价让奶茶成本变高，售价没变店家也少做，供给曲线左移，就是 decrease in supply。",
+   "whyCn": "和 contraction 区分看原因：成本等非价格因素变化才是 decrease。",
+   "exampleEn": "Bad weather caused a decrease in supply of wheat.",
+   "hookCn": "decrease 是曲线整体左移，价格没动、供给先缩。"
+  },
+  {
+   "term": "subsidy",
+   "lessons": [
+    7
+   ],
+   "analogyCn": "政府给种粮农民发钱补贴成本，农民更愿意多种粮，这笔钱就是 subsidy。",
+   "whyCn": "subsidy 会让供给曲线右移，是政府干预市场的常用工具，论述题常考。",
+   "exampleEn": "The government gives a subsidy to farmers to encourage food production.",
+   "hookCn": "subsidy 是政府“贴钱”，目的是让生产者多供给。"
+  },
+  {
+   "term": "price mechanism",
+   "lessons": [
+    8
+   ],
+   "analogyCn": "没人下命令，球鞋抢手就涨价、滞销就降价，价格自己调节买卖，这就是 price mechanism。",
+   "whyCn": "它是市场经济的核心，后面讲市场失灵就是讲它失灵的时候。",
+   "exampleEn": "The price mechanism allocates resources through buyers and sellers.",
+   "hookCn": "price mechanism 像一只看不见的手，靠价格信号指挥市场。"
+  },
+  {
+   "term": "equilibrium",
+   "lessons": [
+    8
+   ],
+   "analogyCn": "就像拔河两边力气刚好抵消、绳子不动，equilibrium 是想买的量正好等于想卖的量，市场不多也不少。",
+   "whyCn": "这是供求图的核心交点，价格为什么停在这里、变动后往哪走，都从它出发。",
+   "exampleEn": "At equilibrium, buyers want exactly what sellers offer.",
+   "hookCn": "equi 是相等，libra 是天平——天平平了就是均衡。"
+  },
+  {
+   "term": "equilibrium price",
+   "lessons": [
+    8
+   ],
+   "analogyCn": "就像食堂包子定价刚好卖完不剩，equilibrium price 是让想买量等于想卖量的那个价格。",
+   "whyCn": "考试常让你在图上读出它，或判断现价偏高偏低时会往它靠拢。",
+   "exampleEn": "The equilibrium price is where demand equals supply.",
+   "hookCn": "价格停在交点上：不多不少，刚好清仓。"
+  },
+  {
+   "term": "equilibrium quantity",
+   "lessons": [
+    8
+   ],
+   "analogyCn": "equilibrium quantity 就像包子刚好卖完的那一笼数量，是均衡价格下实际成交的量。",
+   "whyCn": "它和均衡价格是一对坐标，曲线移动后两个都要重新读。",
+   "exampleEn": "At the equilibrium quantity, 200 tickets are sold each day.",
+   "hookCn": "price 看纵轴，quantity 看横轴，别读反。"
+  },
+  {
+   "term": "surplus (excess supply)",
+   "lessons": [
+    8
+   ],
+   "analogyCn": "就像雨伞定价太高、货架堆满卖不掉，surplus 是这个价格下想卖的比想买的多出来的部分。",
+   "whyCn": "出现过剩，卖家通常降价清仓，价格于是向均衡回落。",
+   "exampleEn": "A high price created a surplus of unsold umbrellas.",
+   "hookCn": "sur- 是多出来，plus 是加——多加出来的就是过剩。"
+  },
+  {
+   "term": "shortage (excess demand)",
+   "lessons": [
+    8
+   ],
+   "analogyCn": "就像限量球鞋定价太低、排队也抢不到，shortage 是这个价格下想买的比想卖的多的部分。",
+   "whyCn": "短缺会推高价格或造成排队、抢购，是分析价格上涨的起点。",
+   "exampleEn": "A low price caused a shortage of concert tickets.",
+   "hookCn": "short 是不够，shortage 就是不够分。"
+  },
+  {
+   "term": "new equilibrium",
+   "lessons": [
+    9
+   ],
+   "analogyCn": "就像食堂换了新菜后重新排队定价，new equilibrium 是需求或供给移动后形成的新交点。",
+   "whyCn": "考试大题几乎都是旧均衡到新均衡：先移曲线，再读新价格和新数量。",
+   "exampleEn": "After demand rose, a new equilibrium formed at a higher price.",
+   "hookCn": "曲线一移，交点搬家，新家就是 new equilibrium。"
+  },
+  {
+   "term": "price elasticity of demand (PED)",
+   "lessons": [
+    10
+   ],
+   "analogyCn": "price elasticity of demand (PED) 就像测橡皮筋：价格动一点，买的量被拉动多少，量它有多敏感。",
+   "whyCn": "它决定降价能不能增收，也是计算题必考公式，记得用百分比不用绝对数。",
+   "exampleEn": "The price elasticity of demand (PED) for holidays is quite high.",
+   "hookCn": "PED = 量的百分比变化 ÷ 价格的百分比变化。"
+  },
+  {
+   "term": "elastic demand",
+   "lessons": [
+    10
+   ],
+   "analogyCn": "elastic demand 就像橡皮筋很松：价格涨一点点，大家就大幅少买，量的变化比价格变化还大。",
+   "whyCn": "弹性大时降价能明显增收，卖家才敢搞促销；PED 大于 1 是判断标准。",
+   "exampleEn": "Luxury watches have elastic demand, so sales fall sharply when prices rise.",
+   "hookCn": "elastic 是有弹性、拉得开——反应比价格还大。"
+  },
+  {
+   "term": "inelastic demand",
+   "lessons": [
+    10
+   ],
+   "analogyCn": "inelastic demand 就像橡皮筋很硬：盐涨价了你照样买，量的变化比价格变化小得多。",
+   "whyCn": "弹性小时涨价反而增收，所以必需品商家不怕提价；PED 小于 1。",
+   "exampleEn": "Salt has inelastic demand because people need it every day.",
+   "hookCn": "in- 是否定：拉不开、反应小，就是缺乏弹性。"
+  },
+  {
+   "term": "unitary elasticity",
+   "lessons": [
+    10
+   ],
+   "analogyCn": "unitary elasticity 就像天平两边同步：价格涨 10%，买的量正好跌 10%，两边百分比相等。",
+   "whyCn": "此时总收入不变，是 elastic 与 inelastic 的分界线，PED 等于 1。",
+   "exampleEn": "With unitary elasticity, a 10% price rise cuts quantity by 10%.",
+   "hookCn": "unitary 是单位一——PED 正好等于 1。"
+  },
+  {
+   "term": "total revenue",
+   "lessons": [
+    10
+   ],
+   "analogyCn": "total revenue 就像小卖部一天的流水：单价乘以卖出的数量，还没扣成本。",
+   "whyCn": "它和弹性连着考：降价后流水涨还是跌，取决于需求弹不弹性。",
+   "exampleEn": "Total revenue rose when the shop sold more at a lower price.",
+   "hookCn": "revenue 是进账，total revenue = P × Q，先别扣成本。"
+  },
+  {
+   "term": "price elasticity of supply (PES)",
+   "lessons": [
+    11
+   ],
+   "analogyCn": "price elasticity of supply (PES) 就像测工厂的反应速度：价格涨了，卖家能多供多少货。",
+   "whyCn": "它解释为什么农产品涨价也增产慢，而可乐涨价能很快多生产。",
+   "exampleEn": "The price elasticity of supply (PES) for wheat is low in the short run.",
+   "hookCn": "PES 和 PED 同公式，只是把需求换成供给。"
+  },
+  {
+   "term": "elastic supply",
+   "lessons": [
+    11
+   ],
+   "analogyCn": "elastic supply 就像印刷厂随时加印：价格涨一点，供给量就大幅增加，反应比价格还大。",
+   "whyCn": "有库存、产能闲置时供给才弹性大；PES 大于 1 是判断标准。",
+   "exampleEn": "Printed posters have elastic supply because firms can produce more quickly.",
+   "hookCn": "能快速多供、拉得开，就是 elastic supply。"
+  },
+  {
+   "term": "inelastic supply",
+   "lessons": [
+    11
+   ],
+   "analogyCn": "inelastic supply 就像演唱会座位固定：票价再涨，座位也变不出更多，供给反应很小。",
+   "whyCn": "土地、农作物这类难增产的东西供给弹性小，涨价时价格冲得更猛。",
+   "exampleEn": "Housing in the city centre has inelastic supply, so prices rise fast.",
+   "hookCn": "供不出更多、拉不开，就是 inelastic supply。"
+  },
+  {
+   "term": "planned economy",
+   "lessons": [
+    12
+   ],
+   "analogyCn": "planned economy 就像全校饭菜由后勤统一订：政府拥有多数资源，生产什么、给谁都由官员决定。",
+   "whyCn": "它和市场经济的对比是体制题骨架，记得答资源归谁、谁做决定。",
+   "exampleEn": "In a planned economy, the government decides what factories produce.",
+   "hookCn": "plan 是计划——一切按政府计划走。"
+  },
+  {
+   "term": "market economy",
+   "lessons": [
+    12
+   ],
+   "analogyCn": "market economy 就像校门口小吃街自由竞争：资源归私人，生产什么主要由价格说了算。",
+   "whyCn": "利润和价格信号是它的发动机，后面讲市场失灵就是在挑它的毛病。",
+   "exampleEn": "In a market economy, prices guide what firms produce.",
+   "hookCn": "market 做主、价格指挥，就是市场经济。"
+  },
+  {
+   "term": "private sector",
+   "lessons": [
+    12
+   ],
+   "analogyCn": "private sector 就像街边的奶茶店和私立培训班，是归个人和企业、不是政府的那部分经济。",
+   "whyCn": "判断一个机构属哪边，看所有权归谁，这是体制题的送分点。",
+   "exampleEn": "Most cafés belong to the private sector, not the government.",
+   "hookCn": "private 是私人的——归私人的那一块。"
+  },
+  {
+   "term": "profit motive",
+   "lessons": [
+    12
+   ],
+   "analogyCn": "profit motive 就像奶茶店老板想多赚钱才不断出新品，profit motive 是驱使企业做决定的赚钱欲望。",
+   "whyCn": "它解释市场经济为何有效率，也解释企业为何会忽视污染等外部成本。",
+   "exampleEn": "The profit motive encourages firms to cut costs and improve quality.",
+   "hookCn": "motive 是动机——为利润而动。"
+  },
+  {
+   "term": "market failure",
+   "lessons": [
+    13
+   ],
+   "analogyCn": "market failure 就像价格这个指挥棒失灵：该多产的太少、该少产的太多，资源配错了地方。",
+   "whyCn": "它是整章总纲，外部性、公共品、优劣值品都是它具体的样子。",
+   "exampleEn": "Pollution is a market failure because prices ignore the harm to others.",
+   "hookCn": "failure 是失灵——市场没把资源配对。"
+  },
+  {
+   "term": "external cost",
+   "lessons": [
+    13
+   ],
+   "analogyCn": "external cost 就像邻桌抽烟呛到你：工厂赚钱，污染的代价却落到没参与交易的路人头上。",
+   "whyCn": "因为价格没算这笔账，污染品会被生产太多，政府才要征税或管制。",
+   "exampleEn": "Factory smoke creates an external cost for nearby residents.",
+   "hookCn": "external 是外部的——成本甩给了外人。"
+  },
+  {
+   "term": "external benefit",
+   "lessons": [
+    13
+   ],
+   "analogyCn": "external benefit 就像你打疫苗也保护了同学：好处不只归买的人，还溢给了没付钱的第三方。",
+   "whyCn": "因为价格没算这份好处，这类东西会被消费太少，政府才要补贴。",
+   "exampleEn": "Education creates an external benefit for the whole society.",
+   "hookCn": "benefit 溢到外部，旁人免费沾光。"
+  },
+  {
+   "term": "merit good",
+   "lessons": [
+    13
+   ],
+   "analogyCn": "merit good 就像疫苗和教育：人们常常低估它对自身的好处，放任市场大家会买太少，如上学、看病。",
+   "whyCn": "注意它不是免费的公共品，而是被低估、消费不足，政府常补贴或免费提供。",
+   "exampleEn": "Education is a merit good, so the government subsidises schools.",
+   "hookCn": "merit 是优点——值得鼓励多消费的好东西。"
+  },
+  {
+   "term": "demerit good",
+   "lessons": [
+    13
+   ],
+   "analogyCn": "demerit good 就像香烟和烈酒：有外部成本，放任市场大家会消费太多，害己也害人。",
+   "whyCn": "和 merit good 正好相反，政府常用重税、限龄来压它的消费。",
+   "exampleEn": "Cigarettes are a demerit good, so they are heavily taxed.",
+   "hookCn": "de- 加 merit 是缺点——该少消费的坏东西。"
+  },
+  {
+   "term": "public good",
+   "lessons": [
+    13
+   ],
+   "analogyCn": "public good 就像路灯：你不付钱也能照亮，别人用也不妨碍你，商家没法只卖给付钱的人。",
+   "whyCn": "因为人人想搭便车，市场不会主动提供，只能靠政府用税收来办。",
+   "exampleEn": "Street lighting is a public good provided by the government.",
+   "hookCn": "public 是公众的——人人可用、拦不住不付钱的人。"
+  },
+  {
+   "term": "mixed economy",
+   "lessons": [
+    14
+   ],
+   "analogyCn": "mixed economy 就像既有私立奶茶店、又有公立学校：价格机制和政府一起分配资源。",
+   "whyCn": "现实中几乎所有国家都是它，区别只在政府管得多还是少。",
+   "exampleEn": "Most countries have a mixed economy with both markets and government.",
+   "hookCn": "mixed 是混合——市场加政府，两种都有。"
+  },
+  {
+   "term": "public sector",
+   "lessons": [
+    14
+   ],
+   "analogyCn": "public sector 就像公立学校和公立医院，是归政府拥有并运营的那部分经济。",
+   "whyCn": "它和 private sector 相对，混合经济里两边同时存在。",
+   "exampleEn": "State schools are part of the public sector.",
+   "hookCn": "public 在这里指政府的，不是公众随便用的。"
+  },
+  {
+   "term": "money",
+   "lessons": [
+    15
+   ],
+   "analogyCn": "money 就像大家都认的通用筹码：能用来买卖、标价、存着以后花，纸币存款都算。",
+   "whyCn": "先分清货币不等于财富，后面四个功能都是从这个定义展开的。",
+   "exampleEn": "Money is widely accepted in exchange for goods and services.",
+   "hookCn": "大家都接受它，它才是 money。"
+  },
+  {
+   "term": "medium of exchange",
+   "lessons": [
+    15
+   ],
+   "analogyCn": "medium of exchange 就像不用拿鸡蛋换鞋，付钱就行：货币充当买卖中间的通用媒介。",
+   "whyCn": "它解决了物物交换要双方正好互需的麻烦，是货币最核心的功能。",
+   "exampleEn": "Coins act as a medium of exchange in everyday shopping.",
+   "hookCn": "medium 是媒介——夹在买卖中间传话。"
+  },
+  {
+   "term": "measure of value",
+   "lessons": [
+    15
+   ],
+   "analogyCn": "measure of value 就像给所有商品统一标价：一本书 30 元、一支笔 3 元，贵贱一比就知。",
+   "whyCn": "没有它就没法比较不同东西的价值，记账算利润也无从下手。",
+   "exampleEn": "Prices show money working as a measure of value.",
+   "hookCn": "measure 是测量——用价格量出价值。"
+  },
+  {
+   "term": "store of value",
+   "lessons": [
+    15
+   ],
+   "analogyCn": "store of value 就像把压岁钱存起来明年再花：货币能把购买力保存到将来，不像鲜鱼会烂。",
+   "whyCn": "但通货膨胀会侵蚀它，这正是后面讲通胀危害的伏笔。",
+   "exampleEn": "Saving cash is using money as a store of value.",
+   "hookCn": "store 是储存——把价值存起来以后用。"
+  },
+  {
+   "term": "standard of deferred payment",
+   "lessons": [
+    15
+   ],
+   "analogyCn": "standard of deferred payment 就像先借钱买手机、以后分期还：货币让债务能用将来的钱结清。",
+   "whyCn": "没有它就没有借贷和分期付款，现代金融就转不起来。",
+   "exampleEn": "Loans rely on money as a standard of deferred payment.",
+   "hookCn": "deferred 是延期的——欠账以后用钱还。"
+  },
+  {
+   "term": "barter",
+   "lessons": [
+    15
+   ],
+   "analogyCn": "barter 就像拿你的漫画换同桌的贴纸，不用钱直接以物换物，双方得正好都想要对方的。",
+   "whyCn": "它麻烦低效，正好反衬货币为什么会被发明出来。",
+   "exampleEn": "Before money, people used barter to swap goods directly.",
+   "hookCn": "barter 是以物换物——没有钱，纯交换。"
+  },
+  {
+   "term": "central bank",
+   "lessons": [
+    15
+   ],
+   "analogyCn": "central bank 就像银行们的总行长：归政府管，发钞、定利率、监督整个银行系统。",
+   "whyCn": "它不服务普通储户，考试常考它用利率调控通胀和经济。",
+   "exampleEn": "The central bank raised interest rates to control inflation.",
+   "hookCn": "central 是中央的——管银行的银行。"
+  },
+  {
+   "term": "household",
+   "lessons": [
+    16
+   ],
+   "analogyCn": "经济学里一个 household 不只是房子，而是住在一起、一起花钱做决定的一家人或一个人，就像你和爸妈共用一个生活预算。",
+   "whyCn": "它是需求和消费分析的基本单位，考试常问家庭在循环流里提供劳动、买商品的角色。",
+   "exampleEn": "A household with two incomes can save more each month.",
+   "hookCn": "house+hold：守着同一个屋檐、共同持家的人。"
+  },
+  {
+   "term": "trade union",
+   "lessons": [
+    17
+   ],
+   "analogyCn": "trade union 就像班里同学选出代表，统一去跟老师谈作业量，而不是每个人单独去求情。",
+   "whyCn": "它能增强工人谈判力、推高工资，也可能因罢工影响生产，是劳动市场常考的干预因素。",
+   "exampleEn": "The trade union asked the factory for higher wages.",
+   "hookCn": "union=联合：一群人抱团，声音更大。"
+  },
+  {
+   "term": "derived demand",
+   "lessons": [
+    17
+   ],
+   "analogyCn": "derived demand 像你想喝奶茶，才会连带需要珍珠和店员；对店员的需求，是被奶茶需求派生出来的。",
+   "whyCn": "它解释了为什么产品卖不动时企业先裁人，是分析工资和就业变化的关键链条。",
+   "exampleEn": "Demand for builders is a derived demand from demand for new houses.",
+   "hookCn": "derive=源自：需求不是凭空来，而是从别处生出来。"
+  },
+  {
+   "term": "merger",
+   "lessons": [
+    18
+   ],
+   "analogyCn": "merger 就像两个奶茶品牌合开一家公司，招牌、门店和员工都并到一起，不再是两家对手。",
+   "whyCn": "合并能扩大规模、降低成本，但也可能减少竞争，考试常考它的利弊。",
+   "exampleEn": "The merger of the two banks created one very large firm.",
+   "hookCn": "merge=融合：两条小河汇成一条大河。"
+  },
+  {
+   "term": "economies of scale",
+   "lessons": [
+    18
+   ],
+   "analogyCn": "economies of scale 像全班拼单买练习本，买得越多每本越便宜；工厂产量越大，每件产品的平均成本越低。",
+   "whyCn": "它解释大企业为何能压低价格，也和垄断、合并的动机连在一起。",
+   "exampleEn": "The factory gained economies of scale by producing more cars.",
+   "hookCn": "scale=规模：规模越大，单件越省。"
+  },
+  {
+   "term": "diseconomies of scale",
+   "lessons": [
+    18
+   ],
+   "analogyCn": "diseconomies of scale 像社团招了几百人，消息传来传去总出错，管理反而更费劲，每件成本不降反升。",
+   "whyCn": "它提醒企业不是越大越好，考试常让你对比规模经济的拐点。",
+   "exampleEn": "Diseconomies of scale appeared when the firm became too large to manage.",
+   "hookCn": "dis-=反面：规模经济的反转版。"
+  },
+  {
+   "term": "labour-intensive production",
+   "lessons": [
+    19
+   ],
+   "analogyCn": "labour-intensive production 像手工包饺子的小店，主要靠很多双手干活，机器很少。",
+   "whyCn": "它关系到就业数量和工资成本，发展中国家常靠它吸收劳动力。",
+   "exampleEn": "Fruit picking is labour-intensive production because it needs many workers.",
+   "hookCn": "labour 占大头：人多机少。"
+  },
+  {
+   "term": "capital-intensive production",
+   "lessons": [
+    19
+   ],
+   "analogyCn": "capital-intensive production 像全自动汽车厂，流水线和机器人干大部分活，工人只负责监控。",
+   "whyCn": "它产量大、质量稳，但前期投入高，考试常与劳动密集型对比优劣。",
+   "exampleEn": "Oil refining is capital-intensive production with expensive machinery.",
+   "hookCn": "capital 占大头：机多人少。"
+  },
+  {
+   "term": "productivity",
+   "lessons": [
+    19
+   ],
+   "analogyCn": "productivity 像看一节自习课你写完几道题：同样一小时，产出越多，生产率越高。",
+   "whyCn": "生产率提高能降成本、涨工资、促增长，是供给侧政策的核心目标。",
+   "exampleEn": "Better training raised productivity in the factory.",
+   "hookCn": "product+ivity：单位时间产出多少。"
+  },
+  {
+   "term": "division of labour",
+   "lessons": [
+    19
+   ],
+   "analogyCn": "division of labour 像食堂流水线：有人打饭、有人打菜、有人收银，每人只专做一步，速度快得多。",
+   "whyCn": "分工能提高生产率，但也可能让工作单调，考试常考这组利弊。",
+   "exampleEn": "Division of labour helped the bakery make bread faster.",
+   "hookCn": "divide=分开：把大活拆成小步分给不同人。"
+  },
+  {
+   "term": "fixed cost",
+   "lessons": [
+    20
+   ],
+   "analogyCn": "fixed cost 像奶茶店每月房租，不管卖10杯还是1000杯都要交，不随产量变。",
+   "whyCn": "算利润和盈亏平衡时必须先分清它，它决定了企业停产也要付的钱。",
+   "exampleEn": "Rent is a fixed cost for the small shop.",
+   "hookCn": "fixed=固定不动：产量变，它不变。"
+  },
+  {
+   "term": "variable cost",
+   "lessons": [
+    20
+   ],
+   "analogyCn": "variable cost 像做奶茶的牛奶和珍珠，卖得越多用得越多，停产就几乎不用花。",
+   "whyCn": "它随产量涨跌，直接影响每多卖一件要多花多少钱。",
+   "exampleEn": "Packaging is a variable cost that rises with output.",
+   "hookCn": "vary=变化：跟着产量一起变。"
+  },
+  {
+   "term": "average cost",
+   "lessons": [
+    20
+   ],
+   "analogyCn": "average cost 像把全班聚餐总账除以人数，算出每人平均花多少；工厂就是总成本除以产量。",
+   "whyCn": "它和价格一比就知赚不赚，也是规模经济讨论的核心指标。",
+   "exampleEn": "Average cost fell when output increased.",
+   "hookCn": "average=平均：总成本÷产量。"
+  },
+  {
+   "term": "profit",
+   "lessons": [
+    20
+   ],
+   "analogyCn": "profit 像你卖手作赚的钱减去材料和摊位费，剩下的才是真正落进口袋的。",
+   "whyCn": "利润是企业生存和扩张的信号，考试计算题几乎必考收入减成本。",
+   "exampleEn": "The shop made a profit after paying all its costs.",
+   "hookCn": "收入−成本=profit，别把销售额当利润。"
+  },
+  {
+   "term": "competitive market",
+   "lessons": [
+    21
+   ],
+   "analogyCn": "competitive market 像夜市里几十家卖同款烤肠的摊位，谁涨价顾客就去别家，谁也定不了价。",
+   "whyCn": "它通常带来低价和多选择，是判断市场效率的基准情形。",
+   "exampleEn": "In a competitive market, no single seller can control the price.",
+   "hookCn": "competition 拉满：卖家多、产品像、进出自由。"
+  },
+  {
+   "term": "monopoly",
+   "lessons": [
+    21
+   ],
+   "analogyCn": "monopoly 像全校只有一家小卖部，你想买水只能去那儿，它涨价你也很难有别的选择。",
+   "whyCn": "垄断可能高价低产，政府常要监管，考试常考它的利弊与对策。",
+   "exampleEn": "The water company is a monopoly in this town.",
+   "hookCn": "mono=一：只有一个卖家说了算。"
+  },
+  {
+   "term": "barriers to entry",
+   "lessons": [
+    21
+   ],
+   "analogyCn": "barriers to entry 像进重点社团要先交一大笔设备费或有独家专利，新人想进门先被门槛挡住。",
+   "whyCn": "壁垒越高垄断越稳，竞争越弱，是分析市场结构的关键。",
+   "exampleEn": "High barriers to entry protect the monopoly from new firms.",
+   "hookCn": "barrier=栅栏：挡在市场门口的栏杆。"
+  },
+  {
+   "term": "inflation",
+   "lessons": [
+    22
+   ],
+   "analogyCn": "inflation 不是某一样东西涨价，而是食堂、文具、车票普遍变贵，同样100元能买的东西变少。",
+   "whyCn": "它侵蚀购买力和储蓄，央行调利率很大程度就是为了控制它。",
+   "exampleEn": "Inflation made food and rent more expensive this year.",
+   "hookCn": "inflate=充气：价格整体膨胀，钱变薄。"
+  },
+  {
+   "term": "unemployment",
+   "lessons": [
+    22
+   ],
+   "analogyCn": "unemployment 指能干活也想干活、却找不到有薪工作的人，不包括在校学生和退休老人。",
+   "whyCn": "失业浪费资源、拉低收入，是政府宏观调控的四大目标之一。",
+   "exampleEn": "Unemployment rose when many factories closed.",
+   "hookCn": "un+employment：想工作却没工作。"
+  },
+  {
+   "term": "fiscal policy",
+   "lessons": [
+    23
+   ],
+   "analogyCn": "fiscal policy 像政府用自己的钱包调经济：多花钱修路或减税，就是给经济加油。",
+   "whyCn": "它由政府通过税收和支出操作，常与货币政策对比出题，别混淆主体。",
+   "exampleEn": "The government used fiscal policy to support jobs during the recession.",
+   "hookCn": "fiscal=财政：政府的钱袋子，税加支出。"
+  },
+  {
+   "term": "budget deficit",
+   "lessons": [
+    23
+   ],
+   "analogyCn": "budget deficit 像你一个月零花钱500却花了650，政府一年花得比收的税还多，差额就是赤字。",
+   "whyCn": "赤字要靠借债补，长期累积成国债，考试常问它的影响。",
+   "exampleEn": "The budget deficit grew because spending exceeded tax revenue.",
+   "hookCn": "deficit=亏空：支出大于收入，账面见红。"
+  },
+  {
+   "term": "budget surplus",
+   "lessons": [
+    23
+   ],
+   "analogyCn": "budget surplus 像你每月零花钱花不完还能存下一点，政府收的税比花出去的多。",
+   "whyCn": "盈余可用来还债或存起来应对衰退，与赤字正好相反。",
+   "exampleEn": "A budget surplus means revenue is higher than spending.",
+   "hookCn": "surplus=多余：收入大于支出，有结余。"
+  },
+  {
+   "term": "direct tax",
+   "lessons": [
+    23
+   ],
+   "analogyCn": "direct tax 像工资到手前直接扣掉的所得税，税直接落在你的收入或企业利润上，由纳税人自己交给政府。",
+   "whyCn": "它常按收入累进征收，是政府调节贫富差距的主要工具。",
+   "exampleEn": "Income tax is a direct tax paid by workers.",
+   "hookCn": "direct=直接：直接对收入和利润下手。"
+  },
+  {
+   "term": "indirect tax",
+   "lessons": [
+    23
+   ],
+   "analogyCn": "indirect tax 像买饮料时价格里含的消费税，你购物时才付，商家代收后交给政府。",
+   "whyCn": "它能抑制烟酒等消费，但不分贫富同价征收，可能加重低收入者负担。",
+   "exampleEn": "VAT is an indirect tax added to the price of goods.",
+   "hookCn": "indirect=间接：藏在价格里，买时才付。"
+  },
+  {
+   "term": "monetary policy",
+   "lessons": [
+    24
+   ],
+   "analogyCn": "monetary policy 像央行拧水龙头：降利率让借钱便宜、钱流得多，升利率则收紧水流。",
+   "whyCn": "它由中央银行操作，主要控通胀；与政府的财政政策主体不同，考试最爱混考。",
+   "exampleEn": "The central bank tightened monetary policy to control inflation.",
+   "hookCn": "monetary=货币：央行管钱和利率。"
+  },
+  {
+   "term": "money supply",
+   "lessons": [
+    24
+   ],
+   "analogyCn": "money supply 像整个经济体钱包和银行账户里的钱总和，不只是你兜里的现金。",
+   "whyCn": "它太多可能推高通胀，太少可能抑制消费，是货币政策盯住的对象。",
+   "exampleEn": "The money supply includes cash and bank deposits.",
+   "hookCn": "supply 在此是总量：全社会的钱有多少。"
+  },
+  {
+   "term": "supply-side policy",
+   "lessons": [
+    25
+   ],
+   "analogyCn": "supply-side policy 像不发零花钱，而是修图书馆、培训老师，从根本上提高学校产出能力。",
+   "whyCn": "它靠提升产能实现长期增长，如教育和放松管制，见效慢但持久。",
+   "exampleEn": "Training workers is a supply-side policy to raise productivity.",
+   "hookCn": "supply side=供给端：扩产能，而非刺激需求。"
+  },
+  {
+   "term": "deregulation",
+   "lessons": [
+    25
+   ],
+   "analogyCn": "deregulation 像学校取消繁琐的社团审批，学生办活动更快；政府减少不必要的企业规则也是同理。",
+   "whyCn": "它能降成本、促竞争，但过度放松也可能损害安全与消费者权益。",
+   "exampleEn": "Deregulation allowed new airlines to enter the market.",
+   "hookCn": "de+regulation：把规则撤掉一部分。"
+  },
+  {
+   "term": "privatisation",
+   "lessons": [
+    25
+   ],
+   "analogyCn": "privatisation 像学校把自营食堂卖给私人公司经营，国家企业转到私人手里。",
+   "whyCn": "它可能提高效率、增加政府收入，但也可能涨价或减少公共服务。",
+   "exampleEn": "Privatisation transferred the railway company to private owners.",
+   "hookCn": "private 化：国有转私有。"
+  },
+  {
+   "term": "gross domestic product (GDP)",
+   "lessons": [
+    26
+   ],
+   "analogyCn": "gross domestic product (GDP) 像给一个国家一年做出的所有商品和服务算总账，看经济体量有多大。",
+   "whyCn": "它是衡量经济增长和衰退的核心指标，考试几乎每章都会用到。",
+   "exampleEn": "The gross domestic product (GDP) grew by 3% last year.",
+   "hookCn": "domestic=国内：只算境内生产的总价值。"
+  },
+  {
+   "term": "recession",
+   "lessons": [
+    26
+   ],
+   "analogyCn": "recession 像全班成绩连续两次月考都下滑，经济也是实际GDP连续两个季度下降才算衰退。",
+   "whyCn": "衰退伴随失业上升、收入下降，政府往往用财政和货币政策来应对。",
+   "exampleEn": "During the recession, many firms cut jobs.",
+   "hookCn": "recede=后退：经济往后退两步，即两季度。"
+  },
+  {
+   "term": "unemployment rate",
+   "lessons": [
+    27
+   ],
+   "analogyCn": "unemployment rate 像算班里没交作业的人占应交人数的比例，分母是劳动力总数，不是全人口。",
+   "whyCn": "它比失业人数更能横向比较各国和各时期，是宏观数据题的常客。",
+   "exampleEn": "The unemployment rate fell to 4% this year.",
+   "hookCn": "rate=比率：失业人数除以劳动力乘100%。"
+  },
+  {
+   "term": "frictional unemployment",
+   "lessons": [
+    27
+   ],
+   "analogyCn": "像换社团时空出一周，frictional unemployment 是辞了旧工作、还在找下一份的短暂空档。",
+   "whyCn": "它几乎总会存在，考试爱拿它和结构性失业对比；求职越方便，空档越短。",
+   "exampleEn": "Frictional unemployment is common among graduates seeking their first job.",
+   "hookCn": "friction 是摩擦——换挡时卡一下，很快顺过去。"
+  },
+  {
+   "term": "cyclical unemployment",
+   "lessons": [
+    27
+   ],
+   "analogyCn": "像全校奶茶店一起没生意，cyclical unemployment 是经济衰退、总需求下降时大批人丢工作。",
+   "whyCn": "它随经济周期起伏，政府常用财政和货币政策对付它，是宏观大题常客。",
+   "exampleEn": "Cyclical unemployment rose sharply during the recession.",
+   "hookCn": "cyclical 来自 cycle 周期——经济转冷，它就升高。"
+  },
+  {
+   "term": "structural unemployment",
+   "lessons": [
+    27
+   ],
+   "analogyCn": "像只会修老收音机的人没活干，structural unemployment 是技能跟不上新岗位、旧行业衰落造成的失业。",
+   "whyCn": "它持续长，要靠再培训解决，别和短暂换工作的摩擦性失业混淆。",
+   "exampleEn": "Structural unemployment grew as mines closed and new jobs needed digital skills.",
+   "hookCn": "structure 是结构——产业结构变了，人的技能没跟上。"
+  },
+  {
+   "term": "seasonal unemployment",
+   "lessons": [
+    27
+   ],
+   "analogyCn": "像滑雪场教练夏天没课上，seasonal unemployment 是工作只在一年某些时段才有的失业。",
+   "whyCn": "旅游、农业地区最明显，考试常问它为何每年规律重复出现。",
+   "exampleEn": "Seasonal unemployment affects beach hotels every winter.",
+   "hookCn": "season 是季节——跟着季节走，旺季忙、淡季闲。"
+  },
+  {
+   "term": "consumer price index (CPI)",
+   "lessons": [
+    28
+   ],
+   "analogyCn": "像每月按同一张购物清单算总价，consumer price index (CPI) 追踪家庭常买一篮子商品的平均价格变化。",
+   "whyCn": "它是量通货膨胀的主要尺子，工资、养老金调整常参考它。",
+   "exampleEn": "The CPI rose by 3 per cent last year, so prices increased overall.",
+   "hookCn": "记一篮子：篮子不变，价格变，CPI 就变。"
+  },
+  {
+   "term": "demand-pull inflation",
+   "lessons": [
+    28
+   ],
+   "analogyCn": "像限量球鞋被全班抢购涨价，demand-pull inflation 是总需求涨得比供给能力还快，把物价拉上去。",
+   "whyCn": "经济过热时常见，央行加息就是为了给需求降温，考试要会判断成因。",
+   "exampleEn": "Demand-pull inflation occurred as consumer spending grew faster than output.",
+   "hookCn": "demand 拉着价格往上跑——需求太旺，拉出通胀。"
+  },
+  {
+   "term": "cost-push inflation",
+   "lessons": [
+    28
+   ],
+   "analogyCn": "像面粉涨价逼面包店提价，cost-push inflation 是生产成本上升，企业把成本转嫁给买家。",
+   "whyCn": "油价、工资大涨时容易出现，和需求拉动的区别在涨价的源头。",
+   "exampleEn": "Cost-push inflation followed a sharp rise in oil prices.",
+   "hookCn": "cost 在后面推——成本推着价格往上走。"
+  },
+  {
+   "term": "deflation",
+   "lessons": [
+    28
+   ],
+   "analogyCn": "像商场全场价格月月往下掉，deflation 是物价水平普遍、持续地下降，不是一件商品打折。",
+   "whyCn": "听着便宜却危险：大家推迟消费，企业利润和工资跟着缩水。",
+   "exampleEn": "Deflation made shoppers delay buying cars and computers.",
+   "hookCn": "de- 是向下，flation 和 inflation 同族——通胀的反方向。"
+  },
+  {
+   "term": "real GDP per capita",
+   "lessons": [
+    29
+   ],
+   "analogyCn": "像把全班总分除以人数再剔除试卷变简单的影响，real GDP per capita 是扣掉通胀后的人均产出。",
+   "whyCn": "它比总 GDP 更能比较各国平均生活水平，是发展类题的基础指标。",
+   "exampleEn": "Real GDP per capita rose, suggesting average living standards improved.",
+   "hookCn": "real 是剔除通胀，per capita 是按人头分。"
+  },
+  {
+   "term": "Human Development Index (HDI)",
+   "lessons": [
+    29
+   ],
+   "analogyCn": "像评学生不只看分数还看健康和品行，Human Development Index (HDI) 把收入、寿命和教育合成一个分数。",
+   "whyCn": "它提醒我们发展不等于有钱，考试常用它和 GDP 对比评价生活水平。",
+   "exampleEn": "Norway has a very high HDI because of its income, health and education.",
+   "hookCn": "HDI 三件套：钱、命、学——收入、寿命、教育。"
+  },
+  {
+   "term": "absolute poverty",
+   "lessons": [
+    30
+   ],
+   "analogyCn": "像连饭和住处都保障不了，absolute poverty 是收入低到买不起食物、衣物和住所等基本必需品。",
+   "whyCn": "它有统一的生存底线，常用于比较最贫困国家，政策目标是先保基本生活。",
+   "exampleEn": "Absolute poverty means families cannot afford enough food or shelter.",
+   "hookCn": "absolute 是绝对的——连活下去的底线都够不着。"
+  },
+  {
+   "term": "relative poverty",
+   "lessons": [
+    30
+   ],
+   "analogyCn": "像在富裕学校里连校服和春游都负担不起，relative poverty 是收入远低于本国平均、跟不上正常生活标准。",
+   "whyCn": "富国也存在相对贫困，考试关键是看它与本社会平均水平的差距。",
+   "exampleEn": "Relative poverty exists even in rich countries with high average incomes.",
+   "hookCn": "relative 是相对的——和周围人比，明显掉队。"
+  },
+  {
+   "term": "birth rate",
+   "lessons": [
+    31
+   ],
+   "analogyCn": "像数一个小区每年新生多少宝宝，birth rate 是每千人一年中活产婴儿的数量。",
+   "whyCn": "它决定人口增长和未来劳动力，低出生率会带来老龄化压力。",
+   "exampleEn": "The birth rate has fallen as more women stay in education longer.",
+   "hookCn": "birth 是出生，rate 按每千人算，别和总人数混。"
+  },
+  {
+   "term": "death rate",
+   "lessons": [
+    31
+   ],
+   "analogyCn": "像统计每千人一年去世多少人，death rate 反映一个地方的健康和生活条件。",
+   "whyCn": "医疗、营养改善会让它下降，和出生率一起决定自然人口变化。",
+   "exampleEn": "Better healthcare helped reduce the death rate over time.",
+   "hookCn": "death 是死亡，同样按每千人、每年计算。"
+  },
+  {
+   "term": "net migration",
+   "lessons": [
+    31
+   ],
+   "analogyCn": "像转学生进来减去转走的人数，net migration 是移民入境人数减去出境人数的差。",
+   "whyCn": "它为正说明净流入，能缓解劳动力短缺，也会增加住房等压力。",
+   "exampleEn": "Net migration was positive as more people arrived than left.",
+   "hookCn": "net 是净额——进来减出去，剩下多少。"
+  },
+  {
+   "term": "optimum population",
+   "lessons": [
+    31
+   ],
+   "analogyCn": "像一个小组人数刚好不多不少效率最高，optimum population 是在现有资源技术下生活水平最高的人口规模。",
+   "whyCn": "人太少资源闲置，太多又人均变少，考试爱问人口过剩与不足的判断。",
+   "exampleEn": "A country reaches its optimum population when resources are used most efficiently.",
+   "hookCn": "optimum 是最佳——不多不少，刚刚好。"
+  },
+  {
+   "term": "dependency ratio",
+   "lessons": [
+    31
+   ],
+   "analogyCn": "像家里赚钱的人要养几个孩子和老人，dependency ratio 是被抚养者与劳动年龄人口之比。",
+   "whyCn": "比率越高，工作者负担越重，政府养老和教育支出压力越大。",
+   "exampleEn": "An ageing population raises the dependency ratio.",
+   "hookCn": "depend 是依靠——多少人靠每个劳动者养。"
+  },
+  {
+   "term": "economic development",
+   "lessons": [
+    32
+   ],
+   "analogyCn": "像一个人不只零花钱变多，身体、学习和选择也变好，economic development 是生活水平全面改善。",
+   "whyCn": "它比单纯 GDP 增长更广，考试常问增长为何不等于发展。",
+   "exampleEn": "Economic development includes better health and education, not just higher income.",
+   "hookCn": "development 是全方位长大，不只是钱包变鼓。"
+  },
+  {
+   "term": "developing country",
+   "lessons": [
+    32
+   ],
+   "analogyCn": "像还在打基础的同学，developing country 通常人均 GDP 低、农业占比大，医疗教育水平较低。",
+   "whyCn": "理解它的特征，才能分析援助、贸易和人口等发展类题目。",
+   "exampleEn": "In a developing country, many people still work in farming.",
+   "hookCn": "developing 是正在发展中——还在路上，未到终点。"
+  },
+  {
+   "term": "specialisation",
+   "lessons": [
+    33
+   ],
+   "analogyCn": "像小组分工有人专做 PPT、有人专讲，specialisation 是集中生产自己相对最擅长的少数产品。",
+   "whyCn": "它提高效率和贸易收益，但过度依赖单一产品也有风险。",
+   "exampleEn": "Specialisation allows a country to export what it produces best.",
+   "hookCn": "special 是专门——专攻一门，做到最好。"
+  },
+  {
+   "term": "free trade",
+   "lessons": [
+    33
+   ],
+   "analogyCn": "像两个班自由交换零食没人设卡，free trade 是没有关税、配额等限制的国际贸易。",
+   "whyCn": "它能降低价格、扩大选择，考试常权衡它与保护本国产业的利弊。",
+   "exampleEn": "Free trade lets consumers buy cheaper goods from abroad.",
+   "hookCn": "free 是自由——贸易无门槛、无关卡。"
+  },
+  {
+   "term": "globalisation",
+   "lessons": [
+    34
+   ],
+   "analogyCn": "像你的球鞋设计在美国、生产在越南、网购自全球，globalisation 是各国经济越来越连成一体。",
+   "whyCn": "它带来低价和就业，也让危机传得更快，是大题高频话题。",
+   "exampleEn": "Globalisation means a crisis in one country can affect jobs worldwide.",
+   "hookCn": "globe 是地球——全世界连成一个大市场。"
+  },
+  {
+   "term": "multinational company",
+   "lessons": [
+    34
+   ],
+   "analogyCn": "像连锁奶茶店开到很多国家，multinational company 是在多个国家设工厂、办公室或门店的公司。",
+   "whyCn": "它带来投资和技术，也引发利润转移、本地竞争等争议。",
+   "exampleEn": "A multinational company may design phones in one country and make them in another.",
+   "hookCn": "multi 是多，national 是国家的——多国经营。"
+  },
+  {
+   "term": "tariff",
+   "lessons": [
+    34
+   ],
+   "analogyCn": "像进口零食进校门先交一笔费，tariff 是对进口商品征收的税，会抬高它的售价。",
+   "whyCn": "它保护本国生产者，却让消费者多付钱，是贸易保护的代表手段。",
+   "exampleEn": "A tariff on imported steel made foreign steel more expensive.",
+   "hookCn": "tariff 是关税——过关先交税，价格自然涨。"
+  },
+  {
+   "term": "quota",
+   "lessons": [
+    34
+   ],
+   "analogyCn": "像食堂规定进口饮料每天最多卖一百瓶，quota 是限制某种商品进口数量的上限。",
+   "whyCn": "它直接卡数量而非价格，和关税的区别是考试爱考的对比点。",
+   "exampleEn": "The government set a quota limiting imports of foreign cars.",
+   "hookCn": "quota 是限额——数量封顶，多了不让进。"
+  },
+  {
+   "term": "exchange rate",
+   "lessons": [
+    35
+   ],
+   "analogyCn": "像游戏币和人民币的兑换价，exchange rate 是一种货币用另一种货币表示的价格。",
+   "whyCn": "出国、进口和出口都受它影响，是汇率题的出发点。",
+   "exampleEn": "The exchange rate is £1 to $1.30 today.",
+   "hookCn": "exchange 是兑换——两种钱之间换算的价。"
+  },
+  {
+   "term": "appreciation",
+   "lessons": [
+    35
+   ],
+   "analogyCn": "像你的游戏币突然更值钱了，appreciation 是本币对其他货币升值，同样钱能换更多外币。",
+   "whyCn": "升值让进口便宜、出口变贵，考试要分清对进出口的不同影响。",
+   "exampleEn": "Appreciation of the pound made holidays abroad cheaper for British tourists.",
+   "hookCn": "appreciate 有增值之意——货币身价上涨。"
+  },
+  {
+   "term": "depreciation",
+   "lessons": [
+    35
+   ],
+   "analogyCn": "像你的游戏币贬值了，depreciation 是本币对其他货币下跌，同样钱换到的外币变少。",
+   "whyCn": "贬值让出口便宜、进口变贵，和升值的影响正好相反。",
+   "exampleEn": "Depreciation of the currency made imported fuel more expensive.",
+   "hookCn": "de- 向下，preciation 和价格同源——价格往下掉。"
+  },
+  {
+   "term": "balance of payments",
+   "lessons": [
+    36
+   ],
+   "analogyCn": "像一个国家和全世界的总账本，balance of payments 记录一段时期内它与外国的全部金融交易。",
+   "whyCn": "它是看一国对外经济是否平衡的总框架，经常账户是其中一部分。",
+   "exampleEn": "The balance of payments records all transactions with other countries.",
+   "hookCn": "balance 是收支账——和全世界往来的总记录。"
+  },
+  {
+   "term": "current account",
+   "lessons": [
+    36
+   ],
+   "analogyCn": "像账本里记日常买卖的那一页，current account 记录商品服务贸易、收入和转移支付。",
+   "whyCn": "它的盈亏直接反映一国赚外汇还是花外汇，是国际收支题核心。",
+   "exampleEn": "Exports of services are recorded in the current account.",
+   "hookCn": "current 是日常经常的——记日常对外收支。"
+  },
+  {
+   "term": "current account deficit",
+   "lessons": [
+    36
+   ],
+   "analogyCn": "像一个月花得比赚得多，current account deficit 是经常账户流出的钱多于流入的钱。",
+   "whyCn": "长期赤字要靠借债或卖资产弥补，考试常问它的成因和对策。",
+   "exampleEn": "A current account deficit means more money flows out than flows in.",
+   "hookCn": "deficit 是亏空——出大于进，账面为负。"
+  },
+  {
+   "term": "current account surplus",
+   "lessons": [
+    36
+   ],
+   "analogyCn": "像一个月赚得比花得多还有结余，current account surplus 是经常账户流入的钱多于流出。",
+   "whyCn": "盈余说明对外赚得多，但也可能意味着国内消费投资不足。",
+   "exampleEn": "China has often recorded a current account surplus from strong exports.",
+   "hookCn": "surplus 是多余结余——进大于出，账面为正。"
+  }
+ ]
+}

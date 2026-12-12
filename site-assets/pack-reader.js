@@ -1,7 +1,15 @@
-// IGCSE 经济学课包 (pack spec v1.2): graded lesson readings aligned to the coursebook.
-// Browse 6 units / 36 lessons, read with tap-any-word lookup (shared PathlessMastery ledger),
-// term cards, figures, per-lesson vocab practice from the in-site banks, authored concept
-// checks, and cross-lesson links. Progress lives under pathless-manual-<learner>-pack-v1.
+// IGCSE 经济学课包 + Wondering 整合一期 (2026-12-12):
+// - 36 lessons of rewritten Wondering-style content (pack-content.json: hook + paged
+//   blocks, pure English incl. titles) rendered as long scroll with in-page concept
+//   checkpoints; keyTerms/conceptChecks/vocabPractice stay in pack-lessons.json.
+// - Tap-any-word card: Chinese gloss + one-line English definition + pronounce +
+//   [完整词条] [Explain: 130 pre-generated term cards, pack-explains.json]
+//   [还不熟，加入复习]. Graceful degradation when a word has no entry.
+// - Per-lesson word-capture archive + lesson-end word cards; concept wrong-question
+//   ledger; mixed 今日复习 queue (review-queue.js pure logic, PathlessMastery stays
+//   the scheduling source of truth). XP awarded silently (no XP/streak UI yet).
+// Storage keys (all pathless-manual-<learner>-*, sync + account isolation as before):
+//   -pack-v1 progress, -capture-v1 archive, -concept-v1 ledger, -xp-v1.
 (()=>{
 'use strict';
 if(window.PathlessEntry!=='student')return;
@@ -9,34 +17,107 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function el(parent,tag,txt='',cls=''){const a=document.createElement(tag);if(txt)a.textContent=txt;if(cls)a.className=cls;parent?.append(a);return a}
 const shuffle=a=>a.map(x=>[x,Math.random()]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+const RQ=()=>window.PathlessReviewQueue||null;
 
 // ---------- storage / learner / mastery (all guarded: every global is optional) ----------
 const store=()=>{try{return window.PathlessStorage||window.localStorage}catch{return window.localStorage}};
 const learner=()=>{try{return window.PathlessStudents?.selected?.()||'self'}catch{return 'self'}};
-const pkey=()=>'pathless-manual-'+learner()+'-pack-v1';
-function progress(){try{return JSON.parse(store().getItem(pkey()))||{lessons:{}}}catch{return {lessons:{}}}}
-function saveProgress(p){try{store().setItem(pkey(),JSON.stringify(p))}catch{}}
-function mrec(word,event){if(!word)return;try{window.PathlessMastery?.record?.(word,event,'econ-pack')}catch{}}
+const key=suffix=>'pathless-manual-'+learner()+'-'+suffix;
+function readJson(k,fallback){try{const v=JSON.parse(store().getItem(k));return v??fallback}catch{return fallback}}
+function writeJson(k,v){try{store().setItem(k,JSON.stringify(v))}catch{}}
+const progress=()=>readJson(key('pack-v1'),{lessons:{}});
+const saveProgress=p=>writeJson(key('pack-v1'),p);
+function mrec(word,event,source='econ-pack'){if(!word)return;try{window.PathlessMastery?.record?.(word,event,source)}catch{}}
+function masteryAll(){
+  try{if(window.PathlessMastery?.all)return window.PathlessMastery.all()}catch{}
+  return readJson(key('mastery-v1'),{});
+}
+function masteryState(word){
+  try{if(window.PathlessMastery?.state)return window.PathlessMastery.state(word)}catch{}
+  const r=masteryAll()[word];if(!r||!(r.l||r.r||r.w))return null;
+  if(r.b>=4&&r.due>Date.now())return 0;if(r.w>r.r||r.due<=Date.now())return 2;return 1;
+}
+const stateLabel=s=>s===null?'新词':['已掌握','学习中','待巩固'][s];
 function openLex(w){if(!w)return;try{window.PathlessLexicon?.open?.(w)}catch{}}
 
+// ---------- capture archive / concept ledger / xp ----------
+function capture(lessonId,label,word,flag){
+  const rq=RQ();if(!rq||!word)return;
+  const archive=rq.captureWord(readJson(key('capture-v1'),null),lessonId,label,String(word).toLowerCase(),flag,Date.now());
+  writeJson(key('capture-v1'),archive);
+}
+const captureArchive=()=>readJson(key('capture-v1'),{v:1,ctx:{}});
+function conceptAnswer(lessonId,idx,right){
+  const rq=RQ();if(!rq)return;
+  const ledger=readJson(key('concept-v1'),{});
+  const id=lessonId+'#'+idx;
+  const entry=rq.applyConceptResult(ledger,id,{src:'econ-pack',lessonId,idx},right,Date.now());
+  if(entry){ledger[id]=entry;writeJson(key('concept-v1'),ledger)}
+}
+function awardXp(amount){
+  const rq=RQ();if(!rq)return;
+  let state=rq.awardXp(readJson(key('xp-v1'),null),amount,Date.now());
+  state=rq.maybeEarnFreeze(state,Date.now());
+  writeJson(key('xp-v1'),state);
+}
+
+// ---------- sound (Web Audio synth, ported from the approved reference demo) ----------
+let AC=null,soundOn=true;
+try{soundOn=window.localStorage.getItem('pathless-pack-sound')!=='off'}catch{}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch{}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f0,f1,t0,dur,type,vol){
+  if(!soundOn)return;const c=ac();if(!c)return;
+  const o=c.createOscillator(),g=c.createGain(),st=c.currentTime+t0;
+  o.type=type||'sine';o.frequency.setValueAtTime(f0,st);
+  o.frequency.exponentialRampToValueAtTime(Math.max(f1,1),st+dur);
+  g.gain.setValueAtTime(vol||.12,st);g.gain.exponentialRampToValueAtTime(.0001,st+dur);
+  o.connect(g).connect(c.destination);o.start(st);o.stop(st+dur+.03);
+}
+const sfx={
+  tap:()=>tone(660,880,0,.07,'sine',.05),
+  right:()=>{tone(784,784,0,.12,'sine',.1);tone(1047,1047,.09,.16,'sine',.1)},
+  wrong:()=>tone(220,164,0,.22,'triangle',.1),
+  done:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,f,i*.1,.22,'sine',.1))},
+};
+function soundToggle(parent){
+  const b=el(parent,'button',soundOn?'🔊 音效开':'🔇 音效关','btn secondary pk-sound');b.type='button';
+  b.onclick=()=>{soundOn=!soundOn;try{window.localStorage.setItem('pathless-pack-sound',soundOn?'on':'off')}catch{}b.textContent=soundOn?'🔊 音效开':'🔇 音效关';if(soundOn)sfx.tap()};
+  return b;
+}
+function speak(text){
+  if(!('speechSynthesis' in window))return false;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u);
+  return true;
+}
+
 // ---------- pack data ----------
-let packData=null,packPromise=null;const byId=new Map();
+let packData=null,contentData=null,explainsData=null,packPromise=null;
+const byId=new Map(),explainByTerm=new Map();
+function fetchJson(url){return fetch(url).then(r=>r.ok?r.json():null).catch(()=>null)}
 function loadPack(){
   if(packData)return Promise.resolve(packData);
-  return packPromise||(packPromise=fetch('/pack-lessons.json').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
-    packData=d&&Array.isArray(d.lessons)?d:null;
+  return packPromise||(packPromise=Promise.all([
+    fetchJson('/pack-lessons.json'),fetchJson('/pack-content.json'),fetchJson('/pack-explains.json')
+  ]).then(([pack,content,explains])=>{
+    packData=pack&&Array.isArray(pack.lessons)?pack:null;
+    contentData=content&&content.lessons?content.lessons:{};
+    explainsData=explains&&Array.isArray(explains.explains)?explains.explains:[];
     if(packData)for(const l of packData.lessons)byId.set(l.id,l);
+    for(const x of explainsData)explainByTerm.set(String(x.term||'').toLowerCase(),x);
     return packData;
   }));
 }
 const UNITS=[
-  ['1','The basic economic problem','基本经济问题'],
-  ['2','The allocation of resources','资源配置'],
-  ['3','Microeconomic decision-makers','微观经济决策者'],
-  ['4','Government and the macroeconomy','政府与宏观经济'],
-  ['5','Economic development','经济发展'],
-  ['6','International trade and globalisation','国际贸易与全球化']
+  ['1','The Basic Economic Problem'],
+  ['2','The Allocation of Resources'],
+  ['3','Microeconomic Decision Makers'],
+  ['4','Macroeconomics: Government and the Whole Economy'],
+  ['5','Living Standards and Economic Development'],
+  ['6','International Trade and Globalisation']
 ];
+const lessonNo=id=>{const m=String(id).match(/-l(\d+)$/);return m?+m[1]:0};
+const lessonLabel=l=>'Economics L'+lessonNo(l.id)+' · '+l.titleEn;
 
 // ---------- topic questions (built lazily: topic-vocab*.js load after this script) ----------
 let topicCache=null;
@@ -77,87 +158,140 @@ function lemma(raw){
 // ---------- page shell + entry card ----------
 const page=document.createElement('section');page.id='econ-pack';page.className='page';
 document.querySelector('main')?.append(page);
-function openPack(){
+function openPack(view){
   if(window.go)window.go('econ-pack');
   page.replaceChildren();el(page,'p','正在加载课包…','pk-loading');
-  loadPack().then(d=>{if(d)renderBrowse();else{page.replaceChildren();el(page,'p','课包数据加载失败，请稍后再试。','pk-loading')}});
+  loadPack().then(d=>{
+    if(!d){page.replaceChildren();el(page,'p','课包数据加载失败，请稍后再试。','pk-loading');return}
+    if(view==='review')renderReview();else renderBrowse();
+  });
 }
-window.PathlessPack={open:openPack};
+window.PathlessPack={open:()=>openPack(),openReview:()=>openPack('review')};
 let inited=false;
 function init(){
   if(inited)return;
   const anchor=$('#subjectChoices');if(!anchor)return;
   inited=true;
   const entry=document.createElement('div');entry.className='econ-entry pk-entry';
-  entry.innerHTML='<div><div class="eyebrow" style="color:#a8d7ce">IGCSE ECONOMICS · COURSEBOOK PACK</div><h3>经济学课包 · 章节精读</h3><p>按教材 36 章编写的分级课文：点词查词条、术语卡、词汇练习与概念检查，进度记入全站熟练度档案。</p></div><div class="pk-tools"><button class="btn" id="pkOpen" type="button">打开课包 · 36 课</button></div>';
+  entry.innerHTML='<div><div class="eyebrow" style="color:#a8d7ce">IGCSE ECONOMICS · COURSEBOOK PACK</div><h3>经济学课包 · 章节精读</h3><p>按教材 36 章编写的纯英文分级课文：点词小卡、术语 Explain、生词卡与今日复习，进度记入全站熟练度档案。</p></div><div class="pk-tools"><button class="btn secondary" id="pkReview" type="button">今日复习</button><button class="btn" id="pkOpen" type="button">打开课包 · 36 课</button></div>';
   anchor.after(entry);
-  entry.querySelector('#pkOpen').onclick=openPack;
+  entry.querySelector('#pkOpen').onclick=()=>openPack();
+  entry.querySelector('#pkReview').onclick=()=>openPack('review');
 }
 init();if(!inited)addEventListener('DOMContentLoaded',init);
 
 // ---------- browse view ----------
+function dueCounts(){
+  const rq=RQ();if(!rq)return null;
+  try{return rq.buildQueue(masteryAll(),readJson(key('concept-v1'),{}),Date.now()).counts}catch{return null}
+}
 function renderBrowse(){
   const d=packData,prog=progress();
+  hideWordCard();
   page.replaceChildren();
   const hero=el(page,'div','','pk-hero');
   el(hero,'div','IGCSE ECONOMICS · 学科课包','eyebrow');
   el(hero,'h2','经济学课包：用英语学经济学');
-  el(hero,'p','课文按教材章节与术语原创编写（'+esc(d.source||'Cambridge IGCSE Economics Coursebook')+'）。读课文时点任意单词即可查词条并收进生词本；每课配词汇练习和概念检查。');
+  el(hero,'p','课文按教材章节与术语原创编写（'+(d.source||'Cambridge IGCSE Economics Coursebook')+'），纯英文内容。点任意单词看小卡，术语有 Explain 讲解；查过的词和答错的概念题会进入今日复习。');
   const doneCount=d.lessons.filter(l=>prog.lessons?.[l.id]?.done).length;
   el(hero,'div','课包进度：已完成 '+doneCount+' / '+d.lessons.length+' 课','pk-progress');
   const bar=el(page,'div','','pk-topbar');
   const back=el(bar,'button','← 返回学科能力','btn secondary');back.type='button';back.onclick=()=>{if(window.go)window.go('subjects')};
-  for(const [num,en,cn] of UNITS){
+  const counts=dueCounts();
+  const dueTotal=counts?counts.vocabDue+counts.conceptDue:0;
+  const reviewBtn=el(bar,'button',dueTotal?'今日复习 · '+dueTotal+' 题到期':'今日复习','btn');reviewBtn.type='button';
+  reviewBtn.onclick=renderReview;
+  el(bar,'span','','spacer');
+  soundToggle(bar);
+  for(const [num,en] of UNITS){
     const ids=(d.units&&d.units[num])||d.lessons.filter(l=>l.id.startsWith('econ-u'+num+'-')).map(l=>l.id);
     if(!ids.length)continue;
     const sec=el(page,'section','','pk-unit');
     const head=el(sec,'div','','pk-unit-head');
     el(head,'span','UNIT '+num,'pk-unit-no');
     el(head,'h3',en);
-    el(head,'span',cn,'pk-unit-cn');
     const uDone=ids.filter(id=>prog.lessons?.[id]?.done).length;
-    el(head,'span','已完成 '+uDone+' / '+ids.length,'pk-unit-count');
+    el(head,'span',uDone+' / '+ids.length+' done','pk-unit-count');
     const list=el(sec,'div','','pk-lessons');
-    ids.forEach((id,i)=>{
-      const l=byId.get(id);if(!l)return;
+    for(const id of ids){
+      const l=byId.get(id);if(!l)continue;
       const st=prog.lessons?.[id];
       const row=el(list,'button','','pk-lesson-row');row.type='button';
-      el(row,'span','LESSON '+(i+1),'pk-lno');
+      el(row,'span','LESSON '+lessonNo(id),'pk-lno');
       const mid=el(row,'span');
       el(mid,'b',l.titleEn);
-      el(mid,'span',l.titleCn,'pk-lcn');
       el(mid,'small',l.chapterRef);
       el(row,'span',st?.done?'✓ 已完成 · 概念题 '+st.conceptRight+'/'+st.conceptTotal:'未开始','pk-status'+(st?.done?' done':''));
-      row.onclick=()=>renderLesson(l);
-    });
+      row.onclick=()=>{sfx.tap();renderLesson(l)};
+    }
   }
   page.scrollIntoView?.();
 }
 
+// ---------- inline text: **term** highlights + tap-any-word ----------
+function appendInline(parent,text,lesson){
+  String(text||'').split(/\*\*(.+?)\*\*/g).forEach((part,i)=>{
+    if(i%2===1){
+      const s=el(parent,'span',part,'pk-termhl');
+      s.title='点看术语卡';
+      s.onclick=ev=>{ev.stopPropagation();openTermCard(part,lesson,s)};
+    }else appendTokens(parent,part,lesson);
+  });
+}
+function appendTokens(div,text,lesson){
+  let last=0;
+  for(const m of String(text).matchAll(/[A-Za-z][A-Za-z’'-]*/g)){
+    if(m.index>last)div.append(document.createTextNode(text.slice(last,m.index)));
+    const s=el(div,'span',m[0],'pk-w');
+    const raw=m[0];
+    s.onclick=ev=>{ev.stopPropagation();openWordCard(raw,lesson,s)};
+    last=m.index+m[0].length;
+  }
+  if(last<text.length)div.append(document.createTextNode(text.slice(last)));
+}
+
 // ---------- lesson view ----------
 function renderLesson(lesson){
+  hideWordCard();
   page.replaceChildren();
+  const content=contentData?.[lesson.id];
+  // capture: key terms join this lesson's word cards even if never tapped
+  for(const t of lesson.keyTerms||[])capture(lesson.id,lessonLabel(lesson),t.term,4);
   const bar=el(page,'div','','pk-topbar');
   const back=el(bar,'button','← 返回课包目录','btn secondary');back.type='button';back.onclick=renderBrowse;
   el(bar,'span','','spacer');
+  soundToggle(bar);
   const toSubjects=el(bar,'button','学科能力','btn secondary');toSubjects.type='button';toSubjects.onclick=()=>{if(window.go)window.go('subjects')};
   const head=el(page,'div','','pk-head');
   el(head,'div',lesson.chapterRef,'pk-ref');
   el(head,'h2',lesson.titleEn);
-  el(head,'div',lesson.titleCn,'pk-titlecn');
   el(head,'span','分级 '+lesson.band,'pk-band');
-  // reading text
-  const card=el(page,'div','','pk-card');
-  el(card,'p','点任意单词看词条；黄色标出的是本课术语，下方有术语卡。','pk-hint');
-  const paras=String(lesson.text||'').replace(/\r/g,'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean);
-  for(const p of paras){
-    const div=el(card,'div','','pk-para');
-    p.split(/\*\*(.+?)\*\*/g).forEach((part,i)=>{
-      if(i%2===1){
-        const s=el(div,'span',part,'pk-termhl');
-        s.onclick=()=>termClick(part,lesson);
-      }else appendTokens(div,part);
+  if(content?.hook){
+    const hook=el(page,'div','','pk-hook');
+    el(hook,'div','🎯 THINK FIRST','pk-hook-label');
+    const hp=el(hook,'p');appendInline(hp,content.hook,lesson);
+  }
+  el(page,'p','点任意单词看小卡；黄色标出的是本课术语，点开有 Explain 讲解。','pk-hint');
+  const checkState={answered:0,right:0,total:(lesson.conceptChecks||[]).length};
+  const summaryHost=el(page,'div');
+  if(content?.pages?.length){
+    content.pages.forEach((pg,pi)=>{
+      const sec=el(page,'section','','pk-page');
+      sec.style.animationDelay=(pi*60)+'ms';
+      if(pg.heading)el(sec,'h3',pg.heading,'pk-page-heading');
+      for(const block of pg.blocks||[])renderBlock(sec,block,lesson);
+      if(pg.check!=null&&lesson.conceptChecks?.[pg.check]){
+        renderConceptCheck(sec,lesson,pg.check,checkState,summaryHost);
+      }
     });
+  }else{
+    // fallback: pre-rewrite plain text (should not happen with shipped data)
+    const card=el(page,'div','','pk-card');
+    for(const p of String(lesson.text||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean)){
+      const div=el(card,'div','','pk-para');appendInline(div,p,lesson);
+    }
+    el(page,'h3','概念检查 · Concept checks','pk-sec-title');
+    (lesson.conceptChecks||[]).forEach((c,i)=>renderConceptCheck(page,lesson,i,checkState,summaryHost));
   }
   // key-term cards
   if(lesson.keyTerms?.length){
@@ -168,26 +302,21 @@ function renderLesson(lesson){
       el(c,'b',t.term);
       if(t.glossCn)el(c,'div',t.glossCn,'pk-gloss');
       el(c,'p',t.defEn||'');
+      const row=el(c,'div','','pk-term-actions');
+      if(explainByTerm.has(String(t.term).toLowerCase())){
+        const b=el(row,'button','Explain 讲解','btn secondary pk-open');b.type='button';
+        b.onclick=()=>openTermCard(t.term,lesson,b,true);
+      }
       if(!/\s/.test(String(t.term||'').trim())){
-        const b=el(c,'button','打开完整词条','btn secondary pk-open');b.type='button';
-        b.onclick=()=>{mrec(lemma(t.term),'lookup');openLex(String(t.term).toLowerCase())};
+        const b=el(row,'button','打开完整词条','btn secondary pk-open');b.type='button';
+        b.onclick=()=>{mrec(lemma(t.term),'lookup');capture(lesson.id,lessonLabel(lesson),t.term,1);openLex(String(t.term).toLowerCase())};
       }
     }
-  }
-  // figure (spec v1.2: after the text, before the checks)
-  if(lesson.figure?.file){
-    const fig=el(page,'figure','','pk-figure');
-    const img=el(fig,'img');img.src='/'+lesson.figure.file;img.alt=lesson.figure.caption||lesson.titleEn;
-    if(lesson.figure.caption)el(fig,'figcaption',lesson.figure.caption);
   }
   // vocab practice
   el(page,'h3','词汇练习 · Vocab practice','pk-sec-title');
   const prac=el(page,'div');el(prac,'p','正在准备练习…','pk-loading');
   buildPractice(prac,lesson);
-  // concept checks
-  el(page,'h3','概念检查 · Concept checks','pk-sec-title');
-  const conc=el(page,'div');
-  buildConcepts(conc,lesson);
   // cross-links
   if(lesson.crossLinks?.length){
     el(page,'h3','跨课回指 · 本课复现的前课术语','pk-sec-title');
@@ -200,23 +329,197 @@ function renderLesson(lesson){
   }
   window.scrollTo?.(0,0);
 }
-function appendTokens(div,text){
-  let last=0;
-  for(const m of text.matchAll(/[A-Za-z][A-Za-z’'-]*/g)){
-    if(m.index>last)div.append(document.createTextNode(text.slice(last,m.index)));
-    const s=el(div,'span',m[0],'pk-w');
-    const raw=m[0];
-    s.onclick=()=>{const w=lemma(raw);mrec(w,'lookup');openLex(w)};
-    last=m.index+m[0].length;
+function renderBlock(sec,block,lesson){
+  if(block.type==='para'){
+    const div=el(sec,'div','','pk-para');appendInline(div,block.text,lesson);
+  }else if(block.type==='definition'){
+    const card=el(sec,'div','','pk-defcard');
+    el(card,'div','DEFINITION','pk-def-label');
+    const p=el(card,'p');appendInline(p,block.text,lesson);
+  }else if(block.type==='example'){
+    const card=el(sec,'div','','pk-example');
+    el(card,'div','EXAMPLE','pk-example-label');
+    const p=el(card,'p');appendInline(p,block.text,lesson);
+  }else if(block.type==='list'){
+    const ul=el(sec,'ul','','pk-list');
+    for(const item of block.items||[]){const li=el(ul,'li');appendInline(li,item,lesson)}
+  }else if(block.type==='figure'&&block.file){
+    const fig=el(sec,'figure','','pk-figure');
+    const img=el(fig,'img');img.src='/'+block.file;img.alt=block.caption||lesson.titleEn;
+    if(block.caption)el(fig,'figcaption',block.caption);
   }
-  if(last<text.length)div.append(document.createTextNode(text.slice(last)));
 }
-function termClick(term,lesson){
-  const key=String(term||'').toLowerCase();
-  if(!/\s/.test(key)){mrec(lemma(key),'lookup');openLex(key)}
-  const card=page.querySelector('.pk-term[data-term="'+CSS.escape(key)+'"]')||
-    [...page.querySelectorAll('.pk-term')].find(c=>c.dataset.term.includes(key)||key.includes(c.dataset.term));
-  if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1600)}
+function renderConceptCheck(host,lesson,idx,checkState,summaryHost){
+  const c=lesson.conceptChecks[idx];
+  const card=el(host,'fieldset','','pk-check');
+  el(card,'div','CHECK MY UNDERSTANDING','pk-check-label');
+  el(card,'div',c.q,'pk-qtext');
+  const correct=c.options?.[c.answer];
+  const btns=shuffle([...(c.options||[])]).map(o=>{
+    const b=el(card,'button',o,'opt');b.type='button';
+    b.onclick=()=>{
+      const right=o===correct;
+      checkState.answered++;if(right)checkState.right++;
+      conceptAnswer(lesson.id,idx,right);
+      if(right)sfx.right();else sfx.wrong();
+      btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===correct?'#cdf1dd':x===b?'#ffe0d6':'white'});
+      if(c.why)el(card,'div',(right?'答对了。':'再看看：')+c.why,'pk-why').setAttribute('role','status');
+      if(checkState.answered===checkState.total)completeLesson(lesson,checkState,summaryHost);
+    };
+    return b;
+  });
+}
+function completeLesson(lesson,checkState,summaryHost){
+  const p=progress();p.lessons=p.lessons||{};
+  const firstTime=!p.lessons[lesson.id]?.done;
+  p.lessons[lesson.id]={done:true,conceptRight:checkState.right,conceptTotal:checkState.total,at:Date.now()};
+  saveProgress(p);
+  if(firstTime)awardXp(RQ()?.XP_LESSON||10);
+  sfx.done();
+  summaryHost.replaceChildren();
+  const banner=el(summaryHost,'div','本课完成 ✓ 概念检查 '+checkState.right+' / '+checkState.total+'。答错的概念题已进入今日复习队列，查过的词也在里面趁热巩固。','pk-done-banner');
+  banner.setAttribute('role','status');
+  renderLessonWordCards(summaryHost,lesson);
+  const row=el(summaryHost,'div','','pk-summary-actions');
+  const counts=dueCounts();
+  const dueTotal=counts?counts.vocabDue+counts.conceptDue:0;
+  const rb=el(row,'button',dueTotal?'今日复习 · '+dueTotal+' 题到期':'今日复习','btn');rb.type='button';rb.onclick=renderReview;
+  const bb=el(row,'button','返回课包目录','btn secondary');bb.type='button';bb.onclick=renderBrowse;
+  summaryHost.scrollIntoView?.({behavior:'smooth',block:'start'});
+}
+// 本课生词卡: capture archive for this lesson, state from Mastery
+function renderLessonWordCards(host,lesson){
+  const ctx=captureArchive().ctx?.[lesson.id];
+  const words=ctx?Object.entries(ctx.words||{}):[];
+  if(!words.length)return;
+  el(host,'h3','本课生词卡 · Words from this lesson','pk-sec-title');
+  const grid=el(host,'div','','pk-terms pk-wordcards');
+  const glossOf=w=>{
+    const kt=(lesson.keyTerms||[]).find(t=>String(t.term).toLowerCase()===w);
+    return kt?{gloss:kt.glossCn,def:kt.defEn}:null;
+  };
+  words.sort((a,b)=>(b[1].f&2)-(a[1].f&2)||b[1].t-a[1].t);
+  for(const [w,meta] of words){
+    const c=el(grid,'article','','pk-term pk-wordcard');
+    const top=el(c,'div','','pk-wordcard-top');
+    el(top,'b',w);
+    const single=!/\s/.test(w);
+    el(top,'span',single?stateLabel(masteryState(lemma(w))):'术语','pk-state');
+    const g=glossOf(w);
+    if(g?.gloss)el(c,'div',g.gloss,'pk-gloss');
+    if(g?.def)el(c,'p',g.def);
+    if(meta.f&2)el(c,'div','标过「还不熟」','pk-shaky-tag');
+    c.onclick=()=>openTermCard(w,lesson,c);
+  }
+}
+
+// ---------- word card (tap-any-word popover) ----------
+let pop=null,popAnchor=null;
+function ensurePop(){
+  if(pop)return pop;
+  pop=document.createElement('aside');pop.className='pk-pop';pop.hidden=true;
+  pop.setAttribute('role','dialog');pop.setAttribute('aria-label','单词小卡');
+  document.body.append(pop);
+  document.addEventListener('click',e=>{if(pop&&!pop.hidden&&!pop.contains(e.target)&&e.target!==popAnchor)hideWordCard()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hideWordCard()});
+  window.addEventListener('resize',hideWordCard);
+  return pop;
+}
+function hideWordCard(){if(pop)pop.hidden=true;popAnchor=null}
+function positionPop(anchor){
+  if(!pop||pop.hidden)return;
+  const rect=anchor?.getBoundingClientRect?.();
+  const pad=12,w=pop.offsetWidth,h=pop.offsetHeight;
+  if(!rect){pop.style.left=Math.max(pad,(innerWidth-w)/2)+'px';pop.style.top='18%';return}
+  const x=Math.max(pad,Math.min(rect.left,innerWidth-w-pad));
+  const below=rect.bottom+9;
+  const y=below+h<=innerHeight-pad?below:Math.max(pad,rect.top-h-9);
+  pop.style.left=x+'px';pop.style.top=y+'px';
+}
+function findKeyTerm(lesson,text){
+  const key=String(text||'').toLowerCase();
+  return (lesson?.keyTerms||[]).find(t=>String(t.term).toLowerCase()===key)||
+    [...byId.values()].flatMap(l=>l.keyTerms||[]).find(t=>String(t.term).toLowerCase()===key)||null;
+}
+function openTermCard(term,lesson,anchor,showExplain){
+  const kt=findKeyTerm(lesson,term);
+  showWordCard({display:String(term),key:String(term).toLowerCase(),lesson,anchor,kt,showExplain:!!showExplain});
+}
+function openWordCard(raw,lesson,anchor){
+  const w=lemma(raw);
+  const kt=findKeyTerm(lesson,w)||findKeyTerm(lesson,raw);
+  showWordCard({display:raw,key:w,lesson,anchor,kt,showExplain:false});
+}
+async function showWordCard({display,key,lesson,anchor,kt,showExplain}){
+  ensurePop();popAnchor=anchor||null;
+  sfx.tap();
+  const single=!/\s/.test(key);
+  // capture + lookup bookkeeping (same semantics as before: lookup = due today)
+  if(lesson)capture(lesson.id,lessonLabel(lesson),key,1);
+  if(single)mrec(key,'lookup');
+  const explain=explainByTerm.get(key)||(kt?explainByTerm.get(String(kt.term).toLowerCase()):null);
+  pop.replaceChildren();
+  const top=el(pop,'div','','pk-pop-top');
+  const head=el(top,'div');
+  el(head,'div',kt?kt.term:key,'pk-pop-word');
+  if(display&&display.toLowerCase()!==key&&!kt)el(head,'div','原文词形：'+display,'pk-pop-form');
+  const glossEl=el(head,'div',kt?.glossCn||'','pk-pop-gloss');
+  const close=el(top,'button','×','pk-pop-close');close.type='button';close.setAttribute('aria-label','关闭小卡');
+  close.onclick=hideWordCard;
+  const defEl=el(pop,'div',kt?.defEn||'','pk-pop-def');
+  const ipaEl=el(pop,'div','','pk-pop-ipa');
+  const explainHost=el(pop,'div','','pk-pop-explain');
+  const renderExplain=()=>{
+    explainHost.replaceChildren();
+    if(!explain)return;
+    el(explainHost,'div','EXPLAIN · 讲解','pk-pop-label');
+    if(explain.hookCn)el(explainHost,'p',explain.hookCn);
+    if(explain.analogyCn)el(explainHost,'p',explain.analogyCn);
+    if(explain.whyCn)el(explainHost,'p',explain.whyCn);
+    if(explain.exampleEn)el(explainHost,'p',explain.exampleEn,'pk-pop-example');
+  };
+  if(showExplain)renderExplain();
+  const actions=el(pop,'div','','pk-pop-actions');
+  const speakBtn=el(actions,'button','🔊 发音','btn secondary');speakBtn.type='button';
+  speakBtn.onclick=()=>{if(!speak(kt?kt.term:key))speakBtn.textContent='当前浏览器不支持发音'};
+  if(explain&&!showExplain){
+    const b=el(actions,'button','Explain 讲解','btn secondary');b.type='button';
+    b.onclick=()=>{renderExplain();b.remove();positionPop(popAnchor)};
+  }
+  if(single){
+    const b=el(actions,'button','完整词条','btn secondary');b.type='button';
+    b.onclick=()=>{hideWordCard();openLex(key)};
+  }
+  const shaky=el(actions,'button','还不熟，加入复习','btn');shaky.type='button';
+  shaky.onclick=()=>{
+    if(lesson)capture(lesson.id,lessonLabel(lesson),key,2);
+    if(single)mrec(key,'wrong');
+    shaky.textContent='✓ 已加入今日复习';shaky.disabled=true;
+    sfx.tap();
+  };
+  const note=el(pop,'div','','pk-pop-note');
+  pop.hidden=false;
+  positionPop(anchor);
+  // fill gloss/definition from lexicon/topic when not a key term
+  if(!kt&&single){
+    const topic=topicMap().get(key);
+    if(topic){glossEl.textContent=topic.meaning||'';defEl.textContent=topic.definition||''}
+    const entry=await lexEntry(key);
+    if(pop.hidden||popAnchor!==anchor)return;
+    if(entry){
+      const t=entry.t?.[0];
+      if(t){if(!defEl.textContent)defEl.textContent=t[0]||'';if(!glossEl.textContent)glossEl.textContent=t[1]||''}
+      if(entry.i)ipaEl.textContent=entry.i;
+      if(!defEl.textContent&&entry.definitions?.[0])defEl.textContent=entry.definitions[0][1]||'';
+    }
+    if(!defEl.textContent&&!glossEl.textContent){
+      defEl.textContent='词库暂无这个词的词条。';
+      note.textContent='仍可发音，或点「还不熟」把它收进今日复习。';
+    }
+    positionPop(anchor);
+  }else if(!single&&!kt){
+    defEl.textContent='这个词组暂无术语卡。';
+  }
 }
 
 // ---------- vocab practice (my-reading question pairing) ----------
@@ -257,6 +560,7 @@ function renderQuestion(host,word,q,tick){
     b.onclick=()=>{
       const right=o===q.answer;
       mrec(word,right?'right':'wrong');
+      if(right)sfx.right();else sfx.wrong();
       tick(right);
       btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===q.answer?'#cdf1dd':x===b?'#ffe0d6':'white'});
       if(q.explanation)el(card,'div',(right?'答对了。':'再看看：')+q.explanation,'pk-why').setAttribute('role','status');
@@ -277,13 +581,15 @@ async function renderSelfCheck(host,lesson,item,tick){
   }else{
     body.textContent='正在加载导读…';
     const x=await lexEntry(item.word);
-    body.textContent=x?.licensedGuide?.opening||x?.g?.[0]||x?.t?.[0]?.[0]||'这个词暂时没有导读，点正文里的词可以看完整词条。';
+    body.textContent=x?.licensedGuide?.opening||x?.g?.[0]||x?.t?.[0]?.[0]||'这个词暂时没有导读，点正文里的词可以看小卡。';
   }
   const row=el(card,'div','','pk-selfrow');
   const yes=el(row,'button','我认识');yes.type='button';
   const no=el(row,'button','还不熟');no.type='button';
   const pick=r=>{
     mrec(item.word,r?'right':'wrong');
+    if(!r)capture(lesson.id,lessonLabel(lesson),item.word,2);
+    if(r)sfx.right();else sfx.wrong();
     tick(r);
     yes.disabled=no.disabled=true;
     (r?yes:no).style.background=r?'#cdf1dd':'#ffe0d6';
@@ -292,37 +598,144 @@ async function renderSelfCheck(host,lesson,item,tick){
   el(card,'div','这个词的练习题还在补充中，先用术语卡 / 导读自查。','pk-reason');
 }
 
-// ---------- concept checks (never touch Mastery) ----------
-function buildConcepts(host,lesson){
-  host.replaceChildren();
-  const checks=lesson.conceptChecks||[];
-  if(!checks.length){el(host,'p','本课暂无概念检查。','pk-score');return}
-  const st={answered:0,right:0};
-  const status=el(host,'div','','pk-score');status.setAttribute('role','status');
-  const upd=()=>{status.textContent='已答 '+st.answered+' / '+checks.length+' · 对 '+st.right};upd();
-  for(const c of checks){
-    const card=el(host,'fieldset');
-    el(card,'div',c.q,'pk-qtext');
-    const correct=c.options?.[c.answer];
-    const btns=shuffle([...(c.options||[])]).map(o=>{
+// ---------- 今日复习: mixed vocab + concept queue ----------
+function vocabSourceLabel(item){
+  const archive=captureArchive();
+  for(const [ctxId,ctx] of Object.entries(archive.ctx||{})){
+    if(ctx.words?.[item.word]){
+      const lesson=byId.get(ctxId);
+      return 'Vocabulary · '+(lesson?lesson.titleEn:(ctx.label||'Economics pack'));
+    }
+  }
+  const src={ 'econ-pack':'Economics pack','my-reading':'我的精读','review':'复习队列' }[item.source];
+  return 'Vocabulary · '+(src||'词库复习');
+}
+async function renderReview(){
+  hideWordCard();
+  page.replaceChildren();
+  const bar=el(page,'div','','pk-topbar');
+  const back=el(bar,'button','← 返回课包目录','btn secondary');back.type='button';back.onclick=renderBrowse;
+  el(bar,'span','','spacer');
+  soundToggle(bar);
+  el(page,'h2','今日复习 · Today\'s review','pk-review-title');
+  const rq=RQ();
+  if(!rq){el(page,'p','复习队列模块未加载，请刷新页面再试。','pk-loading');return}
+  try{if(window.PathlessBackfill)await window.PathlessBackfill.load()}catch{}
+  const {queue,counts}=rq.buildQueue(masteryAll(),readJson(key('concept-v1'),{}),Date.now(),{limit:20,conceptRatio:0.3});
+  const host=el(page,'div');
+  if(!queue.length){
+    el(host,'div','今日已清 ✓ 没有到期的词汇或概念题。去读一课新课文，查过的词会自动进来。','pk-done-banner');
+    const b=el(host,'button','去课包目录','btn');b.type='button';b.onclick=renderBrowse;
+    return;
+  }
+  el(host,'p','本轮 '+queue.length+' 题（词汇 '+counts.vocabInQueue+' · 概念 '+counts.conceptInQueue+'），到期共 '+(counts.vocabDue+counts.conceptDue)+' 题。答对的词会按间隔推迟，答错的明天再来。','pk-score');
+  let i=0,right=0;
+  const progressEl=el(host,'div','','pk-review-progress');progressEl.setAttribute('role','status');
+  const cardHost=el(host,'div');
+  const showNext=()=>{
+    progressEl.textContent='第 '+(i+1)+' / '+queue.length+' 题 · 已对 '+right;
+    cardHost.replaceChildren();
+    const item=queue[i];
+    if(item.type==='concept')renderReviewConcept(cardHost,item,finish);
+    else renderReviewVocab(cardHost,item,finish);
+  };
+  const finish=ok=>{
+    if(ok){right++;awardXp(rq.XP_CORRECT||2)}
+    i++;
+    if(i>=queue.length){
+      progressEl.textContent='本轮完成';
+      cardHost.replaceChildren();
+      sfx.done();
+      el(cardHost,'div','本轮复习完成 ✓ 对 '+right+' / '+queue.length+'。'+(right===queue.length?'全对，记得很牢。':'答错的已经排进下一轮，间隔复习会把它们带回来。'),'pk-done-banner');
+      const row=el(cardHost,'div','','pk-summary-actions');
+      const again=el(row,'button','再来一轮','btn');again.type='button';again.onclick=renderReview;
+      const bb=el(row,'button','返回课包目录','btn secondary');bb.type='button';bb.onclick=renderBrowse;
+    }else showNext();
+  };
+  showNext();
+  window.scrollTo?.(0,0);
+}
+function reviewShell(host,label){
+  const card=el(host,'fieldset','','pk-review-card');
+  el(card,'div',label,'pk-source-label');
+  return card;
+}
+function nextButton(card,label,fn){
+  const b=el(card,'button',label,'btn pk-next');b.type='button';b.onclick=fn;return b;
+}
+function renderReviewConcept(host,item,finish){
+  const lesson=byId.get(item.lessonId);
+  const c=lesson?.conceptChecks?.[item.idx];
+  const card=reviewShell(host,'Concept · '+(lesson?lesson.titleEn:'Economics pack'));
+  if(!c){
+    el(card,'div','这道概念题的数据已更新，本轮跳过。','pk-qtext');
+    nextButton(card,'下一题',()=>finish(true));
+    return;
+  }
+  el(card,'div',c.q,'pk-qtext');
+  const correct=c.options?.[c.answer];
+  const btns=shuffle([...(c.options||[])]).map(o=>{
+    const b=el(card,'button',o,'opt');b.type='button';
+    b.onclick=()=>{
+      const right=o===correct;
+      conceptAnswer(item.lessonId,item.idx,right);
+      if(right)sfx.right();else sfx.wrong();
+      btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===correct?'#cdf1dd':x===b?'#ffe0d6':'white'});
+      if(c.why)el(card,'div',(right?'答对了。':'再看看：')+c.why,'pk-why').setAttribute('role','status');
+      nextButton(card,'下一题',()=>finish(right));
+    };
+    return b;
+  });
+}
+function renderReviewVocab(host,item,finish){
+  const word=item.word;
+  const card=reviewShell(host,vocabSourceLabel(item));
+  const tm=topicMap();
+  const qs=tm.get(word)?.questions||window.PathlessBackfill?.reading?.(word)||[];
+  const q=['definition','synonym','fill'].map(k=>qs.find(x=>x.kind===k)).find(Boolean);
+  if(q){
+    el(card,'strong',word);
+    if(q.passage)el(card,'blockquote',String(q.passage).replace(/[{}]/g,''));
+    el(card,'div',q.prompt||'','pk-qtext');
+    const opts=shuffle([...new Set([q.answer,...(q.distractors||[])])]);
+    const btns=opts.map(o=>{
       const b=el(card,'button',o,'opt');b.type='button';
       b.onclick=()=>{
-        const right=o===correct;
-        st.answered++;if(right)st.right++;upd();
-        btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===correct?'#cdf1dd':x===b?'#ffe0d6':'white'});
-        if(c.why)el(card,'div',(right?'答对了。':'再看看：')+c.why,'pk-why').setAttribute('role','status');
-        if(st.answered===checks.length)completeLesson(lesson,st,host);
+        const right=o===q.answer;
+        mrec(word,right?'right':'wrong','review');
+        if(right)sfx.right();else sfx.wrong();
+        btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===q.answer?'#cdf1dd':x===b?'#ffe0d6':'white'});
+        if(q.explanation)el(card,'div',(right?'答对了。':'再看看：')+q.explanation,'pk-why').setAttribute('role','status');
+        nextButton(card,'下一题',()=>finish(right));
       };
       return b;
     });
+  }else{
+    // no servable question (gap word / multiword): self-check card
+    el(card,'strong',word);
+    const body=el(card,'div','想一想这个词的意思，再点开核对。','pk-qtext');
+    const reveal=el(card,'button','显示释义','btn secondary');reveal.type='button';
+    const row=el(card,'div','','pk-selfrow');row.hidden=true;
+    const yes=el(row,'button','我认识');yes.type='button';
+    const no=el(row,'button','还不熟');no.type='button';
+    reveal.onclick=async()=>{
+      reveal.remove();row.hidden=false;
+      const kt=findKeyTerm(null,word);
+      if(kt){body.textContent=(kt.defEn||'')+(kt.glossCn?'（'+kt.glossCn+'）':'');return}
+      const topic=topicMap().get(word);
+      if(topic){body.textContent=(topic.definition||'')+(topic.meaning?'（'+topic.meaning+'）':'');return}
+      const x=await lexEntry(word);
+      body.textContent=x?.t?.[0]?.[0]||x?.licensedGuide?.opening||'词库暂无这个词的释义，凭印象自查即可。';
+      if(x?.t?.[0]?.[1])body.textContent+='（'+x.t[0][1]+'）';
+    };
+    const pick=r=>{
+      if(!/\s/.test(word))mrec(word,r?'right':'wrong','review');
+      if(r)sfx.right();else sfx.wrong();
+      yes.disabled=no.disabled=true;
+      (r?yes:no).style.background=r?'#cdf1dd':'#ffe0d6';
+      nextButton(card,'下一题',()=>finish(r));
+    };
+    yes.onclick=()=>pick(true);no.onclick=()=>pick(false);
   }
-}
-function completeLesson(lesson,st,host){
-  const p=progress();p.lessons=p.lessons||{};
-  p.lessons[lesson.id]={done:true,conceptRight:st.right,conceptTotal:(lesson.conceptChecks||[]).length,at:Date.now()};
-  saveProgress(p);
-  const banner=el(host,'div','本课完成 ✓ 概念检查 '+st.right+' / '+(lesson.conceptChecks||[]).length+'。词汇掌握进度已记入你的熟练度档案，回到目录可以继续下一课。','pk-done-banner');
-  banner.setAttribute('role','status');
-  const b=el(banner,'button','返回课包目录','btn');b.type='button';b.style.marginLeft='10px';b.onclick=renderBrowse;
 }
 })();

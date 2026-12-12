@@ -70,3 +70,58 @@
 .pk-chip small{color:var(--muted);margin-left:6px}
 .pk-loading{color:var(--muted);padding:30px 0}
 @media(max-width:700px){.pk-hero{padding:22px}.pk-card{padding:17px}.pk-para{font-size:17px}.pk-lesson-row{grid-template-columns:1fr}.pk-lesson-row .pk-status{white-space:normal}}
+
+/* ---- Wondering phase 1: hook, blocks, checks, word card, review ---- */
+.pk-hook{background:linear-gradient(135deg,#fff7e6,#fff);border:1px solid #f0d9a8;border-left:5px solid var(--amber,#e8a13a);border-radius:14px;padding:16px 20px;margin:16px 0 6px}
+.pk-hook-label{font-size:12px;font-weight:800;letter-spacing:.12em;color:#966211}
+.pk-hook p{margin:6px 0 0;font:18px/1.75 var(--serif,serif);color:var(--navy)}
+.pk-page{margin:30px 0 6px;animation:pkFadeUp .45s ease both}
+@keyframes pkFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pk-page-heading{font-size:22px;color:var(--navy);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--mint,#dff5eb)}
+.pk-page .pk-para{font:18.5px/1.9 var(--serif,serif);margin:0 0 1em;color:var(--ink)}
+.pk-defcard{background:#f2faf7;border:1px solid #bfe3d8;border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:14px 0}
+.pk-def-label,.pk-example-label,.pk-check-label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--teal)}
+.pk-defcard p{margin:6px 0 0;font:17.5px/1.8 var(--serif,serif);color:var(--ink)}
+.pk-example{background:#fffaf0;border:1px dashed #e8c98a;border-radius:12px;padding:14px 18px;margin:14px 0}
+.pk-example-label{color:#966211}
+.pk-example p{margin:6px 0 0;font:17px/1.8 var(--serif,serif);color:var(--ink)}
+.pk-list{margin:10px 0 16px;padding-left:24px;font:17.5px/1.85 var(--serif,serif);color:var(--ink)}
+.pk-list li{margin:4px 0}
+.pk-check{animation:pkFadeUp .4s ease both}
+.pk-check-label{margin-bottom:6px}
+#econ-pack fieldset .opt{transition:transform .08s ease,border-color .15s ease}
+#econ-pack fieldset .opt:active:not(:disabled){transform:scale(.99)}
+.pk-term-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pk-term-actions .pk-open{margin-top:0}
+.pk-summary-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pk-wordcards .pk-wordcard{cursor:pointer}
+.pk-wordcard-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pk-state{font-size:12px;font-weight:700;color:var(--teal);background:var(--mint,#dff5eb);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.pk-shaky-tag{margin-top:8px;font-size:12.5px;font-weight:700;color:#966211}
+.pk-sound{font-size:13.5px;padding:8px 12px}
+/* word card popover */
+.pk-pop{position:fixed;z-index:60;width:min(360px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;background:#fff;border:1px solid var(--line,#dce7e9);border-radius:16px;box-shadow:0 18px 44px rgba(20,41,61,.22);padding:16px 18px;animation:pkPop .18s ease both}
+@keyframes pkPop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.pk-pop-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pk-pop-word{font:700 22px/1.25 var(--serif,serif);color:var(--navy)}
+.pk-pop-form{font-size:13px;color:var(--muted)}
+.pk-pop-gloss{font-weight:700;color:var(--teal);margin-top:2px}
+.pk-pop-close{border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 6px}
+.pk-pop-def{margin-top:8px;font:16px/1.65 var(--serif,serif);color:var(--ink)}
+.pk-pop-ipa{color:var(--muted);font-size:14px;margin-top:2px}
+.pk-pop-label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--teal);margin:14px 0 4px}
+.pk-pop-explain p{margin:6px 0;line-height:1.7;font-size:15px;color:var(--ink)}
+.pk-pop-explain .pk-pop-example{font-family:var(--serif,serif);color:var(--muted)}
+.pk-pop-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pk-pop-actions .btn{padding:9px 13px;font-size:14px}
+.pk-pop-actions .btn:disabled{opacity:.75;cursor:default}
+.pk-pop-note{margin-top:10px;font-size:13px;color:var(--muted)}
+.pk-pop-note:empty{display:none}
+/* review */
+.pk-review-title{color:var(--navy);margin:6px 0}
+.pk-review-progress{color:var(--muted);font-size:14px;font-weight:700;margin:12px 0 2px}
+.pk-review-card{animation:pkFadeUp .35s ease both}
+.pk-source-label{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--teal);margin-bottom:8px}
+.pk-next{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.pk-page,.pk-check,.pk-pop,.pk-review-card{animation:none}#econ-pack fieldset .opt{transition:none}}
+@media(max-width:700px){.pk-page .pk-para{font-size:17px}.pk-hook p{font-size:16.5px}}
