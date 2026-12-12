@@ -581,9 +581,18 @@ async function buildPractice(host,lesson){
     else renderSelfCheck(host,lesson,item,tick);
   }
 }
+// Word header above a vocab question: show it only when the target word is
+// NOT among the options. For definition/fill items the word itself is the
+// answer option, so a header leaks it (Claude review 2026-12-13); for
+// synonym items the answer is a different word and the header names what is
+// being asked. Self-check cards always keep the header (recall needs it).
+function showWordHeader(word,q){
+  const w=String(word||'').trim().toLowerCase();
+  return ![q.answer,...(q.distractors||[])].some(o=>String(o).trim().toLowerCase()===w);
+}
 function renderQuestion(host,word,q,tick){
   const card=el(host,'fieldset');
-  el(card,'strong',word);
+  if(showWordHeader(word,q))el(card,'strong',word);
   if(q.passage)el(card,'blockquote',String(q.passage).replace(/[{}]/g,''));
   el(card,'div',q.prompt||'','pk-qtext');
   const opts=shuffle([...new Set([q.answer,...(q.distractors||[])])]);
@@ -726,9 +735,9 @@ function renderReviewVocab(host,item,finish){
   const qs=tm.get(word)?.questions||window.PathlessBackfill?.reading?.(word)||[];
   const q=['definition','synonym','fill'].map(k=>qs.find(x=>x.kind===k)).find(Boolean);
   if(q){
-    // No target-word header here: for fill/synonym items the word itself is
-    // among the options, so showing it above the stem leaks the answer
-    // (Claude review 2026-12-13). The self-check branch below keeps it.
+    // Conditional header (see showWordHeader): hidden when the word is among
+    // the options, shown otherwise. Self-check branch below keeps it always.
+    if(showWordHeader(word,q))el(card,'strong',word);
     if(q.passage)el(card,'blockquote',String(q.passage).replace(/[{}]/g,''));
     el(card,'div',q.prompt||'','pk-qtext');
     const opts=shuffle([...new Set([q.answer,...(q.distractors||[])])]);
