@@ -41,6 +41,21 @@ for(const [i,[answer,clue]] of [['要求','at the gate'],['选择','Before we ch
   byText(i===2?'查看小结':'下一题').onclick();
 }
 assert.ok(byText('词义判断 2 / 3 · 原文线索 2 / 3'));
+byText('换句再练 · 2 题').onclick();
+assert.ok(byText('哪处原文最能说明 require 的意思？'));
+const firstTransfer=byText('must carry one');
+firstTransfer.onclick();firstTransfer.onclick();
+byText('下一道换句练习').onclick();
+assert.ok(byText('consider 在新句中是什么意思？'));
+byText('购买').onclick();
+assert.ok(byText('换句练习答对 1 / 2，首轮得分单独保留。'));
+byText('回到我的精读').onclick();
+byText('先练三题 · 读句找线索').onclick();
+for(const [answer,clue,next] of [['要求','everyone must show one','下一题'],['考虑','Before we choose','下一题'],['保持','it stays the same','查看小结']]){
+  byText(answer).onclick();byText(clue).onclick();byText(next).onclick();
+}
+assert.ok(byText('词义判断 3 / 3 · 原文线索 3 / 3'));
+assert.equal(body.find(node=>node.textContent.startsWith('换句再练')),undefined);
 byText('回到我的精读').onclick();
 assert.equal(body.querySelector('textarea').value,'An unfinished draft');
 console.log('Reading warmup: two-step answers, scoring, duplicate clicks, draft return and zero writes passed.');

@@ -205,10 +205,65 @@ const warmupItems=[
   }
 ];
 
+const transferItems={
+  require:{
+    passage:'Both teams require a map. Every team must carry one before it can start.',
+    meanings:['分享','绘制','需要'], meaning:2,
+    clues:['Both teams','must carry one','before it can start'], clue:1,
+    feedback:'must carry one 表明每队都需要地图。'
+  },
+  consider:{
+    passage:'We have time to consider the red bike and the blue bike. Let’s think about both before buying one.',
+    meanings:['考虑','修理','购买'], meaning:0,
+    clues:['the red bike','buying one','think about both'], clue:2,
+    feedback:'think about both 说明买车前还在考虑两个选项。'
+  },
+  maintain:{
+    passage:'We maintain our speed during the run. We go no faster and no slower.',
+    meanings:['加快','保持','降低'], meaning:1,
+    clues:['no faster and no slower','during the run','our speed'], clue:0,
+    feedback:'no faster and no slower 说明速度保持不变。'
+  }
+};
+
+function runTransfer(tasks,returnToEntry){
+  let index=0, correct=0;
+  function render(){
+    const {word,dimension}=tasks[index], item=transferItems[word];
+    body.replaceChildren();
+    const box=el(body,'div','','entry');
+    const title=el(box,'h3','换句再练 · '+(index+1)+' / '+tasks.length);
+    title.tabIndex=-1;title.focus();
+    el(box,'blockquote',item.passage);
+    const group=el(box,'fieldset');
+    const isMeaning=dimension==='meaning';
+    el(group,'legend',isMeaning?word+' 在新句中是什么意思？':'哪处原文最能说明 '+word+' 的意思？');
+    const options=isMeaning?item.meanings:item.clues;
+    options.forEach((option,i)=>{
+      el(group,'button',option,'opt').onclick=()=>{
+        if(group.disabled)return;
+        group.disabled=true;
+        const ok=i===item[dimension];
+        if(ok)correct++;
+        const feedback=el(box,'p',(ok?'答对了。':'再读一遍。')+item.feedback);
+        feedback.setAttribute('role','status');
+        if(index+1<tasks.length){
+          el(box,'button','下一道换句练习','primary').onclick=()=>{index++;render()};
+        }else{
+          el(box,'p','换句练习答对 '+correct+' / '+tasks.length+'，首轮得分单独保留。');
+          el(box,'button','回到我的精读','primary').onclick=returnToEntry;
+        }
+      };
+    });
+  }
+  render();
+}
+
 function startWarmup(returnToEntry){
   backBtn.hidden=false;
   backBtn.textContent='返回精读';
   backBtn.onclick=returnToEntry;
+  const tasks=[];
   let index=0, meanings=0, clues=0;
   function render(){
     body.replaceChildren();
@@ -235,6 +290,7 @@ function startWarmup(returnToEntry){
     choose('① '+item.word+' 在句中是什么意思？',item.meanings,meaning=>{
       choose('② 哪处原文最能支持词义判断？',item.clues,clue=>{
         const meaningOK=meaning===item.meaning, clueOK=clue===item.clue;
+        if(!meaningOK || !clueOK)tasks.push({word:item.word,dimension:meaningOK?'clue':'meaning'});
         meanings+=Number(meaningOK);clues+=Number(clueOK);
         const feedback=el(box,'div');
         feedback.setAttribute('role','status');
@@ -247,6 +303,9 @@ function startWarmup(returnToEntry){
           title.tabIndex=-1;title.focus();
           el(end,'p','词义判断 '+meanings+' / 3 · 原文线索 '+clues+' / 3');
           el(end,'p',clues<3?'下次先找表示必须、先后或变化的词，再用它核对你选的中文意思。':meanings<3?'你找到了三处线索。试着把选中的中文词义代回原句，再读一遍。':'三次判断都有原文依据。可以用自己的文章继续精读。');
+          if(tasks.length){
+            el(end,'button','换句再练 · '+tasks.length+' 题','primary').onclick=()=>runTransfer(tasks,returnToEntry);
+          }
           el(end,'button','回到我的精读','primary').onclick=returnToEntry;
         };
       }).focus();

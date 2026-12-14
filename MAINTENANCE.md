@@ -1,5 +1,12 @@
 # Maintenance log
 
+## 2026-12-13 · Reading warmup transfer practice (based on published v57)
+
+- One original transfer sentence per missed word in the three-question reading warmup. If both dimensions were missed, practise meaning first. Otherwise practise the missed dimension. First-pass and transfer scores are separate. No persistence or new data access.
+- Teaching reference: Khan Academy's bonus practice after a missed question (https://support.khanacademy.org/hc/en-us/articles/37728811330189). All sentences, questions and feedback here are original.
+- Passed JS syntax, Worker build, reading warmup interaction harness and full regression suite, including account isolation, authorization and persistence. Only simulated learner interactions. Next: verify keyboard and phone interaction in a real browser.
+- Site: https://pathless-english-demo.kyleforarsenal.chatgpt.site/
+
 ## 2026-12-13 — Claude design-review fixes (merged to main after Grok QA pass, Huddo #122784)
 
 - Claude's post-implementation review of live Sites v57 (main 0e6fbaf, desktop + 390px mobile) found three issues, all in `site-assets/pack-reader.js`/`.css`: (1) 今日复习 vocab items rendered the target word as a header above the stem, leaking the answer whenever the word is among the options; the header is now conditional (`showWordHeader`) in both 今日复习 and in-lesson vocabPractice — hidden when the target word appears in the options (definition/fill items, where the word itself is the answer), shown otherwise (synonym items); self-check fallback keeps it always, since recall needs the word. Grok QA prompted the conditional rule; bank check: topic-vocab definition/fill answers are the word itself (2,691/2,690 of 2,691), synonym answers never are, and backfill reading() definition/fill answers are likewise the word (2,095/2,095). (2) Tapping any word recorded a mastery `lookup` (= due today), so function words like the/like flooded the review queue and casual taps dragged mastered words back in; taps on a closed-class function-word list now open the card only (no capture, no lookup), and already-mastered words (state 0) are captured for provenance but not re-enqueued. Key terms are exempt; 还不熟，加入复习 still force-enqueues any word; per-lesson capture archive + lesson-end word cards unchanged for content words. (3) On narrow screens the fixed 访客·切换账号 button (sync.js, z-index 10000) overlapped the word card's 加入复习 button; ≤700px the card is now a full-width bottom drawer above it (safe-area padding, reduced-motion respected), desktop keeps the anchored popover.
