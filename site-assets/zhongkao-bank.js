@@ -4,16 +4,21 @@
 // item band, since the compact repo word-levels.json has no band):
 // 初中基础 = all 中考 words (1,627 unique); 初中提高 = 初中基础 + 高中衔接词
 // (bridge list in the data: gaokao-flagged band-1 words outside the 中考
-// workbook, manually screened, only the 112 already carrying corpus
-// questions — 1,739 practicable words); 高中 = gaokao flag set, unchanged.
+// workbook, manually screened — 112 already carrying corpus questions plus
+// 190 generated here from site-lexicon gloss/example in `bridgeWords`;
+// 6 candidates with no lexicon entry are excluded, nothing invented —
+// 1,929 practicable words); 高中 = gaokao flag set, unchanged.
 // Generated item band = the word's band (absent = 1).
 // Data: zhongkao-words.json (built by scripts/build-zhongkao.py from the user's
 // 《初二英语词汇每日复习表》, 1,631 entries / 1,627 unique words) and the existing
 // word-levels.json gaokao flags (3,491 words — more complete than the 高中主题
 // topic-vocab lists, 2,488 words of which only 2,028 carry the gaokao flag).
-// Generated items cover only 中考 words with no questions in the existing corpus
-// (bank:1 in the data, 1,176 words); words already in the corpus keep their
-// existing (human-checked) items and are reached via the level sets below.
+// Generated items cover 中考 words with no questions in the existing corpus
+// (bank:1 in the data, 1,176 words) plus bridge words with no corpus
+// questions (bridgeWords, bank:1, 190 words, gloss/example from the site
+// lexicon); words already in the corpus keep their existing (human-checked)
+// items and are reached via the level sets below. Distractor pools span
+// 中考 + bridge entries.
 // No synonym items are generated: the workbook's 同义词辨析 column is prose, and
 // inventing synonyms is against the bank standard — the notes go into
 // explanations instead. Listening items are typed dictation (mode:'listen'),
@@ -149,7 +154,8 @@
   function practiceItems() {
     if (!ready) return [];
     const seen = new Set(), bank = [];
-    for (const e of data.words) {
+    const entries = [...data.words, ...(data.bridgeWords || [])];
+    for (const e of entries) {
       const k = e.word.toLowerCase();
       if (!e.bank || seen.has(k)) continue;
       seen.add(k);
@@ -162,19 +168,28 @@
         if (k && !confNote.has(k)) confNote.set(k, c.note);
       }
     }
-    const byPos = new Map();
-    for (const e of data.words) {
+    const byPos = new Map(), byPosZk = new Map();
+    for (const e of entries) {
       if (e.special) continue; // slash pairs / abbreviations never distract
       const g = posGroup(e.pos);
       if (!byPos.has(g)) byPos.set(g, []);
       byPos.get(g).push(e);
+      if (!e.bridge) {
+        if (!byPosZk.has(g)) byPosZk.set(g, []);
+        byPosZk.get(g).push(e);
+      }
     }
-    const all = data.words.filter(e => !e.special);
+    const all = entries.filter(e => !e.special);
+    const allZk = data.words.filter(e => !e.special);
     function distractors(entry, col, clash, strict) {
       const rand = rng(entry.word + ':' + col);
       const out = [], used = new Set([entry[col].toLowerCase()]);
       // strict: same POS group only, no fallback to the whole list (fill-in).
-      const pools = strict ? [byPos.get(posGroup(entry.pos)) || []] : [byPos.get(posGroup(entry.pos)) || [], all];
+      // Bridge entries draw distractors from 中考 + bridge entries; 中考
+      // entries keep the original 中考-only pool so their already-QA'd items
+      // do not change when bridge words are added.
+      const posPool = (entry.bridge ? byPos : byPosZk).get(posGroup(entry.pos)) || [];
+      const pools = strict ? [posPool] : [posPool, entry.bridge ? all : allZk];
       for (const pool of pools) {
         for (let tries = 0; tries < pool.length * 2 && out.length < 3; tries++) {
           const x = pool[Math.floor(rand() * pool.length)];
@@ -219,7 +234,7 @@
         // with strictly same-POS, classless distractors whose gloss does not
         // clash. Proper nouns (capitalised headwords: April/China/London)
         // never get a fill-in — any same-class proper noun fits the blank.
-        if (hit.form.toLowerCase() === w.toLowerCase() && !/^[A-Z]/.test(w) && ['n', 'v'].includes(posGroup(e.pos))) {
+        if (hit.form.toLowerCase() === w.toLowerCase() && !/^[A-Z]/.test(w) && ['n', 'v'].includes(posGroup(e.pos)) && (!e.bridge || e.fillOk)) {
           const wordOpts = distractors(e, 'word', true, true);
           if (wordOpts.length === 3 && !wordOpts.some(v => v.toLowerCase() === w.toLowerCase())) {
             const blank = e.example.slice(0, hit.index) + '___' + e.example.slice(hit.index + hit.form.length);
