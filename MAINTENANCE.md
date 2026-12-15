@@ -1,5 +1,12 @@
 # Maintenance log
 
+## 2026-12-15 — Concept checks 3→6 for all 36 economics lessons (branch muse/concept-questions-6, Grok QA-passed Huddo #130344/#130345)
+
+- All 36 lessons' `conceptChecks` in `pack-lessons.json` replaced wholesale: old 108 definition-recall checks out, 216 new scenario/misconception checks in (user-approved rollout; Grok per-question QA passed Unit 1–6). Each question carries a stable `id` (`<lessonId>-c1..c6`) and `position`: c1–c4 `in-lesson`, c5–c6 `end-of-lesson`. The production-only `misconception` annotation is not shipped in the student data.
+- Placement: `pack-content.json` `page.check` still indexes into `conceptChecks` (now int or array when two checkpoints share a page). The three originally check-bearing pages keep their slots in ascending page order (c1–c3); c4 sits on the last content page. The two end-of-lesson challenges render in `pack-reader.js` after vocab practice/cross-links, before the completion summary/本课生词卡， labelled CHALLENGE with a per-question 跳过 button (Claude-endorsed skippable design). Lesson completion requires only the 4 in-lesson checkpoints; answering a challenge afterwards updates the stored score (`conceptTotal` = questions actually answered, 4–6).
+- Concept wrong-question ledger (`-concept-v1`) now keys by stable question id; entries store `qid` instead of `idx` (`review-queue.js` dueConcepts/applyConceptResult, pack-reader conceptAnswer/renderReviewConcept look up by id). **Breaking: legacy `lessonId#<index>` ledger records are invalid** — they pointed into the replaced question sets, so they are ignored by dueConcepts and pruned on first write. Students with pending concept reviews will see those items disappear once; the GPT publish/release note must disclose this.
+- Verified: data self-check (36 lessons × 6, ids/positions exact, answer distribution A/B/C/D = 53/53/57/53, no CJK in stems/options/explanations, no old question stems remain, every in-lesson check placed exactly once by page.check), `node --check` on edited JS, `node scripts/build.mjs`, full `node scripts/test.mjs`. Not merged, not published — main-agent review, then merge; GPT publishes via Sites as usual.
+
 ## 2026-12-13 · Reading warmup transfer practice (based on published v57)
 
 - One original transfer sentence per missed word in the three-question reading warmup. If both dimensions were missed, practise meaning first. Otherwise practise the missed dimension. First-pass and transfer scores are separate. No persistence or new data access.
