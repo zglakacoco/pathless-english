@@ -1,5 +1,13 @@
 # Maintenance log
 
+## 2026-12-15 — 中考/高考词汇分层练习 (branch muse/zhongkao-gaokao-levels, not merged/published)
+
+- User-supplied 《初二英语词汇每日复习表》（源自《1600词》整理版，1,631 entries / 1,627 unique words, 42 高频易混词组）built into `site-assets/zhongkao-words.json` by re-runnable `scripts/build-zhongkao.py` (word/IPA/POS/gloss with POS prefix stripped/collocations/example/synonym note/Day/level; confusables carried alongside, quoted in explanations, no new page).
+- Three level chips on the 词汇自测 page （初中基础 / 初中提高 / 高中）, first entry asks for a level, stored per learner as `pathless-manual-<learner>-level-v1`, switchable at the top; the same three ranges also exist in the 内容范围 select. Level rule disclosed in UI: 初中基础 = 中考词 with COCA rank ≤2500 or foundation/function words absent from word-levels (1,303 words), 初中提高 = rank >2500 (324 words; rank ≤3000 would have left only ~17% in 提高）. 高中 = existing word-levels gaokao flag (3,491 words — more complete than the 高中主题 topic-vocab lists: 2,488 words, only 2,028 gaokao-flagged), range filter only, no new entries.
+- 中考 words already in the practice corpus (444) keep their existing items; the other 1,176 get generated items from `site-assets/zhongkao-bank.js` (fetch-loaded like backfill-bank): 5,594 items — 词义识别 1,176 / 语境理解 1,156 / 语境填空 924 / 拼写 1,169 / 听音辨词（听写） 1,169. Distractors same POS first, gloss distractors rejected on shared meaning-bearing CJK characters, deterministic per word. Fill-in only when the example uses the base form (answer matches the sentence) and never for modal/pron/prep/conj/num/int. No synonym items generated (workbook notes are prose; inventing synonyms breaks the bank standard) — notes go into explanations. 7 special entries (P.E./Ms./Mr./Mrs./slash pairs) stay in the word list with no generated items. Generated band: basic=2, advanced=3.
+- Practicable totals (approx., existing corpus + generated): 初中基础 1,296 words / ~5,356 items; 初中提高 324 / ~1,518; 高中 2,190 / ~9,035. Chips show live word/item counts and stay disabled until both JSONs load; load failure is surfaced in the stage, other modes unaffected.
+- Verified: `node --check` on practice.js/zhongkao-bank.js, item-generation harness (5,594 items, 0 malformed), `node scripts/build.mjs`, full `node scripts/test.mjs` pass. Awaiting Grok QA; merging does not deploy, GPT publishes via Sites as usual.
+
 ## 2026-12-13 · Reading warmup transfer practice (based on published v57)
 
 - One original transfer sentence per missed word in the three-question reading warmup. If both dimensions were missed, practise meaning first. Otherwise practise the missed dimension. First-pass and transfer scores are separate. No persistence or new data access.
