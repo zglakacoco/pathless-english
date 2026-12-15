@@ -89,6 +89,9 @@
 .pk-list li{margin:4px 0}
 .pk-check{animation:pkFadeUp .4s ease both}
 .pk-check-label{margin-bottom:6px}
+.pk-challenge{border-style:dashed}
+.pk-challenge .pk-check-label{color:#966211}
+.pk-skip{margin-top:10px}
 #econ-pack fieldset .opt{transition:transform .08s ease,border-color .15s ease}
 #econ-pack fieldset .opt:active:not(:disabled){transform:scale(.99)}
 .pk-term-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}

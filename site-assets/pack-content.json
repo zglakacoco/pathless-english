@@ -1,6 +1,6 @@
 {
  "pack": "igcse-economics",
- "note": "Wondering-style rewritten lesson content (hook + paged blocks), Grok-QA-passed 2026-12-12. keyTerms/conceptChecks/vocabPractice stay in pack-lessons.json; page.check indexes into conceptChecks.",
+ "note": "Wondering-style rewritten lesson content (hook + paged blocks), Grok-QA-passed 2026-12-12. keyTerms/conceptChecks/vocabPractice stay in pack-lessons.json; page.check indexes into conceptChecks (int, or array when two checks share a page). Concept checks upgraded 3->6 on 2026-12-15 (Grok QA-passed, Huddo #130344/#130345): indexes 0-3 are in-lesson checkpoints placed by page.check, indexes 4-5 are skippable end-of-lesson challenges rendered by pack-reader before the lesson word cards.",
  "lessons": {
   "econ-u1-l1": {
    "hook": "You have ¥100 and one free Saturday. A concert ticket costs ¥100. So does the game you want. You can only pick one. Why can't you just have both? That small, annoying problem is the whole of economics.",
@@ -61,7 +61,7 @@
        "text": "**the basic economic problem** — unlimited wants are greater than finite resources, so choices must be made."
       }
      ],
-     "check": 1
+     "check": 0
     },
     {
      "heading": "Three questions every economy answers",
@@ -83,7 +83,7 @@
        "text": "The answers decide how resources are used. Different countries answer them differently — that is most of what this course is about."
       }
      ],
-     "check": 2
+     "check": 1
     },
     {
      "heading": "Why is sunlight free?",
@@ -102,7 +102,10 @@
        "text": "Free goods are rare. Almost everything else runs into scarcity — because choosing one thing means giving up another. Next lesson gives that hidden cost a name."
       }
      ],
-     "check": 0
+     "check": [
+      2,
+      3
+     ]
     }
    ]
   },
@@ -151,7 +154,7 @@
        "text": "Land is not just soil — a fishing lake is land too. And labour is not just muscles: a programmer's thinking is labour, like a builder's lifting."
       }
      ],
-     "check": 2
+     "check": 0
     },
     {
      "heading": "Capital: goods that make goods",
@@ -170,7 +173,7 @@
        "text": "The test is who uses it, and for what. Bread and cakes are **consumer goods**, made to be eaten; the oven is capital. Consumer goods satisfy us directly — capital goods help make them."
       }
      ],
-     "check": 0
+     "check": 1
     },
     {
      "heading": "Enterprise: the risk-taker",
@@ -213,7 +216,7 @@
        "text": "Profit is the entrepreneur's reward for taking the risk. If the bakery fails, the entrepreneur — not the baker — loses the money."
       }
      ],
-     "check": 1
+     "check": 2
     },
     {
      "heading": "Factors can grow",
@@ -227,7 +230,7 @@
        "text": "With more or better factors of production, an economy produces more, and the basic economic problem shrinks a little. It never disappears: wants are still unlimited."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -301,7 +304,7 @@
        "text": "This is why budgets cause such fierce arguments. Every project a government funds is also a project it did not fund — and someone pays the opportunity cost."
       }
      ],
-     "check": 2
+     "check": 1
     },
     {
      "heading": "Nothing chosen is truly free",
@@ -315,7 +318,10 @@
        "text": "Good decision-makers — consumers, workers, firms, governments — always ask before choosing: what am I giving up? Next lesson, we draw that question as a curve."
       }
      ],
-     "check": 1
+     "check": [
+      2,
+      3
+     ]
     }
    ]
   },
@@ -413,7 +419,7 @@
        "text": "One curve shows scarcity, choice, opportunity cost and economic growth — the whole basic economic problem in a single picture."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -507,7 +513,7 @@
        "text": "Next lesson zooms in on the buyers: how much will people buy at each price?"
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -607,7 +613,7 @@
        "text": "Always the same test: the product's own price changes, slide along; anything else, the curve moves. Next lesson flips to the sellers."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -702,7 +708,7 @@
        "text": "Same test as demand: the product's own price changes, slide along; anything else, the curve moves. Next lesson puts buyers and sellers together to set the price."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -796,7 +802,7 @@
        "text": "That pushing and pulling is the price mechanism. Next lesson asks what happens when demand or supply shifts — and the price has to move."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -885,7 +891,7 @@
        "text": "So the heatwave queue was no greed mystery: demand shifted, and the price followed to a new equilibrium. Next lesson, elasticity, asks how strongly quantity responds when price changes."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -996,7 +1002,7 @@
        "text": "The cinema's band stretched; the pharmacy's barely moved. Next lesson turns the band around: how strongly can sellers respond?"
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1094,7 +1100,7 @@
        "text": "Farm goods and city housing cannot expand quickly, so price does almost all the adjusting — and shoots up. Next lesson zooms out: who should run an economy, markets or governments?"
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1189,7 +1195,7 @@
        "text": "So the question is not markets or government, but how much of each. Next lesson looks at where markets fail — the case for bringing government in."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1290,7 +1296,7 @@
        "text": "Next lesson asks how governments step in to fix failures like these."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1391,7 +1397,7 @@
        "text": "That closes Unit 2. Unit 3 turns to the decision-makers inside the economy — what firms decide next, and why."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1498,7 +1504,10 @@
        "text": "The central bank can also lend to a bank in trouble. Our farmer never needs the barber at all — money is the plumbing of a market economy. Next: households who spend, save and borrow it."
       }
      ],
-     "check": 2
+     "check": [
+      2,
+      3
+     ]
     }
    ]
   },
@@ -1593,7 +1602,7 @@
        "text": "Next lesson: where household income comes from — work, and the price paid for it."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1650,7 +1659,7 @@
        ]
       }
      ],
-     "check": 2
+     "check": 1
     },
     {
      "heading": "Stronger together",
@@ -1665,7 +1674,7 @@
        "text": "This collective bargaining gives workers more power than each would have alone. If bargaining fails, a trade union may call a strike: workers withdraw their labour to put pressure on the employer."
       }
      ],
-     "check": 1
+     "check": 2
     },
     {
      "heading": "Power has limits",
@@ -1679,7 +1688,7 @@
        "text": "Next lesson, we turn to the other side of the labour market: firms themselves — their types, mergers and scale."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1716,7 +1725,7 @@
        "text": "The café owner knows your usual order; the giant chain does not. Small firms can also keep costs low, with no layers of managers to pay."
       }
      ],
-     "check": 2
+     "check": 0
     },
     {
      "heading": "Two ways to grow",
@@ -1739,7 +1748,7 @@
        ]
       }
      ],
-     "check": 0
+     "check": 1
     },
     {
      "heading": "Bigger can mean cheaper per unit",
@@ -1754,7 +1763,7 @@
        "text": "A big firm buys materials in bulk at lower prices, can afford better machines, spreads its advertising cost over millions of units and borrows money more cheaply."
       }
      ],
-     "check": 1
+     "check": 2
     },
     {
      "heading": "But too big gets clumsy",
@@ -1773,7 +1782,7 @@
        "text": "Next lesson: how firms actually produce, whether with many hands or with many machines."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1874,7 +1883,7 @@
        "text": "Next lesson, we count what production costs, what it earns, and what firms are really aiming at."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -1924,7 +1933,7 @@
        "text": "Rent of $1,000 spread over 100 loaves is $10 a loaf; over 1,000 loaves, only $1. Average cost falls as the fixed cost is shared by more units, though each loaf still carries its own variable cost."
       }
      ],
-     "check": 2
+     "check": 1
     },
     {
      "heading": "The U-shaped curve",
@@ -1954,7 +1963,7 @@
        "text": "A café sells 200 cups at $4 each: total revenue is $800. If total cost is $650, profit is $150. A firm that cannot cover its total cost makes a loss, and a firm that makes losses for long will close."
       }
      ],
-     "check": 1
+     "check": 2
     },
     {
      "heading": "What do firms actually want?",
@@ -1973,7 +1982,7 @@
        "text": "Owners and managers may even disagree about the objective. And the second bakery? It kept its average cost below its price — that, in the end, is the whole secret. Next lesson: how much competition a firm faces, and why it changes everything."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2074,7 +2083,7 @@
        "text": "Next unit, we zoom out to the whole economy — and what governments want for it."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2107,7 +2116,7 @@
        "text": "The second aim is low **unemployment** — most people who are able and willing to work can find a job. High unemployment wastes the economy's most important resource, its people, and causes poverty and misery."
       }
      ],
-     "check": 2
+     "check": 0
     },
     {
      "heading": "Stable prices",
@@ -2121,7 +2130,7 @@
        "text": "At 2% a year, inflation is barely noticed. At 20%, savings melt, wages chase prices, and nobody can plan — inflation destroys the value of money itself."
       }
      ],
-     "check": 0
+     "check": 1
     },
     {
      "heading": "Paying our way",
@@ -2152,7 +2161,10 @@
        "text": "Choosing which aim comes first is the art of macroeconomic policy. Next, the three toolboxes governments use: fiscal policy, monetary policy and supply-side policy."
       }
      ],
-     "check": 1
+     "check": [
+      2,
+      3
+     ]
     }
    ]
   },
@@ -2185,7 +2197,7 @@
        "text": "An **indirect tax** is added to the price of goods and services — VAT in shops, heavy taxes on cigarettes and fuel — and paid by buyers as they spend."
       }
      ],
-     "check": 1
+     "check": 0
     },
     {
      "heading": "Where the money goes",
@@ -2213,7 +2225,7 @@
        "text": "When revenue is greater than spending, there is a **budget surplus** — and a budget surplus can repay past borrowing."
       }
      ],
-     "check": 0
+     "check": 1
     },
     {
      "heading": "Steering with the budget",
@@ -2241,7 +2253,7 @@
        "text": "And it is slow: budgets are set once a year, and changes take time to work through. Next toolbox: monetary policy, run not by the government but by the central bank."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2320,7 +2332,7 @@
        "text": "But a rate change may take a year or more to bite fully, and it works partly through expectations: if workers and firms believe inflation will stay low, they moderate wage demands and price rises, and inflation stays low partly because everyone expects it to. Next: supply-side policy, which grows capacity itself."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2399,7 +2411,10 @@
        "text": "The weakness is time. A new school system takes a generation to transform the workforce; a railway takes a decade to build. Supply-side policy is essential, but it is never quick. Next: economic growth itself."
       }
      ],
-     "check": 2
+     "check": [
+      2,
+      3
+     ]
     }
    ]
   },
@@ -2478,7 +2493,10 @@
        "text": "But fast growth can also mean more pollution, faster use of natural resources, and gains shared unequally — some incomes race ahead while others are left behind. The challenge is sustainable growth — and avoiding the next recession. Next: the jobs side of the story."
       }
      ],
-     "check": 2
+     "check": [
+      2,
+      3
+     ]
     }
    ]
   },
@@ -2562,7 +2580,7 @@
        "text": "One unemployment rate, four different diseases — and measuring that rate is itself tricky, since surveys and benefit counts give different numbers. Diagnose the type first, then pick the cure. Next: inflation, the other great macroeconomic headache."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2651,7 +2669,7 @@
        "text": "Once deflation takes hold it is hard to escape. That is why central banks aim for low, stable, positive inflation — not zero, and never out of control. Next unit: living standards."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2732,7 +2750,7 @@
        "text": "Next, poverty: what happens when income is too low to survive — and what it means to be poor in a rich society."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2813,7 +2831,7 @@
        "text": "Next, population: how births, deaths and migration change a country — and whether bigger is better."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2868,7 +2886,7 @@
        "text": "The optimum moves. Better farming, transport and energy let the same land support far more people than a century ago."
       }
      ],
-     "check": 2
+     "check": 1
     },
     {
      "heading": "Who supports whom?",
@@ -2883,7 +2901,7 @@
        "text": "Ageing rich countries face staff shortages and pension pressure. Young countries must build schools now, but gain a large workforce later."
       }
      ],
-     "check": 1
+     "check": 2
     },
     {
      "heading": "Never just arithmetic",
@@ -2897,7 +2915,7 @@
        "text": "Next, why some countries became rich while others remain poor."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -2932,7 +2950,7 @@
        "text": "Most families may farm small plots, clinics may be far away, and few children finish secondary school. The problem is not one missing thing; many weaknesses arrive together."
       }
      ],
-     "check": 2
+     "check": 1
     },
     {
      "heading": "Causes layer on each other",
@@ -2969,7 +2987,7 @@
        "text": "Population growth tightens the trap. If GDP grows 3% while population also grows 3%, income per person does not move. Even standing still requires growth every year."
       }
      ],
-     "check": 1
+     "check": 2
     },
     {
      "heading": "Breaking the circle",
@@ -2983,7 +3001,7 @@
        "text": "No country has developed by aid alone. Next unit, countries trade with each other — and specialisation turns the world into one workshop."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -3069,7 +3087,7 @@
        "text": "Next, globalisation links countries even closer — and governments feel tempted to protect their own producers."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -3168,7 +3186,7 @@
        "text": "Globalisation pulls trade open; protection pulls it shut. Next, the price that links every currency: the exchange rate."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -3207,7 +3225,7 @@
        "text": "Foreigners demand pounds to buy British exports, invest or visit. British residents supply pounds when they buy imports, invest abroad or holiday overseas. Rising demand pushes the price up."
       }
      ],
-     "check": 2
+     "check": 0
     },
     {
      "heading": "When the pound rises",
@@ -3237,7 +3255,7 @@
        "text": "Neither direction is simply good. Each creates winners and losers, which is why governments watch the rate so closely."
       }
      ],
-     "check": 0
+     "check": 2
     },
     {
      "heading": "Float or fix?",
@@ -3251,7 +3269,7 @@
        "text": "Watching that price is watching trade, tourism and investment move together. Next and finally, the ledger that adds up all these flows between a country and the world."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   },
@@ -3335,7 +3353,7 @@
        "text": "And the course closes where it began. From one person's choice in Lesson 1 to the accounts of nations, it is one story: scarce resources, choices, and the prices that guide them."
       }
      ],
-     "check": null
+     "check": 3
     }
    ]
   }

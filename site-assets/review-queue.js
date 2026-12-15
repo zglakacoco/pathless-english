@@ -52,15 +52,18 @@
   }
 
   // ---- concept side ----
-  // Ledger shape: { [conceptId]: {src, lessonId, idx, b, due, r, w, t, done?} }
-  // conceptId = lessonId + '#' + index into lesson.conceptChecks.
+  // Ledger shape: { [conceptId]: {src, lessonId, qid, b, due, r, w, t, done?} }
+  // conceptId = the question's stable id (<lessonId>-c1..c6) since the
+  // 2026-12-15 concept-check upgrade. Legacy entries keyed lessonId#<index>
+  // (no qid) pointed into the replaced 3-question sets and are invalid:
+  // dueConcepts ignores them and pack-reader prunes them on write.
   function dueConcepts(ledger, now) {
     const out = [];
     for (const id of Object.keys(ledger || {})) {
       const r = ledger[id];
-      if (!r || r.done || !(r.due <= now)) continue;
+      if (!r || !r.qid || r.done || !(r.due <= now)) continue;
       out.push({
-        type: 'concept', id, lessonId: r.lessonId, idx: r.idx,
+        type: 'concept', id, lessonId: r.lessonId, qid: r.qid,
         source: r.src || 'econ-pack',
         box: r.b || 0, due: r.due, overdueMs: now - r.due,
         wrong: r.w || 0, right: r.r || 0,
@@ -76,7 +79,7 @@
     const prev = (ledger && ledger[conceptId]) || null;
     if (!prev && right) return null; // never missed: nothing to track
     const r = prev ? Object.assign({}, prev)
-      : { src: (meta && meta.src) || 'econ-pack', lessonId: meta && meta.lessonId, idx: meta && meta.idx, b: 0, due: now, r: 0, w: 0, t: now };
+      : { src: (meta && meta.src) || 'econ-pack', lessonId: meta && meta.lessonId, qid: meta && meta.qid, b: 0, due: now, r: 0, w: 0, t: now };
     if (right) {
       r.r++;
       if (r.b >= CONCEPT_GRADUATE_BOX) { r.done = 1; r.due = 0; } // due=0 + done: JSON-safe retirement
