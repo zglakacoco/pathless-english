@@ -6,15 +6,24 @@ Source workbook (user-supplied, 《1600词》整理版):
   sheet 每日词汇详解: Day,当日序号，单词，美式IPA，词性，核心释义，常见搭配，例句，同义词辨析，自测，错词订正，原表行号
   sheet 高频易混词辨析: 易混词组，核心区别，例句，中文翻译 (42 groups)
 
-Level split （初中基础/初中提高）, disclosed in the UI. Bands come from the
-full word-levels table at ~/workspace/pathless-reading-data/word-levels.json
-({word: {frq, gaokao, band}}); the repo copy site-assets/word-levels.json is
-compact [rank, gaokao] and has no band, so each entry's band is baked into
-zhongkao-words.json here:
-  basic    = band 1, or absent from the table (foundation/function words)
-             -> 初中基础， about 1,000 words
-  advanced = band 2/3; the 初中提高 range is cumulative (all 1,631 中考
-             entries including the basic layer), not just this subset.
+Level split by school stage （学段口径， user ruling 2026-12-15), disclosed
+in the UI. Bands come from the full word-levels table at
+~/workspace/pathless-reading-data/word-levels.json ({word: {frq, gaokao,
+band}}); the repo copy site-assets/word-levels.json is compact
+[rank, gaokao] and has no band, so each entry's band is baked into
+zhongkao-words.json here (generated item band = the word's band):
+  初中基础 = all 1,627 unique 中考 words (every entry level="basic")
+  初中提高 = 初中基础 + 高中衔接词 (bridge list below)
+  高中     = existing gaokao flag set, unchanged
+
+Bridge （衔接词） rule, reproducible: gaokao-flagged, band 1, not in the 中考
+workbook (316 candidates), minus BRIDGE_EXCLUDED (function/interjection/
+abbreviation/profanity items unsuitable as junior stretch vocabulary), and
+only those already carrying questions in the existing practice corpus are
+included (112). The other ~196 candidates have no corpus questions; they are
+NOT included and no gloss/example is invented for them (coverage reported in
+meta.bridgeCoverage), so the 初中提高 range students actually practise is
+1,627 + 112 = 1,739 words.
 
 `bank:1` marks words with no questions in the existing practice corpus
 (practice.js WORDS + backfill-bank.json + colloc-bank.js keys +
@@ -94,7 +103,7 @@ for day, _seq, word, ipa, pos, gloss, colloc, example, syn_note, *_rest in rows:
         w = w.capitalize()
     wl = word_levels.get(w.lower())
     band = wl["band"] if wl else 1  # absent = foundation/function word
-    level = "advanced" if band > 1 else "basic"
+    level = "basic"  # 学段口径： every 中考 word is in 初中基础 (and 初中提高）
     special = bool("/" in w or re.fullmatch(r"[A-Za-z]\.([A-Za-z]\.)*", w) or w in {"Ms.", "Mr.", "Mrs.", "Dr."})
     entry = {
         "word": w,
@@ -114,6 +123,22 @@ for day, _seq, word, ipa, pos, gloss, colloc, example, syn_note, *_rest in rows:
         entry["bank"] = 1
     words.append(entry)
 
+# --- 高中衔接词 (bridge) for 初中提高； see docstring for the rule ---
+BRIDGE_EXCLUDED = {
+    "a": "function word, already assumed",
+    "oh": "interjection", "yeah": "interjection (colloquial)",
+    "tv": "abbreviation", "per": "function word", "onto": "function word",
+    "hell": "profanity-adjacent", "sex": "not junior stretch vocabulary",
+}
+zk_unique = {w["word"].lower() for w in words}
+bridge_candidates = sorted(
+    w for w, e in word_levels.items()
+    if e["gaokao"] and e["band"] == 1 and w.lower() not in zk_unique
+)
+bridge_screened = [w for w in bridge_candidates if w.lower() not in BRIDGE_EXCLUDED]
+bridge = [w for w in bridge_screened if w.lower() in corpus]
+bridge_no_questions = [w for w in bridge_screened if w.lower() not in corpus]
+
 confusables = [
     {"group": str(g).strip(), "note": (n or "").strip(), "example": (e or "").strip(), "translation": (t or "").strip()}
     for g, n, e, t in conf_rows
@@ -125,9 +150,14 @@ out = {
         "entries": len(words),
         "uniqueWords": len({w["word"].lower() for w in words}),
         "bandSource": "pathless-reading-data/word-levels.json band 1/2/3 (repo compact word-levels.json has no band)",
-        "levelRule": "初中基础 = band 1 + 不在词频表的基础/功能词（约1000词）；初中提高 = 中考全部词汇（含基础层，约1600词，拔高部分为 band 2/3）；高中 = 高考标记集",
+        "levelRule": "学段口径：初中基础 = 中考全部词汇（1627词）；初中提高 = 中考全部 + 高中衔接词（高考标记、band 1、不在中考表、人工筛除功能/感叹/缩写等8词后，仅纳入站内已有题目的112词，共1739词）；高中 = 高考标记集",
+        "bridgeCandidates": len(bridge_candidates),
+        "bridgeExcluded": BRIDGE_EXCLUDED,
+        "bridgeIncluded": len(bridge),
+        "bridgeCoverage": f"{len(bridge)}/{len(bridge_screened)} screened candidates already have corpus questions; {len(bridge_no_questions)} without questions are not included (no invented gloss/example)",
     },
     "words": words,
+    "bridge": bridge,
     "confusables": confusables,
 }
 dest = sa / "zhongkao-words.json"
@@ -143,4 +173,5 @@ print("level(unique):", Counter(w["level"] for w in uniq.values()))
 print("bank words:", sum(1 for w in uniq.values() if w.get("bank")))
 print("special:", [w["word"] for w in words if w.get("special")])
 print("in existing corpus:", sum(1 for k in uniq if k in corpus))
+print(f"bridge: candidates={len(bridge_candidates)} excluded={len(BRIDGE_EXCLUDED)} screened={len(bridge_screened)} included(in corpus)={len(bridge)} no-questions={len(bridge_no_questions)}")
 print("wrote", dest, dest.stat().st_size, "bytes")

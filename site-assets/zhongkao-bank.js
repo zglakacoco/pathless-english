@@ -1,9 +1,12 @@
 // 中考/高考词汇分层 (muse, 2026-12-15; user-approved; Grok QA round 1 fixes applied).
-// Levels by word-levels band (baked into zhongkao-words.json by
-// scripts/build-zhongkao.py, since the compact repo word-levels.json has no
-// band): 初中基础 = band 1 + foundation/function words absent from the table
-// (~996); 初中提高 = all 中考 words cumulatively (~1,627, stretch = band 2/3);
-// 高中 = gaokao flag set. Generated item band = the word's band (absent = 1).
+// Levels by school stage （学段口径， user ruling 2026-12-15; band is baked
+// into zhongkao-words.json by scripts/build-zhongkao.py only for generated
+// item band, since the compact repo word-levels.json has no band):
+// 初中基础 = all 中考 words (1,627 unique); 初中提高 = 初中基础 + 高中衔接词
+// (bridge list in the data: gaokao-flagged band-1 words outside the 中考
+// workbook, manually screened, only the 112 already carrying corpus
+// questions — 1,739 practicable words); 高中 = gaokao flag set, unchanged.
+// Generated item band = the word's band (absent = 1).
 // Data: zhongkao-words.json (built by scripts/build-zhongkao.py from the user's
 // 《初二英语词汇每日复习表》, 1,631 entries / 1,627 unique words) and the existing
 // word-levels.json gaokao flags (3,491 words — more complete than the 高中主题
@@ -133,11 +136,11 @@
       for (const e of zk.words) {
         const k = e.word.toLowerCase();
         sets.zhongkao.add(k);
-        // Ranges are cumulative: 初中提高 covers all 中考 words including the
-        // basic layer; 初中基础 is the band-1/foundation subset only.
+        // 学段口径： 初中基础 = all 中考 words; 初中提高 adds the bridge list.
+        sets.basic.add(k);
         sets.advanced.add(k);
-        if (e.level !== 'advanced') sets.basic.add(k);
       }
+      for (const w of zk.bridge || []) sets.advanced.add(String(w).toLowerCase());
       ready = true;
       return true;
     }).catch(() => { failed = true; return false; }));
@@ -237,7 +240,7 @@
     get ready() { return ready; },
     get failed() { return failed; },
     counts() {
-      return { basic: sets.basic.size, advanced: sets.advanced.size, zhongkao: sets.zhongkao.size, gaokao: sets.gaokao.size };
+      return { basic: sets.basic.size, advanced: sets.advanced.size, bridge: sets.advanced.size - sets.zhongkao.size, zhongkao: sets.zhongkao.size, gaokao: sets.gaokao.size };
     },
   };
 })();
