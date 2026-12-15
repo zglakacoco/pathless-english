@@ -226,7 +226,7 @@ function finish(){stage.classList.remove('reviewing');const d=data();d.runs.unsh
 
 // 学段分层 chips （初中基础/初中提高/高中）: first entry asks for a level, stored
 // per learner like other pathless-manual- keys; chips stay switchable at the top.
-const LEVELS=[['zk-basic','初中基础','中考常用词 · 约1300词'],['zk-advanced','初中提高','中考拔高词 · 约320词'],['gaokao','高中','高考词汇 · 约2200词']];
+const LEVELS=[['zk-basic','初中基础','中考常用词 · 约1000词'],['zk-advanced','初中提高','中考全部词汇 · 约1600词'],['gaokao','高中','高考词汇 · 约2200词']];
 const levelKey=()=>'pathless-manual-'+currentId()+'-level-v1';
 function renderChips(){
   const cur=$('#testMode').value,ready=!!window.PathlessZhongkao?.ready,failed=!!window.PathlessZhongkao?.failed;
@@ -236,7 +236,7 @@ function renderChips(){
 function applyStoredLevel(){
   const saved=read(levelKey(),null);
   if(LEVELS.some(([m])=>m===saved)){$('#testMode').value=saved}
-  else if(!session){stage.innerHTML='<h3>先选你的学段</h3><p class="muted">初中基础是中考常用词，初中提高是中考拔高词，高中是高考词汇。点上方对应卡片选好学段，再点「开始自测」；之后随时可切换。</p>'}
+  else if(!session){stage.innerHTML='<h3>先选你的学段</h3><p class="muted">初中基础是中考常用词（约1000词），初中提高是中考全部词汇（约1600词，含基础层），高中是高考词汇（约2200词）。点上方对应卡片选好学段，再点「开始自测」；之后随时可切换。</p>'}
   renderChips();
 }
 $('#testMode').addEventListener('change',renderChips);

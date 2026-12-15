@@ -6,11 +6,15 @@ Source workbook (user-supplied, 《1600词》整理版):
   sheet 每日词汇详解: Day,当日序号，单词，美式IPA，词性，核心释义，常见搭配，例句，同义词辨析，自测，错词订正，原表行号
   sheet 高频易混词辨析: 易混词组，核心区别，例句，中文翻译 (42 groups)
 
-Level split （初中基础/初中提高）, disclosed in the UI:
-  basic    = COCA rank <= 2500 in site-assets/word-levels.json, or not in the
-             table / rank 0 (function and foundation words)
-  advanced = COCA rank > 2500
-  (rank<=3000 put only ~17% in advanced; 2500 gives roughly 80/20.)
+Level split （初中基础/初中提高）, disclosed in the UI. Bands come from the
+full word-levels table at ~/workspace/pathless-reading-data/word-levels.json
+({word: {frq, gaokao, band}}); the repo copy site-assets/word-levels.json is
+compact [rank, gaokao] and has no band, so each entry's band is baked into
+zhongkao-words.json here:
+  basic    = band 1, or absent from the table (foundation/function words)
+             -> 初中基础， about 1,000 words
+  advanced = band 2/3; the 初中提高 range is cumulative (all 1,631 中考
+             entries including the basic layer), not just this subset.
 
 `bank:1` marks words with no questions in the existing practice corpus
 (practice.js WORDS + backfill-bank.json + colloc-bank.js keys +
@@ -28,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 XLSX = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "workspace/pathless-zhongkao/初二英语词汇每日复习表 (1).xlsx"
-BASIC_RANK_MAX = 2500
+BAND_SOURCE = Path.home() / "workspace/pathless-reading-data/word-levels.json"
 
 import openpyxl  # noqa: E402
 
@@ -36,7 +40,9 @@ wb = openpyxl.load_workbook(XLSX, read_only=True)
 rows = [r for r in list(wb["每日词汇详解"].iter_rows(values_only=True))[2:] if r[2]]
 conf_rows = [r for r in list(wb["高频易混词辨析"].iter_rows(values_only=True))[2:] if r[0]]
 
-word_levels = json.loads((ROOT / "site-assets/word-levels.json").read_text())
+if not BAND_SOURCE.exists():
+    sys.exit(f"band source missing: {BAND_SOURCE} (full word-levels table with band 1/2/3)")
+word_levels = json.loads(BAND_SOURCE.read_text())
 
 # --- existing practice corpus word set (approximation of practice.js corpus) ---
 sa = ROOT / "site-assets"
@@ -49,25 +55,46 @@ corpus |= {w.lower() for w in re.findall(r'"([a-z][a-z \-\']*)":\[', (sa / "coll
 corpus |= {w.lower() for w in re.findall(r"\[\s*'([a-z][a-z \-\']*)'\s*,\s*\d", (sa / "skill-bank.js").read_text())}
 corpus |= {w.lower() for w in re.findall(r"\[\s*'([a-z][a-z \-\']*)'\s*,\s*'", (sa / "reading-cases.js").read_text())}
 
-POS_PREFIX = re.compile(
-    r"^\s*(n|v|adj|adv|prep|pron|conj|num|int|art|det|modal\s*v|aux\s*v|a)"
-    r"(\s*[.&；;]\s*(n|v|adj|adv|prep|pron|conj|num|int|art|det))*\s*\.\s*",
+# Workbook glosses carry POS markers in many spellings, at the start and
+# mid-gloss: "&v. 野餐", "n 小甜饼", "游泳，游；v. 游泳", "vt.& n. 提供",
+# "modal.v. 可以", "a 无聊的", "＆v. 调查" (fullwidth &). Strip every marker
+# that sits at the start or after ；;，,、 and is followed by Chinese text, a
+# bracket, or another marker. Legit Latin inside a gloss (bad/ill的最高级，
+# 复ones, X射线， T恤衫） is untouched because those words are not POS tokens.
+_POS = r"(?:modal\.?\s*v|aux|vt|vi|adj|adv|prep|pron|conj|num|int|art|det|abbr|link|n|v|a)"
+POS_MARKER = re.compile(
+    r"(^|[；;，,、])\s*[&＆]?\s*" + _POS + r"(?:\.?\s*[&＆]?\s*" + _POS + r")*\.?\s*"
+    r"[&＆]?\s*(?=[\u4e00-\u9fff（(…]|[A-Z][\u4e00-\u9fff]|$)",
     re.I,
 )
+# A lone leading & left behind by a stripped first marker ("& 无论什么").
+LEADING_AMP = re.compile(r"^\s*[&＆]\s*(?=[\u4e00-\u9fff])")
 
 
 def clean_gloss(gloss: str) -> str:
     g = (gloss or "").strip()
-    g2 = POS_PREFIX.sub("", g, count=1).strip()
-    return g2 or g
+    for _ in range(6):
+        g2 = LEADING_AMP.sub("", POS_MARKER.sub(r"\1", g)).strip()
+        if g2 == g:
+            break
+        g = g2
+    g = g.strip(" ；;")
+    return g or (gloss or "").strip()
 
 
 words = []
 for day, _seq, word, ipa, pos, gloss, colloc, example, syn_note, *_rest in rows:
     w = str(word).strip()
+    # Workbook has "january" lowercase; months/weekdays are proper nouns and
+    # fill-in answers must keep capitalisation (April, not april).
+    if w.lower() in {"january","february","march","april","may","june","july",
+                     "august","september","october","november","december",
+                     "monday","tuesday","wednesday","thursday","friday",
+                     "saturday","sunday"} and "modal" not in str(pos).lower() and "aux" not in str(pos).lower():
+        w = w.capitalize()
     wl = word_levels.get(w.lower())
-    rank = wl[0] if wl else 0
-    level = "advanced" if rank and rank > BASIC_RANK_MAX else "basic"
+    band = wl["band"] if wl else 1  # absent = foundation/function word
+    level = "advanced" if band > 1 else "basic"
     special = bool("/" in w or re.fullmatch(r"[A-Za-z]\.([A-Za-z]\.)*", w) or w in {"Ms.", "Mr.", "Mrs.", "Dr."})
     entry = {
         "word": w,
@@ -78,6 +105,7 @@ for day, _seq, word, ipa, pos, gloss, colloc, example, syn_note, *_rest in rows:
         "example": (example or "").strip(),
         "synonymNote": "" if (syn_note or "").strip() in ("", "—", "-") else str(syn_note).strip(),
         "day": day,
+        "band": band,
         "level": level,
     }
     if special:
@@ -96,8 +124,8 @@ out = {
         "source": "用户提供的《初二英语词汇每日复习表》（源自《1600词》整理版）",
         "entries": len(words),
         "uniqueWords": len({w["word"].lower() for w in words}),
-        "basicRankMax": BASIC_RANK_MAX,
-        "levelRule": f"初中基础 = COCA 词频 rank ≤ {BASIC_RANK_MAX} 或不在词频表中的功能/基础词；初中提高 = rank > {BASIC_RANK_MAX} 的中考词",
+        "bandSource": "pathless-reading-data/word-levels.json band 1/2/3 (repo compact word-levels.json has no band)",
+        "levelRule": "初中基础 = band 1 + 不在词频表的基础/功能词（约1000词）；初中提高 = 中考全部词汇（含基础层，约1600词，拔高部分为 band 2/3）；高中 = 高考标记集",
     },
     "words": words,
     "confusables": confusables,
