@@ -58,20 +58,44 @@
   // text/part) or carries a marked class the answer lacks (bed/cinema,
   // energy/bread, finger/daughter) too often fits the blank as a second
   // defensible answer, so fill-in distractors must be classless. Proper
-  // nouns are exempt: preposition/context disambiguates Monday/March/China.
+  // nouns get no fill-in at all (Grok QA round 2): April/China/London-type
+  // blanks admit any same-class proper noun (place/time interchangeable),
+  // which no distractor rule can fix; they keep gloss/context/spelling/
+  // dictation items. Round 2 also closed class-coverage leaks found by Grok:
+  // carrot 胡萝卜 (food chars missed 萝卜), student 学生 (person chars missed
+  // 生), animal 动物 (hypernym gloss, no animal char), meet 见面 (verbs had
+  // no classes at all, so phone/meet both fit "I'll ___ you").
   const CLASSES = [
-    '人者员师友亲父母姐妹兄弟奶爷叔姨孩童客警医护农匠官孙儿女夫妻',
-    '院场馆店校房室园站港桥路街城村镇县省国洲岛山河湖海洋林森田厨厅堂厕浴卧床地池',
-    '食饭菜果肉饼糖茶酒蛋米面汤盐油醋酱瓜豆薯桃梨蕉橙柠莓咖啡巧克煮烤炒蒸餐勺筷碗盘杯瓶盒袋',
-    '猫狗鸟鱼马牛羊猪鸡鸭熊虎狮象蛇兔鼠猴鹿狼狐蛙蝶蜂蚁虫龙鲸鲨鹅驴骆驼',
+    '人者员师友亲父母姐妹兄弟奶爷叔姨孩童客警医护农匠官孙儿女夫妻生家伙伴邻婴士王雄民兵队卫学',
+    '院场馆店校房室园站港桥路街城村镇县省国洲岛山河湖海洋林森田厨厅堂厕浴卧床地池门墙窗桌椅柜司',
+    '食饭菜果肉饼糖茶酒蛋米面汤盐油醋酱瓜豆薯桃梨蕉橙柠檬莓咖啡巧克煮烤炒蒸餐勺筷碗盘杯瓶盒袋萝卜葱姜蒜椒茄菇柿葡饺堡萨饮喝吃',
+    '猫狗鸟鱼马牛羊猪鸡鸭熊虎狮象蛇兔鼠猴鹿狼狐蛙蝶蜂蚁虫龙鲸鲨鹅驴骆驼兽禽畜宠尾角翅爪鳞毛羽',
     '手脚头眼耳鼻口嘴心腿臂指脸发牙舌颈肩背胸腹腰膝骨血皮肤脑肝肺胃肠喉眉唇颊额腕肘踝趾掌拳治医疗药病痛伤',
-    '年月日时分秒周星期季春夏秋冬晨午晚夜昨今明期代纪刻',
+    '年月日时分秒周星期季春夏秋冬晨午晚夜昨今明期代纪刻雨雪风云雷电雾冰霜火热光冷暖湿干晴阴',
     '文书报刊章节句词字题卷页信邮话语言音歌曲影戏剧画图照相部广告写读说听讲谈聊唱',
     '进待', // progress/treat-type abstract distractors that fit many frames
+    // Verb frames: a classless verb distractor (meet/help/visit) fits most
+    // "I'll ___ you"-type blanks, so communication/social/motion/transfer/
+    // cognition verbs are classed and never distract in fill-ins.
+    '见遇访拜陪等迎喊叫告诉问答',
+    '去来走跑飞游爬跳进出回过到离',
+    '给拿带寄借还买卖付收送取放',
+    '想知道记忘懂理解相信希望爱喜欢恨怕担心感觉认为决定选择',
+    '衣裤鞋帽裙袜车船票钱币价球屏幕键机府验',
+    // Generic verbs that fit many frames (change/study/remain/knock/help…),
+    // found as second answers in the round-2 equidistant audit.
+    '变改换保仍研敲打击逗留许准帮参',
   ];
+  // Hypernym glosses （动物/食物/东西/地方…) fit almost any blank whose answer
+  // is a hyponym, yet carry no class character; exclude by substring.
+  const HYPERNYMS = ['动物', '生物', '昆虫', '宠物', '家畜', '野兽', '鸟类', '鱼类',
+    '食物', '水果', '蔬菜', '饮料', '零食', '东西', '物品', '事情', '地方', '场所',
+    '工具', '机器', '职业', '学科', '语言', '颜色', '天气', '季节', '月份', '身体',
+    '交通工具', '建筑', '家具', '衣服', '服装', '乐器', '节日', '国家', '城市'];
   const classSet = gloss => {
     const g = String(gloss || ''), out = new Set();
     CLASSES.forEach((chars, i) => { for (const ch of chars) if (g.includes(ch)) { out.add(i); break; } });
+    if (HYPERNYMS.some(h => g.includes(h))) out.add(CLASSES.length);
     return out;
   };
   // Candidate inflected forms of the headword, for finding it in the example.
@@ -157,7 +181,7 @@
           // proper noun (April) is not given away by being the only capital.
           if (strict && col === 'word' && /^[A-Z]/.test(v) !== /^[A-Z]/.test(entry.word)) continue;
           if (clash && glossClash(entry.gloss, x.gloss, strict && col === 'word')) continue;
-          if (strict && col === 'word' && !/^[A-Z]/.test(entry.word) && classSet(x.gloss).size) continue;
+          if (strict && col === 'word' && classSet(x.gloss).size) continue;
           // A distractor named in either word's synonym/confusable note is a
           // near-synonym and may fit the blank.
           if (strict && col === 'word' && ((entry.synonymNote || '').toLowerCase().includes(x.word.toLowerCase()) || (x.synonymNote || '').toLowerCase().includes(entry.word.toLowerCase()))) continue;
@@ -189,9 +213,10 @@
         // Fill-in only for nouns/verbs (adjective/adverb blanks almost always
         // admit a second defensible answer), only when the sentence uses the
         // base form so same-POS distractors are grammatically parallel, and
-        // with strictly same-POS distractors whose gloss does not clash.
-        // The answer keeps its original capitalisation (April, not april).
-        if (hit.form.toLowerCase() === w.toLowerCase() && ['n', 'v'].includes(posGroup(e.pos))) {
+        // with strictly same-POS, classless distractors whose gloss does not
+        // clash. Proper nouns (capitalised headwords: April/China/London)
+        // never get a fill-in — any same-class proper noun fits the blank.
+        if (hit.form.toLowerCase() === w.toLowerCase() && !/^[A-Z]/.test(w) && ['n', 'v'].includes(posGroup(e.pos))) {
           const wordOpts = distractors(e, 'word', true, true);
           if (wordOpts.length === 3 && !wordOpts.some(v => v.toLowerCase() === w.toLowerCase())) {
             const blank = e.example.slice(0, hit.index) + '___' + e.example.slice(hit.index + hit.form.length);
