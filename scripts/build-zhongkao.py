@@ -184,6 +184,15 @@ BRIDGE_FILL_EXCLUDE = {
     "supply", "theory", "threaten", "tradition", "version", "violence",
 }
 
+# Manual sense overrides (Grok QA #131661): the lexicon's first teaching
+# sense is not always the common one students should learn first.
+# staff: lexicon teaches 五线谱 (music staff); common sense is employees.
+# gain: example is a noun use, so pos must be n. (spelling hint follows).
+BRIDGE_OVERRIDES = {
+    "staff": {"gloss": "全体员工；员工", "example": "The school staff are friendly."},
+    "gain": {"pos": "n."},
+}
+
 
 def bridge_entry(word):
     e = lexicon.get(word.lower())
@@ -225,6 +234,7 @@ def bridge_entry(word):
     }
     if word.lower() not in BRIDGE_FILL_EXCLUDE:
         entry["fillOk"] = 1
+    entry.update(BRIDGE_OVERRIDES.get(word.lower(), {}))
     return entry, ""
 
 
