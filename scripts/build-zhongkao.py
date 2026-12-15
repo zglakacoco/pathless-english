@@ -165,7 +165,15 @@ _POS_NORM = {"n": "n.", "noun": "n.", "v": "v.", "verb": "v.", "a": "adj.",
              "adverb": "adv."}
 
 
-# Bridge fill-ins were audited item by item (all 165 generated, 2026-12-16):
+# Bridge fill-ins were audited item by item (all 165 generated, 2026-12-16;
+# full re-audit after Grok #131694 flagged gain — "produced a small ___"
+# also admits advantage — found 20 more clear second answers the first
+# audit missed: category/industry, chairman/justice, conduct/ignore,
+# conference/palace, crowd/unit, detail/lock, element/chemical mess,
+# establish/support, goal/need, hire/contact, ignore/repeat,
+# involve/discuss+win, measure/safety project, pattern/floral shape,
+# rate/include, reform/educational space, suffer/shake, survive/examine,
+# target/circular border, weapon/historical tree):
 # lexicon examples are more generic than workbook examples, so abstract-noun
 # blanks admit second answers the class rules cannot see (supply/measure,
 # violence/freedom, attack/crime, audience/professor, shoot/destroy...).
@@ -175,13 +183,17 @@ _POS_NORM = {"n": "n.", "noun": "n.", "v": "v.", "verb": "v.", "a": "adj.",
 BRIDGE_FILL_EXCLUDE = {
     "affair", "affect", "amount", "announce", "approach", "attack",
     "attitude", "audience", "author", "battle", "belief", "budget",
-    "comment", "concern", "conflict", "contract", "deliver", "editor",
-    "equipment", "exist", "expert", "facility", "failure", "figure",
-    "function", "gather", "institution", "item", "justice", "limit",
-    "loss", "observe", "opportunity", "policy", "prevent", "principle",
-    "property", "prove", "range", "relate", "remove", "replace", "score",
-    "section", "series", "shoot", "source", "stage", "stare", "style",
-    "supply", "theory", "threaten", "tradition", "version", "violence",
+    "category", "chairman", "comment", "concern", "conduct", "conference",
+    "conflict", "contract", "crowd", "deliver", "detail", "editor",
+    "element", "equipment", "establish", "exist", "expert", "facility",
+    "failure", "figure", "function", "gain", "gather", "goal",
+    "hire", "ignore", "institution", "involve", "item", "justice",
+    "limit", "loss", "measure", "observe", "opportunity", "pattern",
+    "policy", "prevent", "principle", "property", "prove", "range",
+    "rate", "reform", "relate", "remove", "replace", "score",
+    "section", "series", "shoot", "source", "stage", "stare",
+    "style", "suffer", "supply", "survive", "target", "theory",
+    "threaten", "tradition", "version", "violence", "weapon",
 }
 
 # Manual sense overrides (Grok QA #131661): the lexicon's first teaching
