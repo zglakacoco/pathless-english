@@ -138,3 +138,44 @@
   @keyframes pkDrawer{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.pk-pop{animation:none}}
+
+/* ---- paged lesson + answer feedback bar (2026-12-16, Claude spec #132649) ---- */
+#econ-pack.pk-paged{padding-bottom:104px}
+body.pk-fb-open #econ-pack{padding-bottom:42vh}
+.pk-dots{display:flex;gap:5px;align-items:center;margin:10px 0 2px;flex-wrap:wrap}
+.pk-dot{width:8px;height:8px;border-radius:99px;background:#cfe0dc;transition:background .2s,transform .2s}
+.pk-dot.done{background:var(--teal)}
+.pk-dot.now{background:var(--amber,#e8a13a);transform:scale(1.45)}
+.pk-step{max-width:760px}
+.pk-step.active{animation:pkStepIn .32s ease both}
+@keyframes pkStepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.pk-step .pk-page{margin-top:10px}
+.pk-pagenav{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(20,41,61,.10)}
+.pk-pagenav .btn{min-height:46px;padding:10px 22px;font-weight:800}
+.pk-pagenav .btn:disabled{opacity:.45;cursor:default}
+.pk-pagenav-label{flex:1;text-align:center;color:var(--muted);font-size:13.5px;font-weight:700}
+.pk-feedback{position:fixed;left:0;right:0;bottom:0;z-index:70;box-sizing:border-box;max-height:46vh;overflow:auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-top:2px solid var(--teal);background:#e9f7f0;box-shadow:0 -12px 32px rgba(20,41,61,.18);animation:pkFeedbackIn .28s ease both}
+.pk-feedback.wrong{background:#fff1e9;border-top-color:#d97b4f}
+@keyframes pkFeedbackIn{from{transform:translateY(100%)}to{transform:none}}
+.pk-feedback-head{display:flex;align-items:center;gap:9px;font-size:18px;color:var(--navy)}
+.pk-feedback-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--teal);color:#fff;font-weight:900;flex:none}
+.pk-feedback.wrong .pk-feedback-icon{background:#d97b4f}
+.pk-feedback-why{margin-top:8px;line-height:1.65;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pk-feedback-why.open{-webkit-line-clamp:unset;overflow:visible}
+.pk-feedback-more{border:0;background:none;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;padding:6px 0 0}
+.pk-feedback-continue{display:block;width:100%;margin-top:12px;min-height:48px;font-size:16px;font-weight:800}
+#econ-pack fieldset .opt.pk-opt-correct{border-color:var(--teal);font-weight:700}
+.pk-opt-pop{animation:pkOptPop .3s ease both}
+@keyframes pkOptPop{0%{transform:scale(1)}45%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pk-opt-shake{animation:pkOptShake .28s ease both}
+@keyframes pkOptShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+@media(max-width:700px){
+  /* keep NEXT clear of the fixed 访客·切换账号 button (bottom-right, z 10000) */
+  .pk-pagenav{padding-right:122px}
+  .pk-feedback{max-height:34vh}
+  .pk-pagenav .btn{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pk-step.active,.pk-feedback,.pk-opt-pop,.pk-opt-shake{animation:none}
+  .pk-dot{transition:none}
+}

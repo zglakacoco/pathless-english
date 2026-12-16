@@ -1,7 +1,8 @@
 // IGCSE 经济学课包 + Wondering 整合一期 (2026-12-12):
 // - 36 lessons of rewritten Wondering-style content (pack-content.json: hook + paged
-//   blocks, pure English incl. titles) rendered as long scroll with in-page concept
-//   checkpoints; keyTerms/conceptChecks/vocabPractice stay in pack-lessons.json.
+//   blocks, pure English incl. titles) rendered paged, one idea per step
+//   (2026-12-16, Claude spec; expanded long-scroll kept for teachers/review);
+//   keyTerms/conceptChecks/vocabPractice stay in pack-lessons.json.
 // - Tap-any-word card: Chinese gloss + one-line English definition + pronounce +
 //   [完整词条] [Explain: 130 pre-generated term cards, pack-explains.json]
 //   [还不熟，加入复习]. Graceful degradation when a word has no entry.
@@ -9,7 +10,8 @@
 //   ledger; mixed 今日复习 queue (review-queue.js pure logic, PathlessMastery stays
 //   the scheduling source of truth). XP awarded silently (no XP/streak UI yet).
 // Storage keys (all pathless-manual-<learner>-*, sync + account isolation as before):
-//   -pack-v1 progress, -capture-v1 archive, -concept-v1 ledger, -xp-v1.
+//   -pack-v1 progress, -capture-v1 archive, -concept-v1 ledger, -xp-v1,
+//   -pack-page-v1 paged-lesson step/answers.
 (()=>{
 'use strict';
 if(window.PathlessEntry!=='student')return;
@@ -93,6 +95,75 @@ function speak(text){
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u);
   return true;
+}
+
+
+// ---------- answer feedback bar (Claude spec, Huddo #132649) ----------
+// Bottom sheet: verdict colour + icon, one-line judgement, explanation
+// (clamped to 3 lines with an expand toggle), full-width continue button.
+// It reserves page padding while open and scrolls the question up so the
+// options are never covered; mobile height caps at 1/3 of the screen.
+let fbBar=null,fbContinueFn=null;
+function ensureFeedbackBar(){
+  if(fbBar)return fbBar;
+  fbBar=document.createElement('div');fbBar.className='pk-feedback';fbBar.hidden=true;
+  fbBar.setAttribute('role','status');fbBar.setAttribute('aria-live','polite');
+  document.body.append(fbBar);
+  document.addEventListener('keydown',e=>{
+    if(!fbBar||fbBar.hidden||e.key!=='Enter')return;
+    const t=e.target;
+    if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+    if(t&&t.classList?.contains('pk-feedback-continue'))return; // native click
+    e.preventDefault();fbContinueFn?.();
+  });
+  return fbBar;
+}
+function hideFeedback(){
+  if(fbBar)fbBar.hidden=true;
+  fbContinueFn=null;
+  document.body.classList.remove('pk-fb-open');
+}
+function showFeedback({right,why,anchor,continueLabel='继续',onContinue}){
+  const bar=ensureFeedbackBar();
+  bar.className='pk-feedback '+(right?'right':'wrong');
+  bar.replaceChildren();
+  const head=el(bar,'div','','pk-feedback-head');
+  el(head,'span',right?'✓':'✕','pk-feedback-icon');
+  el(head,'b',right?'答对了':'再想想');
+  if(why){
+    const whyEl=el(bar,'div',why,'pk-feedback-why');
+    requestAnimationFrame(()=>{
+      if(whyEl.scrollHeight>whyEl.clientHeight+2){
+        const more=el(bar,'button','展开解析','pk-feedback-more');more.type='button';
+        more.onclick=()=>{
+          const open=whyEl.classList.toggle('open');
+          more.textContent=open?'收起解析':'展开解析';
+        };
+        bar.insertBefore(more,bar.querySelector('.pk-feedback-continue'));
+      }
+    });
+  }
+  const btn=el(bar,'button',continueLabel,'btn pk-feedback-continue');btn.type='button';
+  fbContinueFn=()=>{hideFeedback();onContinue?.()};
+  btn.onclick=()=>fbContinueFn?.();
+  bar.hidden=false;
+  document.body.classList.add('pk-fb-open');
+  // push the question up if the bar would cover the options
+  requestAnimationFrame(()=>{
+    if(!anchor?.getBoundingClientRect)return;
+    const overlap=anchor.getBoundingClientRect().bottom-bar.getBoundingClientRect().top;
+    if(overlap>0)window.scrollBy?.({top:overlap+12,behavior:'smooth'});
+  });
+}
+// Settle a set of option buttons: correct highlighted, chosen pops when
+// right and shakes (<=300ms) when wrong. Reduced-motion handled in CSS.
+function markOptions(btns,correctText,chosen,right){
+  btns.forEach(x=>{
+    x.disabled=true;
+    x.style.background=x.textContent===correctText?'#cdf1dd':x===chosen?'#ffe0d6':'white';
+    if(x.textContent===correctText)x.classList.add('pk-opt-correct');
+  });
+  if(chosen)chosen.classList.add(right?'pk-opt-pop':'pk-opt-shake');
 }
 
 // ---------- pack data ----------
@@ -191,7 +262,7 @@ function dueCounts(){
 }
 function renderBrowse(){
   const d=packData,prog=progress();
-  hideWordCard();
+  hideWordCard();hideFeedback();page.classList.remove('pk-paged');
   page.replaceChildren();
   const hero=el(page,'div','','pk-hero');
   el(hero,'div','IGCSE ECONOMICS · 学科课包','eyebrow');
@@ -225,7 +296,9 @@ function renderBrowse(){
       const mid=el(row,'span');
       el(mid,'b',l.titleEn);
       el(mid,'small',l.chapterRef);
-      el(row,'span',st?.done?'✓ 已完成 · 概念题 '+st.conceptRight+'/'+st.conceptTotal:'未开始','pk-status'+(st?.done?' done':''));
+      const savedStep=pageStateAll()[id];
+      const inProgress=!st?.done&&savedStep&&(savedStep.step>0||Object.keys(savedStep.answers||{}).length);
+      el(row,'span',st?.done?'✓ 已完成 · 概念题 '+st.conceptRight+'/'+st.conceptTotal:inProgress?'进行中 · 第 '+((savedStep.step||0)+1)+'/'+countSteps(l)+' 页':'未开始','pk-status'+(st?.done?' done':''));
       row.onclick=()=>{sfx.tap();renderLesson(l)};
     }
   }
@@ -254,103 +327,255 @@ function appendTokens(div,text,lesson){
   if(last<text.length)div.append(document.createTextNode(text.slice(last)));
 }
 
-// ---------- lesson view ----------
-function renderLesson(lesson){
-  hideWordCard();
+// ---------- lesson view: paged (default) + expanded (long scroll) ----------
+// Paged mode (Claude spec, Huddo #132649): one idea per step, progress dots on
+// top, fixed BACK/NEXT at the bottom, a step with a concept check cannot be
+// left via NEXT until the check is answered (challenges may be skipped).
+// Tail sequence: key terms -> vocab practice -> challenge steps -> summary.
+// Completion still needs only the 4 in-lesson checks. Expanded mode is the
+// old long-scroll view for teachers/review; both share answers + page state.
+// Per-learner state: pathless-manual-<learner>-pack-page-v1
+//   {lessonId:{step,answers:{qid:right},skipped:[qid],finished,at}}
+// Resume: an unfinished lesson reopens at the saved step with answered checks
+// restored. A finished lesson (reached the summary step) reopens fresh at
+// step 0 for a redo; 重做本课 on the summary does the same on demand.
+const pageStateAll=()=>readJson(key('pack-page-v1'),{});
+function saveLessonState(lesson,state){
+  const all=pageStateAll();
+  all[lesson.id]={step:state.step||0,answers:state.answers||{},skipped:[...(state.skipped||[])],finished:!!state.finished,at:Date.now()};
+  writeJson(key('pack-page-v1'),all);
+}
+function resetLesson(lesson){const all=pageStateAll();delete all[lesson.id];writeJson(key('pack-page-v1'),all);renderLesson(lesson,'paged')}
+// Step count mirrors buildSteps below (browse "进行中 · 第 x/y 页" label).
+function countSteps(lesson){
+  const content=contentData?.[lesson.id];
+  const checks=lesson.conceptChecks||[];
+  let n=1; // intro
+  if(content?.pages?.length){
+    for(const pg of content.pages){
+      n+=1;
+      const placed=pg.check==null?[]:(Array.isArray(pg.check)?pg.check:[pg.check]);
+      n+=Math.max(0,placed.length-1); // extra checks get their own step
+    }
+  }else{
+    n+=1+checks.filter(c=>c.position!=='end-of-lesson').length;
+  }
+  if(lesson.keyTerms?.length||lesson.crossLinks?.length)n+=1;
+  n+=1; // vocab practice
+  n+=checks.filter(c=>c.position==='end-of-lesson').length;
+  n+=1; // summary
+  return n;
+}
+function renderLesson(lesson,mode='paged'){
+  hideWordCard();hideFeedback();
   page.replaceChildren();
   const content=contentData?.[lesson.id];
   // capture: key terms join this lesson's word cards even if never tapped
   for(const t of lesson.keyTerms||[])capture(lesson.id,lessonLabel(lesson),t.term,4);
-  const bar=el(page,'div','','pk-topbar');
-  const back=el(bar,'button','← 返回课包目录','btn secondary');back.type='button';back.onclick=renderBrowse;
-  el(bar,'span','','spacer');
-  soundToggle(bar);
-  const toSubjects=el(bar,'button','学科能力','btn secondary');toSubjects.type='button';toSubjects.onclick=()=>{if(window.go)window.go('subjects')};
-  const head=el(page,'div','','pk-head');
-  el(head,'div',lesson.chapterRef,'pk-ref');
-  el(head,'h2',lesson.titleEn);
-  el(head,'span','分级 '+lesson.band,'pk-band');
-  if(content?.hook){
-    const hook=el(page,'div','','pk-hook');
-    el(hook,'div','🎯 THINK FIRST','pk-hook-label');
-    const hp=el(hook,'p');appendInline(hp,content.hook,lesson);
-  }
-  el(page,'p','点任意单词看小卡；黄色标出的是本课术语，点开有 Explain 讲解。','pk-hint');
-  // 6 concept checks per lesson (2026-12-15 upgrade): 4 in-lesson checkpoints
-  // placed by pack-content page.check + 2 skippable end-of-lesson challenges.
-  // Completion needs only the in-lesson four; challenges are optional and
-  // update the stored score whenever they are answered.
   const checks=lesson.conceptChecks||[];
-  const checkState={answered:0,right:0,inAnswered:0,inTotal:checks.filter(c=>c.position!=='end-of-lesson').length,completed:false};
-  // Created detached and appended at the very end of the lesson (after vocab
-  // practice + cross-links) so the completion banner / word cards land there,
-  // not under the hook. Concept-check closures fill it on completion.
+  const saved=pageStateAll()[lesson.id]||{};
+  const alreadyDone=!!progress().lessons?.[lesson.id]?.done;
+  const fresh=alreadyDone&&saved.finished;
+  const answers=fresh?{}:{...(saved.answers||{})};
+  const skipped=new Set(fresh?[]:(saved.skipped||[]));
+  const checkState={
+    answers,skipped,step:0,finished:false,completed:false,
+    answered:0,right:0,inAnswered:0,
+    inTotal:checks.filter(c=>c.position!=='end-of-lesson').length
+  };
+  for(const c of checks){
+    if(c.id in answers){checkState.answered++;if(answers[c.id])checkState.right++;if(c.position!=='end-of-lesson')checkState.inAnswered++}
+  }
+  if(fresh)saveLessonState(lesson,checkState);
   const summaryHost=document.createElement('div');summaryHost.className='pk-summary';
-  if(content?.pages?.length){
-    content.pages.forEach((pg,pi)=>{
-      const sec=el(page,'section','','pk-page');
-      sec.style.animationDelay=(pi*60)+'ms';
-      if(pg.heading)el(sec,'h3',pg.heading,'pk-page-heading');
-      for(const block of pg.blocks||[])renderBlock(sec,block,lesson);
-      // page.check is an index into conceptChecks, or an array when two
-      // in-lesson checkpoints share the last page.
-      const placed=pg.check==null?[]:(Array.isArray(pg.check)?pg.check:[pg.check]);
-      for(const ci of placed)if(checks[ci])renderConceptCheck(sec,lesson,ci,checkState,summaryHost);
-    });
-  }else{
-    // fallback: pre-rewrite plain text (should not happen with shipped data)
-    const card=el(page,'div','','pk-card');
-    for(const p of String(lesson.text||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean)){
-      const div=el(card,'div','','pk-para');appendInline(div,p,lesson);
+  const completeOpts={scroll:mode!=='paged',onRedo:()=>resetLesson(lesson)};
+  const onAnswer=()=>{saveLessonState(lesson,checkState);maybeCompleteLesson(lesson,checkState,summaryHost,completeOpts)};
+  // top bar
+  const bar=el(page,'div','','pk-topbar');
+  const back=el(bar,'button','← 返回课包目录','btn secondary');back.type='button';back.onclick=()=>{hideFeedback();renderBrowse()};
+  el(bar,'span','','spacer');
+  const modeBtn=el(bar,'button',mode==='paged'?'整课展开':'分页阅读','btn secondary');modeBtn.type='button';
+  modeBtn.title=mode==='paged'?'老师/复习用：整课长滚动展开':'回到一页一步的分页阅读';
+  modeBtn.onclick=()=>renderLesson(lesson,mode==='paged'?'expanded':'paged');
+  soundToggle(bar);
+  const toSubjects=el(bar,'button','学科能力','btn secondary');toSubjects.type='button';toSubjects.onclick=()=>{hideFeedback();if(window.go)window.go('subjects')};
+
+  // ---- section builders shared by both modes ----
+  const buildIntro=host=>{
+    const head=el(host,'div','','pk-head');
+    el(head,'div',lesson.chapterRef,'pk-ref');
+    el(head,'h2',lesson.titleEn);
+    el(head,'span','分级 '+lesson.band,'pk-band');
+    if(content?.hook){
+      const hook=el(host,'div','','pk-hook');
+      el(hook,'div','🎯 THINK FIRST','pk-hook-label');
+      const hp=el(hook,'p');appendInline(hp,content.hook,lesson);
     }
-    el(page,'h3','概念检查 · Concept checks','pk-sec-title');
-    checks.forEach((c,i)=>{if(c.position!=='end-of-lesson')renderConceptCheck(page,lesson,i,checkState,summaryHost)});
-  }
-  // key-term cards
-  if(lesson.keyTerms?.length){
-    el(page,'h3','本课术语 · Key terms','pk-sec-title');
-    const grid=el(page,'div','','pk-terms');
-    for(const t of lesson.keyTerms){
-      const c=el(grid,'article','','pk-term');c.dataset.term=String(t.term||'').toLowerCase();
-      el(c,'b',t.term);
-      if(t.glossCn)el(c,'div',t.glossCn,'pk-gloss');
-      el(c,'p',t.defEn||'');
-      const row=el(c,'div','','pk-term-actions');
-      if(explainByTerm.has(String(t.term).toLowerCase())){
-        const b=el(row,'button','Explain 讲解','btn secondary pk-open');b.type='button';
-        b.onclick=()=>openTermCard(t.term,lesson,b,true);
+    el(host,'p','点任意单词看小卡；黄色标出的是本课术语，点开有 Explain 讲解。','pk-hint');
+  };
+  const buildTerms=host=>{
+    if(lesson.keyTerms?.length){
+      el(host,'h3','本课术语 · Key terms','pk-sec-title');
+      const grid=el(host,'div','','pk-terms');
+      for(const t of lesson.keyTerms){
+        const c=el(grid,'article','','pk-term');c.dataset.term=String(t.term||'').toLowerCase();
+        el(c,'b',t.term);
+        if(t.glossCn)el(c,'div',t.glossCn,'pk-gloss');
+        el(c,'p',t.defEn||'');
+        const row=el(c,'div','','pk-term-actions');
+        if(explainByTerm.has(String(t.term).toLowerCase())){
+          const b=el(row,'button','Explain 讲解','btn secondary pk-open');b.type='button';
+          b.onclick=()=>openTermCard(t.term,lesson,b,true);
+        }
+        if(!/\s/.test(String(t.term||'').trim())){
+          const b=el(row,'button','打开完整词条','btn secondary pk-open');b.type='button';
+          b.onclick=()=>{mrec(lemma(t.term),'lookup');capture(lesson.id,lessonLabel(lesson),t.term,1);openLex(String(t.term).toLowerCase())};
+        }
       }
-      if(!/\s/.test(String(t.term||'').trim())){
-        const b=el(row,'button','打开完整词条','btn secondary pk-open');b.type='button';
-        b.onclick=()=>{mrec(lemma(t.term),'lookup');capture(lesson.id,lessonLabel(lesson),t.term,1);openLex(String(t.term).toLowerCase())};
+    }
+    if(lesson.crossLinks?.length){
+      el(host,'h3','跨课回指 · 本课复现的前课术语','pk-sec-title');
+      const chips=el(host,'div','','pk-chips');
+      for(const x of lesson.crossLinks){
+        const b=el(chips,'button','','pk-chip');b.type='button';
+        b.innerHTML='<b>'+esc(x.term)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'');
+        b.onclick=()=>{const target=byId.get(x.fromLesson);if(target)renderLesson(target,mode)};
       }
     }
-  }
-  // vocab practice
-  el(page,'h3','词汇练习 · Vocab practice','pk-sec-title');
-  const prac=el(page,'div');el(prac,'p','正在准备练习…','pk-loading');
-  buildPractice(prac,lesson);
-  // cross-links
-  if(lesson.crossLinks?.length){
-    el(page,'h3','跨课回指 · 本课复现的前课术语','pk-sec-title');
-    const chips=el(page,'div','','pk-chips');
-    for(const x of lesson.crossLinks){
-      const b=el(chips,'button','','pk-chip');b.type='button';
-      b.innerHTML='<b>'+esc(x.term)+'</b>'+(x.note?'<small>'+esc(x.note)+'</small>':'');
-      b.onclick=()=>{const target=byId.get(x.fromLesson);if(target)renderLesson(target)};
-    }
-  }
-  // end-of-lesson challenge (skippable), before the completion summary /
-  // 本课生词卡 so it is the last thing asked, not buried after the banner
+  };
+  const buildVocab=host=>{
+    el(host,'h3','词汇练习 · Vocab practice','pk-sec-title');
+    const prac=el(host,'div');el(prac,'p','正在准备练习…','pk-loading');
+    buildPractice(prac,lesson);
+  };
   const challengeIdx=checks.map((c,i)=>c.position==='end-of-lesson'?i:-1).filter(i=>i>=0);
-  if(challengeIdx.length){
-    el(page,'h3','课末挑战 · Challenge (optional)','pk-sec-title');
-    el(page,'p','两道复合场景题，可以跳过；答错会进入今日复习。','pk-hint');
-    for(const ci of challengeIdx)renderConceptCheck(page,lesson,ci,checkState,summaryHost);
+  const buildSummary=host=>{
+    host.append(summaryHost);
+    if(checkState.inAnswered>=checkState.inTotal&&checkState.inTotal>0){
+      maybeCompleteLesson(lesson,checkState,summaryHost,{...completeOpts,restored:true});
+    }else if(!summaryHost.children.length){
+      el(summaryHost,'p','完成课内的概念检查后，这里会汇总本课生词卡。','pk-hint');
+    }
+  };
+
+  if(mode!=='paged'){
+    // ---- expanded: the pre-pagination long scroll, same answers/feedback ----
+    page.classList.remove('pk-paged');
+    buildIntro(page);
+    if(content?.pages?.length){
+      content.pages.forEach(pg=>{
+        const sec=el(page,'section','','pk-page');
+        if(pg.heading)el(sec,'h3',pg.heading,'pk-page-heading');
+        for(const block of pg.blocks||[])renderBlock(sec,block,lesson);
+        const placed=pg.check==null?[]:(Array.isArray(pg.check)?pg.check:[pg.check]);
+        for(const ci of placed)if(checks[ci])renderConceptCheck(sec,lesson,ci,checkState,{onAnswer});
+      });
+    }else{
+      const card=el(page,'div','','pk-card');
+      for(const p of String(lesson.text||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean)){
+        const div=el(card,'div','','pk-para');appendInline(div,p,lesson);
+      }
+      el(page,'h3','概念检查 · Concept checks','pk-sec-title');
+      checks.forEach((c,i)=>{if(c.position!=='end-of-lesson')renderConceptCheck(page,lesson,i,checkState,{onAnswer})});
+    }
+    buildTerms(page);
+    buildVocab(page);
+    if(challengeIdx.length){
+      el(page,'h3','课末挑战 · Challenge (optional)','pk-sec-title');
+      el(page,'p','两道复合场景题，可以跳过；答错会进入今日复习。','pk-hint');
+      for(const ci of challengeIdx)renderConceptCheck(page,lesson,ci,checkState,{onAnswer});
+    }
+    buildSummary(page);
+    window.scrollTo?.(0,0);
+    return;
   }
-  // completion summary (banner + 本课生词卡 + 今日复习) goes last
-  page.append(summaryHost);
-  window.scrollTo?.(0,0);
+
+  // ---- paged ----
+  page.classList.add('pk-paged');
+  const steps=[]; // {build(host), gateChecks:[checkIdx]} — gate = answered or skipped
+  steps.push({build:buildIntro,gateChecks:[]});
+  if(content?.pages?.length){
+    for(const pg of content.pages){
+      const placed=pg.check==null?[]:(Array.isArray(pg.check)?pg.check:[pg.check]);
+      steps.push({gateChecks:placed.slice(0,1),build:host=>{
+        const sec=el(host,'section','','pk-page');
+        if(pg.heading)el(sec,'h3',pg.heading,'pk-page-heading');
+        for(const block of pg.blocks||[])renderBlock(sec,block,lesson);
+        if(placed[0]!=null&&checks[placed[0]])renderConceptCheck(sec,lesson,placed[0],checkState,{onAnswer,onContinue:()=>goStep(checkState.step+1)});
+      }});
+      // A page carrying two checkpoints (6 lessons): the second check gets
+      // its own step so every step holds at most one check (Claude spec).
+      for(const ci of placed.slice(1)){
+        steps.push({gateChecks:[ci],build:host=>{
+          el(host,'h3','One more check','pk-page-heading');
+          if(checks[ci])renderConceptCheck(host,lesson,ci,checkState,{onAnswer,onContinue:()=>goStep(checkState.step+1)});
+        }});
+      }
+    }
+  }else{
+    steps.push({gateChecks:[],build:host=>{
+      const card=el(host,'div','','pk-card');
+      for(const p of String(lesson.text||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean)){
+        const div=el(card,'div','','pk-para');appendInline(div,p,lesson);
+      }
+    }});
+    checks.forEach((c,i)=>{
+      if(c.position==='end-of-lesson')return;
+      steps.push({gateChecks:[i],build:host=>renderConceptCheck(host,lesson,i,checkState,{onAnswer,onContinue:()=>goStep(checkState.step+1)})});
+    });
+  }
+  if(lesson.keyTerms?.length||lesson.crossLinks?.length)steps.push({build:buildTerms,gateChecks:[]});
+  steps.push({build:buildVocab,gateChecks:[]});
+  for(const ci of challengeIdx){
+    steps.push({gateChecks:[ci],build:host=>{
+      el(host,'h3','课末挑战 · Challenge (optional)','pk-sec-title');
+      el(host,'p','复合场景题，可以跳过；答错会进入今日复习。','pk-hint');
+      renderConceptCheck(host,lesson,ci,checkState,{onAnswer,onContinue:()=>goStep(checkState.step+1),onSkip:()=>refreshNav()});
+    }});
+  }
+  steps.push({build:buildSummary,gateChecks:[]});
+
+  const dots=el(page,'div','','pk-dots');dots.setAttribute('aria-label','本课进度');
+  const dotEls=steps.map(()=>el(dots,'span','','pk-dot'));
+  const stepHost=el(page,'div','','pk-steps');
+  const stepEls=steps.map(s=>{
+    const sec=el(stepHost,'section','','pk-step');sec.hidden=true;
+    s.build(sec);
+    return sec;
+  });
+  const nav=el(page,'div','','pk-pagenav');
+  const backBtn=el(nav,'button','← BACK','btn secondary');backBtn.type='button';
+  const navLabel=el(nav,'span','','pk-pagenav-label');navLabel.setAttribute('role','status');
+  const nextBtn=el(nav,'button','NEXT →','btn');nextBtn.type='button';
+  const gateOpen=i=>steps[i].gateChecks.every(ci=>{
+    const c=checks[ci];return !c||(c.id in checkState.answers)||checkState.skipped.has(c.id);
+  });
+  function refreshNav(){
+    const i=checkState.step,last=i===steps.length-1;
+    backBtn.disabled=i===0;
+    nextBtn.textContent=last?'返回课包目录 ✓':'NEXT →';
+    nextBtn.disabled=!last&&!gateOpen(i);
+    nextBtn.title=nextBtn.disabled?'先答完这道检查题':'';
+    navLabel.textContent='第 '+(i+1)+' / '+steps.length+' 页'+(nextBtn.disabled?' · 答完检查题继续':'');
+    dotEls.forEach((d,di)=>{d.className='pk-dot'+(di<i?' done':di===i?' now':'')});
+  }
+  function goStep(i){
+    hideFeedback();hideWordCard();
+    checkState.step=Math.max(0,Math.min(steps.length-1,i));
+    if(checkState.step===steps.length-1&&checkState.inAnswered>=checkState.inTotal)checkState.finished=true;
+    stepEls.forEach((s,si)=>{s.hidden=si!==checkState.step;s.classList.toggle('active',si===checkState.step)});
+    saveLessonState(lesson,checkState);
+    refreshNav();
+    window.scrollTo?.(0,0);
+  }
+  backBtn.onclick=()=>{sfx.tap();goStep(checkState.step-1)};
+  nextBtn.onclick=()=>{
+    if(checkState.step===steps.length-1){hideFeedback();renderBrowse();return}
+    if(!gateOpen(checkState.step))return;
+    sfx.tap();goStep(checkState.step+1);
+  };
+  // resume at the saved step (fresh redo starts at 0)
+  goStep(fresh?0:(saved.step||0));
 }
 function renderBlock(sec,block,lesson){
   if(block.type==='para'){
@@ -372,43 +597,58 @@ function renderBlock(sec,block,lesson){
     if(block.caption)el(fig,'figcaption',block.caption);
   }
 }
-function renderConceptCheck(host,lesson,idx,checkState,summaryHost){
+function renderConceptCheck(host,lesson,idx,checkState,opts={}){
   const c=lesson.conceptChecks[idx];
   const isChallenge=c.position==='end-of-lesson';
   const card=el(host,'fieldset','','pk-check'+(isChallenge?' pk-challenge':''));
   el(card,'div',isChallenge?'CHALLENGE':'CHECK MY UNDERSTANDING','pk-check-label');
   el(card,'div',c.q,'pk-qtext');
   const correct=c.options?.[c.answer];
+  const restored=c.id in checkState.answers;
+  const wasSkipped=checkState.skipped.has(c.id);
   let skipBtn=null;
   const btns=shuffle([...(c.options||[])]).map(o=>{
     const b=el(card,'button',o,'opt');b.type='button';
     b.onclick=()=>{
       const right=o===correct;
+      checkState.answers[c.id]=right;
+      checkState.skipped.delete(c.id);
       checkState.answered++;if(right)checkState.right++;
       if(!isChallenge)checkState.inAnswered++;
       conceptAnswer(lesson.id,c,right);
       if(right)sfx.right();else sfx.wrong();
-      btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===correct?'#cdf1dd':x===b?'#ffe0d6':'white'});
+      markOptions(btns,correct,b,right);
       if(skipBtn)skipBtn.remove();
-      if(c.why)el(card,'div',(right?'答对了。':'再看看：')+c.why,'pk-why').setAttribute('role','status');
-      maybeCompleteLesson(lesson,checkState,summaryHost);
+      opts.onAnswer?.();
+      showFeedback({right,why:c.why,anchor:card,continueLabel:opts.onContinue?'继续 →':'继续',onContinue:opts.onContinue});
     };
     return b;
   });
-  if(isChallenge){
+  if(restored){
+    // resumed attempt: show the settled state, no feedback bar, no re-answer
+    const right=checkState.answers[c.id];
+    btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===correct?'#cdf1dd':'white';if(x.textContent===correct)x.classList.add('pk-opt-correct')});
+    if(c.why)el(card,'div',(right?'答对了。':'再看看：')+c.why,'pk-why').setAttribute('role','status');
+  }else if(wasSkipped){
+    btns.forEach(x=>x.disabled=true);
+    el(card,'div','已跳过这道挑战。重做本课时可以再练。','pk-why').setAttribute('role','status');
+  }else if(isChallenge){
     skipBtn=el(card,'button','跳过这道挑战','btn secondary pk-skip');skipBtn.type='button';
     skipBtn.onclick=()=>{
+      checkState.skipped.add(c.id);
       btns.forEach(x=>x.disabled=true);
       skipBtn.remove();
-      el(card,'div','已跳过。想练时重新打开本课即可。','pk-why').setAttribute('role','status');
+      el(card,'div','已跳过。点 NEXT 继续。','pk-why').setAttribute('role','status');
+      opts.onAnswer?.(); // persists the skip so the gate stays open on resume
+      opts.onSkip?.();
     };
   }
 }
 // Completion = the in-lesson checkpoints are answered; the end-of-lesson
 // challenges never block it. Answering a challenge after completion updates
 // the stored score (conceptTotal = questions actually answered, 4-6).
-function maybeCompleteLesson(lesson,checkState,summaryHost){
-  if(checkState.inAnswered<checkState.inTotal)return;
+function maybeCompleteLesson(lesson,checkState,summaryHost,opts={}){
+  if(checkState.inAnswered<checkState.inTotal||checkState.inTotal===0)return;
   const p=progress();p.lessons=p.lessons||{};
   const firstTime=!checkState.completed&&!p.lessons[lesson.id]?.done;
   p.lessons[lesson.id]={done:true,conceptRight:checkState.right,conceptTotal:checkState.answered,at:Date.now()};
@@ -420,7 +660,7 @@ function maybeCompleteLesson(lesson,checkState,summaryHost){
   }
   checkState.completed=true;
   if(firstTime)awardXp(RQ()?.XP_LESSON||10);
-  sfx.done();
+  if(!opts.restored)sfx.done();
   summaryHost.replaceChildren();
   const banner=el(summaryHost,'div',doneBannerText(checkState),'pk-done-banner');
   banner.setAttribute('role','status');
@@ -428,9 +668,13 @@ function maybeCompleteLesson(lesson,checkState,summaryHost){
   const row=el(summaryHost,'div','','pk-summary-actions');
   const counts=dueCounts();
   const dueTotal=counts?counts.vocabDue+counts.conceptDue:0;
-  const rb=el(row,'button',dueTotal?'今日复习 · '+dueTotal+' 题到期':'今日复习','btn');rb.type='button';rb.onclick=renderReview;
-  const bb=el(row,'button','返回课包目录','btn secondary');bb.type='button';bb.onclick=renderBrowse;
-  summaryHost.scrollIntoView?.({behavior:'smooth',block:'start'});
+  const rb=el(row,'button',dueTotal?'今日复习 · '+dueTotal+' 题到期':'今日复习','btn');rb.type='button';rb.onclick=()=>{hideFeedback();renderReview()};
+  const bb=el(row,'button','返回课包目录','btn secondary');bb.type='button';bb.onclick=()=>{hideFeedback();renderBrowse()};
+  if(opts.onRedo){
+    const redo=el(row,'button','重做本课','btn secondary');redo.type='button';
+    redo.onclick=()=>{hideFeedback();opts.onRedo()};
+  }
+  if(opts.scroll)summaryHost.scrollIntoView?.({behavior:'smooth',block:'start'});
 }
 function doneBannerText(checkState){
   return '本课完成 ✓ 概念检查 '+checkState.right+' / '+checkState.answered+'。答错的概念题已进入今日复习队列，查过的词也在里面趁热巩固。';
@@ -646,7 +890,7 @@ function renderQuestion(host,word,q,tick){
       mrec(word,right?'right':'wrong');
       if(right)sfx.right();else sfx.wrong();
       tick(right);
-      btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===q.answer?'#cdf1dd':x===b?'#ffe0d6':'white'});
+      markOptions(btns,q.answer,b,right);
       if(q.explanation)el(card,'div',(right?'答对了。':'再看看：')+q.explanation,'pk-why').setAttribute('role','status');
     };
     return b;
@@ -695,7 +939,7 @@ function vocabSourceLabel(item){
   return 'Vocabulary · '+(src||'词库复习');
 }
 async function renderReview(){
-  hideWordCard();
+  hideWordCard();hideFeedback();page.classList.remove('pk-paged');
   page.replaceChildren();
   const bar=el(page,'div','','pk-topbar');
   const back=el(bar,'button','← 返回课包目录','btn secondary');back.type='button';back.onclick=renderBrowse;
@@ -764,9 +1008,8 @@ function renderReviewConcept(host,item,finish){
       const right=o===correct;
       conceptAnswer(item.lessonId,c,right);
       if(right)sfx.right();else sfx.wrong();
-      btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===correct?'#cdf1dd':x===b?'#ffe0d6':'white'});
-      if(c.why)el(card,'div',(right?'答对了。':'再看看：')+c.why,'pk-why').setAttribute('role','status');
-      nextButton(card,'下一题',()=>finish(right));
+      markOptions(btns,correct,b,right);
+      showFeedback({right,why:c.why,anchor:card,continueLabel:'下一题',onContinue:()=>finish(right)});
     };
     return b;
   });
@@ -790,9 +1033,8 @@ function renderReviewVocab(host,item,finish){
         const right=o===q.answer;
         mrec(word,right?'right':'wrong','review');
         if(right)sfx.right();else sfx.wrong();
-        btns.forEach(x=>{x.disabled=true;x.style.background=x.textContent===q.answer?'#cdf1dd':x===b?'#ffe0d6':'white'});
-        if(q.explanation)el(card,'div',(right?'答对了。':'再看看：')+q.explanation,'pk-why').setAttribute('role','status');
-        nextButton(card,'下一题',()=>finish(right));
+        markOptions(btns,q.answer,b,right);
+        showFeedback({right,why:q.explanation,anchor:card,continueLabel:'下一题',onContinue:()=>finish(right)});
       };
       return b;
     });
