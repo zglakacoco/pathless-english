@@ -172,7 +172,7 @@ body.pk-fb-open #econ-pack{padding-bottom:42vh}
 @media(max-width:700px){
   /* keep NEXT clear of the fixed 访客·切换账号 button (bottom-right, z 10000) */
   .pk-pagenav{padding-right:122px}
-  .pk-feedback{max-height:34vh}
+  .pk-feedback{max-height:34vh;padding-right:122px}
   .pk-pagenav .btn{padding:10px 14px}
 }
 @media(prefers-reduced-motion:reduce){
