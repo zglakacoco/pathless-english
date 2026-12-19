@@ -36,8 +36,12 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v62, commit `5757ef20cef6f19d4fd0f3d04d138a0571377dc5`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
+Current public source baseline: Sites v63, commit `495b5c219d04fd4c0ff51724bfb13a0bb9ba13d0`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
 
+
+### Sites v63 release notes
+
+Public implementation `903f196499299500a45d3fd0645e0f75373cf9aa`. Reopen the last round or review recent incorrect and assisted attempts from the student dashboard. The summary now shows the actual reference answer and correction. New regression checks verify the displayed answer text and persistence after reload. No database migration.
 
 ### Sites v62 release notes
 

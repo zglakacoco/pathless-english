@@ -57,11 +57,13 @@ node scripts/classroom-demo.mjs
 
 首版保留 `workspace_state` 不变。在隔离库先应用 `drizzle/0000_workspace_state.sql`，再应用 `drizzle/0001_classroom.sql`。已有基础表时只增加后者。演示启动器自动执行。`pl_links` 保存关系和令牌摘要，`pl_tasks` 保存任务及版本，`pl_events` 保存可追溯的作答事件。
 
-若仅停止演示，关闭进程即可。代码回退建议先停用新入口，恢复旧代码，保留新增表。`scripts/rollback-classroom.sql` 会删除全部三张课堂表及其记录，只在可丢弃测试库执行过。没有运行生产迁移。未来部署前需要在隔离副本演练备份恢复、并发和真实环境迁移。
+若仅停止演示，关闭进程即可。代码回退建议先停用新入口，恢复旧代码，保留新增表。`scripts/rollback-classroom.sql` 会删除全部三张课堂表及其记录，只在可丢弃测试库执行过。这里的回退测试只涉及隔离库。正式站从 v60 起发布课堂功能，沿用站点原有的部署流程。正式回退时需保留真实记录，请勿在生产库执行上述演示回退脚本。
 
 若另有基于上述提交的干净副本，可在独立工作树中使用 `git apply --check /path/to/Pathless-Classroom.patch`，通过后才考虑 `git apply /path/to/Pathless-Classroom.patch`。请将路径指向实际文件。解压版已包含改动，无须再应用补丁。
 
 ## 可复现测试
+
+本节记录首版隔离课堂的测试条件。后续的语境练习、教学计划和双篇精读见[学习工作台](learning-studio.md)。
 
 ```bash
 node scripts/build.mjs
