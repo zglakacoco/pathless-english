@@ -631,15 +631,23 @@ window.PathlessEditorial = {
   async function open(raw='',senseId=''){
     const token=++serial,w=aliases[clean(raw)]||clean(raw);input.value=w;searchMode(!w);
     if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
-    load('index').then(x=>{keys=x}).catch(()=>{});
+    load('index').then(x=>{keys=[...new Set([...x,...(window.PathlessAtlas?.index.keys()||[])])]}).catch(()=>{});
     if(!w){article.textContent='';input.focus();return}
     article.textContent='正在加载 '+w+'…';
     try{
       const shard=/^[a-z]/.test(w)?w[0]:'other';
       const data=/^[a-z]/.test(w)?await load(shard):{};
       if(token!==serial)return;
-      if(Object.hasOwn(data,w)){article.innerHTML=body(w,data[w]);const target=senseId&&[...article.querySelectorAll('[data-sense]')].find(el=>el.dataset.sense===senseId);if(target){target.closest('details.lex-fold')?.setAttribute('open','');target.querySelector('details').open=true;target.focus()}return}
+      const entry=window.PathlessAtlas?.index.get(w);
+      const atlas=entry?section('词汇进阶 · 原创语境',teaching([[entry.def,entry.zh,entry.pos,entry.example]])):'';
+      if(entry)document.dispatchEvent(new CustomEvent('pathless-atlas-looked-up',{detail:entry.key}));
+      if(Object.hasOwn(data,w)){article.innerHTML=body(w,data[w])+atlas;const target=senseId&&[...article.querySelectorAll('[data-sense]')].find(el=>el.dataset.sense===senseId);if(target){target.closest('details.lex-fold')?.setAttribute('open','');target.querySelector('details').open=true;target.focus()}return}
       const core=(window.PathlessOfflineDictionary||[]).filter(r=>r[0]===w);
+      if(entry){
+        article.innerHTML='<h2>'+esc(w)+'</h2><button data-pronounce="'+esc(w)+'">听发音</button>'+atlas+
+          teaching(core.filter(r=>r[1]!==entry.def).map(([,def,zh,pos])=>[def,zh,pos]))+'<footer>Pathless 内置词典</footer>';
+        return;
+      }
       if(core.length){article.innerHTML='<h2>'+esc(w)+'</h2><button data-pronounce="'+esc(w)+'">听发音</button>'+teaching(core.map(([,def,zh,pos])=>[def,zh,pos]))+'<footer>Pathless 内置词典</footer>';return}
       const raw=await window.PathlessReferenceLookup?.(w);if(token!==serial)return;
       if(raw?.entry){const e=raw.entry;article.innerHTML='<h2>'+esc(w)+'</h2><button data-pronounce="'+esc(w)+'">听发音</button><p>'+esc(e.phonetic)+'</p>'+teaching(e.senses.map(s=>[s.definition,s.meaning,s.pos,s.example]))+'<footer><a href="https://en.wiktionary.org/wiki/'+encodeURIComponent(w)+'">Wiktionary</a> · FreeDictionaryAPI · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></footer>';return}

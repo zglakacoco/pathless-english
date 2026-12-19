@@ -1,0 +1,65 @@
+/* Atlas, scoped to the learner studio. */
+#tr-dialog .a4{color:var(--ink3);font-size:1rem}
+#tr-dialog .a4 .tr-line>span{font-size:.89rem;color:var(--soft3)}
+#tr-dialog .a4-banner{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#093643,#11584e);color:#fff;border-radius:21px;padding:26px 30px;margin:8px 0 0}
+#tr-dialog .a4-banner::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.78;background:radial-gradient(ellipse at 101% 125%,transparent 0 26%,#a8eacf78 26.2%,transparent 26.5% 32%,#a8eacf78 32.2%,transparent 32.5% 38%,#a8eacf78 38.2%,transparent 38.5% 44%,#a8eacf78 44.2%,transparent 44.5% 50%,#a8eacf78 50.2%,transparent 50.5%);mask-image:linear-gradient(90deg,transparent 45%,black)}
+#tr-dialog .a4-banner::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;right:9%;top:25%;background:#dbf29c;box-shadow:-55px 38px 0 #e4f6ae,-17px 118px 0 #e4f6ae,10px 42px 0 #6fbeaa;z-index:-1}
+#tr-dialog .a4-eyebrow{font-weight:650;letter-spacing:.03em;color:#b4ecda;font-size:.92rem}
+#tr-dialog .a4-banner h2{margin-top:8px;font-weight:760}
+#tr-dialog .a4-banner p{max-width:78%;margin:8px 0 20px;color:#e6f7f2;font-size:1.03rem}
+#tr-dialog .a4-banner .tr-btn{color:#133a36;background:#cef39e}
+#tr-dialog .a4-banner .tr-link{color:#e0f9f0}
+#tr-dialog .a4-banner button:focus-visible{outline-color:#c8f3f0}
+#tr-dialog .a4-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;text-align:center;gap:0;padding:19px 0 7px}
+#tr-dialog .a4-grid>div{display:grid;color:var(--soft3);font-size:.9rem;border-right:1px solid var(--line3)}
+#tr-dialog .a4-grid>div:last-child{border:0}
+#tr-dialog .a4-grid strong{font:700 1.58rem/1.3 system-ui;color:var(--ink3);font-variant-numeric:tabular-nums}
+#tr-dialog .a4 section{margin:18px 0 24px;padding-top:19px;border-top:1px solid var(--line3)}
+#tr-dialog .a4 h3{color:var(--ink3);margin:0 0 4px;font:700 1.2rem/1.4 system-ui}
+#tr-dialog .a4-setting{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.95rem;margin-top:13px}
+#tr-dialog .a4-setting>b{color:#375562;font-size:.96rem}
+#tr-dialog .a4-setting [role=group]{display:flex;flex-wrap:wrap;align-items:center;gap:3px;border:1px solid #e3eae8;background:#f0f6f5;border-radius:13px;padding:4px;max-width:100%}
+#tr-dialog .a4-setting button{color:#37565f;background:none;min-height:40px;border:1px solid transparent;border-radius:9px;padding:6px 13px;font:650 .92rem system-ui}
+#tr-dialog .a4-setting button[aria-pressed=true]{background:white;border-color:#bad9d2;color:var(--tr);box-shadow:0 1px 5px #0c4d4010}
+#tr-dialog .a4-setting button:hover{color:#075548;border-color:#8ec4b9}
+#tr-dialog .a4-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#tr-dialog .a4-levels button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;border:1px solid var(--line3);text-align:left;background:#f7fbfa;border-radius:14px;padding:14px 16px;color:#1b4a4d}
+#tr-dialog .a4-levels button:hover{background:#effaf5;border-color:#24856f}
+#tr-dialog .a4-levels span{font-weight:720}
+#tr-dialog .a4-levels small{color:var(--soft3);font-size:.84rem;text-align:right;line-height:1.38}
+#tr-dialog .a4-levels progress{grid-column:1/-1}
+#tr-dialog .a4 progress{display:block;min-width:0;width:100%;height:9px;accent-color:var(--tr);border:0;border-radius:10px;background:#e1eeeb;overflow:hidden}
+#tr-dialog .a4 progress::-webkit-progress-bar{background:#dfedeb}
+#tr-dialog .a4 progress::-webkit-progress-value{background:var(--tr)}
+#tr-dialog .a4-skill summary{display:grid;grid-template-columns:minmax(80px,auto) minmax(32px,1fr) minmax(90px,auto);align-items:center;gap:18px;min-height:46px}
+#tr-dialog .a4-skill summary span{font-size:.9rem;text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+#tr-dialog .a4-windows{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;color:#395863;margin:12px 0 18px;font-variant-numeric:tabular-nums;text-align:center}
+#tr-dialog .a4-windows div>div{height:62px;display:flex;align-items:flex-end;margin:4px auto 8px;width:48%;border-radius:6px;overflow:hidden;background:#ecf4f2}
+#tr-dialog .a4-windows i{background:#1a8879;display:block;width:100%;border-radius:6px}
+#tr-dialog .a4-windows div:first-child i{background:#cd7928}
+#tr-dialog .a4-gloss{margin:-8px 0 20px;display:flex;align-items:baseline;gap:6px 12px;border-left:3px solid #89cebb;padding:9px 12px;background:#f2f8f6;border-radius:0 8px 8px 0;flex-wrap:wrap}
+#tr-dialog .a4-gloss b{font:500 1.18rem/1.5 Georgia,serif}
+#tr-dialog .a4-gloss span{font-size:.95rem;color:var(--tr);white-space:nowrap}
+#tr-dialog .a4-next{border-top:1px solid #96ae9f6b;padding-top:10px;font-size:.93rem}
+#tr-dialog .tr-steps i{min-width:0}
+#tr-dialog .tr-tag{margin:2px 0}
+#tr-dialog .tr-trap span[lang=en]{font-style:italic}
+@media(max-width:620px){
+ #tr-dialog .a4-banner{padding:22px 18px;border-radius:16px}
+ #tr-dialog .a4-banner p{max-width:98%;font-size:.95rem}
+ #tr-dialog .a4-banner::after{display:none}
+ #tr-dialog .a4 .tr-actions{gap:8px}
+ #tr-dialog .a4 .tr-btn{font-size:.94rem;padding:8px 13px}
+ #tr-dialog .a4-grid>div{font-size:.8rem}
+ #tr-dialog .a4-grid strong{font-size:1.3rem}
+ #tr-dialog .a4-setting [role=group]{width:100%;gap:2px}
+ #tr-dialog .a4-setting button{flex:1;font-size:.88rem;padding:5px 3px}
+ #tr-dialog .a4-levels button{grid-template-columns:1fr;padding:12px}
+ #tr-dialog .a4-levels small{text-align:left}
+ #tr-dialog .a4-skill summary{font-size:.93rem;gap:10px;grid-template-columns:4.4rem minmax(10px,1fr) 6rem}
+ #tr-dialog .a4-windows{gap:2px;font-size:.85rem}
+ #tr-dialog .tr-steps{gap:4px}
+ #tr-dialog #tr-form{flex-wrap:wrap}
+ #tr-dialog #tr-form input{min-width:110px;font-size:1rem}
+ #tr-dialog .tr-tag{font-size:.81rem;padding:4px 8px}
+}

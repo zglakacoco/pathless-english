@@ -1,3 +1,4 @@
+import {compileAtlas} from './atlas-build.mjs';
 import {mkdirSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
 const types={json:'application/json; charset=utf-8',html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',jpg:'image/jpeg',mp4:'video/mp4',svg:'image/svg+xml'};
 const assets={};
@@ -8,6 +9,9 @@ for(const file of readdirSync('site-assets')){
   const binary=ext==='jpg'||ext==='mp4';
   assets['/'+file]={type:types[ext],data:binary?bytes.toString('base64'):bytes.toString('utf8'),binary};
 }
+const atlas=compileAtlas();
+assets['/atlas-data.js']={type:types.js,binary:false,data:'window.PathlessAtlasPack='+JSON.stringify(atlas)+';'};
+console.log('Pathless 4 · '+atlas.rows.length+' headwords, '+atlas.scenes+' alternate contexts, '+atlas.focus+' focused usage tasks');
 mkdirSync('dist/server',{recursive:true});
 import {runInNewContext} from 'node:vm';
 const bank={};

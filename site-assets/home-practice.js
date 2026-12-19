@@ -15,12 +15,14 @@
   if(metrics){
     // Count raw topic entries here. Some of them are filtered from adaptive practice.
     const topics=window.PathlessTopicGroups||[];
-    const n=topics.reduce((sum,g)=>sum+g.words.length,0).toLocaleString('en-US');
-    metrics.innerHTML=`<span><b>${topics.length}</b> 词汇主题</span><span><b>${n}</b> 主题词条</span><span><b>6</b> 篇分级短文</span>`;
+    const atlas=window.PathlessAtlas;
+    const n=(atlas?.rows.length||topics.reduce((sum,g)=>sum+g.words.length,0)).toLocaleString('en-US');
+    metrics.innerHTML=`<span><b>${topics.length}</b> 词汇主题</span><span><b>${n}</b> ${atlas?'进阶词头':'主题词条'}</span><span><b>6</b> 篇分级短文</span>`;
   }
   const j=hero.querySelector('#demoJump');
   if(j){
     j.classList.add('secondary');
+    if(window.PathlessAtlas)j.insertAdjacentHTML('beforebegin','<a class="btn tr-now" href="/?role=student&studio=atlas">词汇进阶</a>');
     j.insertAdjacentHTML('beforebegin','<a class="btn tr-now" href="/?role=student&studio=words">体验 5 词挑战</a>');
     j.textContent='观看导览';
   }

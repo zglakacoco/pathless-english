@@ -1,0 +1,536 @@
+seed|n种子|plant part that can grow anew|A sunflower grew from this tiny ~.
+seek|v寻求|try to find or obtain|We should ~ advice from an experienced guide.
+seemingly|r表面上|apparently but perhaps not actually|A ~ simple question led to hours of debate.
+seem|v似乎|give a particular impression|You ~ tired after the long journey.
+seesaw|n跷跷板|playground board balanced on a support|One child rose as the other end of the ~ dropped.
+see|v看见|notice something with the eyes|Can you ~ the moon through the window?
+segment|n部分|one distinct part of something|Each ~ of the pie chart represents an age group.
+segregation|n隔离|forced separation of groups of people|Civil rights activists opposed racial ~ in schools.
+seize|v抓住|take hold of suddenly or firmly|Quickly ~ the rope before it slips away.
+seizure|n没收|official act of taking property|Customs officers reported the ~ of illegal goods.
+seldom|r很少|only on rare occasions|Snow ~ falls here, even in winter.
+selection|n选择范围|range of things available to choose|The shop offers a wide ~ of teas.
+selective|a挑剔的|careful about choosing what to accept|The college is highly ~ and admits few applicants.
+select|v选择|choose carefully from several possibilities|Please ~ one answer from the four options.
+selfie|n自拍照|photograph taken of oneself|We turned the phone toward ourselves for a ~.
+selfish|a自私的|caring only about one's own interests|Taking all the cake for yourself is ~.
+selfless|a无私的|putting others' needs before one's own|Her ~ decision to share her last meal inspired us.
+self|n自我|person's identity or individual nature|Moving abroad changed her sense of ~.
+seller|n卖方|person offering goods for money|The buyer and ~ agreed on a price.
+sell|v卖|give in exchange for money|We plan to ~ our old car.
+semester|n学期|one half of an academic year|I have four courses this fall ~.
+semiconductor|n半导体|material with controllable electrical conductivity|Silicon is a ~ used in computer chips.
+seminar|n研讨课|small class focused on discussion|Ten students discussed poetry in our weekly ~.
+senate|n参议院|upper chamber of some legislatures|The bill passed the lower house and reached the ~.
+senator|n参议员|member of a senate|Each state elects more than one US ~.
+sender|n寄件人|person who sends a message or parcel|The post office returned the letter to the ~.
+send|v发送|cause something to reach another person|Please ~ me the photos by email.
+senior|a资深的|higher in rank or experience|A ~ engineer supervised the new trainees.
+sensation|n感觉|feeling produced by physical stimulation|The cold water caused a tingling ~ in my toes.
+sense|n感官|physical ability to perceive something|Dogs have a keen ~ of smell.
+sensible|a明智的|showing practical good judgment|Taking an umbrella seems ~ in this weather.
+sensitive|a敏感的|easily affected by slight changes|My eyes are ~ to bright light.
+sensitivity|n敏感度|ability to detect small changes|The microphone's high ~ picks up even whispers.
+sensory|a感官的|relating to the physical senses|Sight and hearing provide different kinds of ~ information.
+sentence|n句子|group of words expressing a complete thought|Start each ~ with a capital letter.
+sentimental|a多愁善感的|easily moved by tender emotions|She gets ~ whenever she looks at baby photos.
+sentiment|n情绪|feeling or opinion about something|Public ~ turned against the project after costs doubled.
+separately|r分开地|apart from each other|The battery and charger are sold ~.
+separate|v分开|keep or put things apart|Please ~ the white shirts from the colored ones.
+separation|n分离|state of being apart|The twins met again after years of ~.
+sequel|n续集|story continuing an earlier work|The movie's ~ follows the same hero ten years later.
+sequence|n顺序|order in which things follow|Arrange the events in chronological ~.
+serendipitous|a意外而幸运的|happening by fortunate chance|A ~ meeting on a train led to my dream job.
+serial|a连续的|following one another in a series|The magazine published the novel in ~ installments.
+series|n系列|group of related items or events|This is the first book in a detective ~.
+seriously|r严重地|to a severe degree|Two passengers were ~ injured in the crash.
+serious|a严重的|likely to have harmful consequences|The crash caused ~ injuries requiring surgery.
+servant|n仆人|person employed to perform household duties|A household ~ brought tea to the guests.
+server|n服务器|computer supplying data to other devices|The website went offline when its ~ crashed.
+serve|v端上|give food or drink to someone|We ~ breakfast from seven to ten.
+service|n服务|assistance provided to customers|The waiter received a tip for excellent ~.
+serving|n一份食物|amount of food for one person|Each ~ of cereal contains thirty grams.
+session|n一场活动|period devoted to a particular activity|Each training ~ lasts ninety minutes.
+setting|n背景|place and time of a story|The novel's ~ is a medieval fishing village.
+settlement|n定居点|place where people establish a community|The first ~ grew around a freshwater spring.
+settler|n定居者|person moving permanently into a new area|Each new ~ received land to farm.
+settle|v定居|make a permanent home somewhere|They decided to ~ near the coast.
+setup|n设备配置|arrangement of equipment for a purpose|My recording ~ includes two microphones and a laptop.
+set|v设置|adjust to a chosen value|Please ~ the oven to 180 degrees.
+several|a几个|more than two but not many|I tried ~ keys before finding the right one.
+severely|r严重地|to a serious or damaging extent|Flooding ~ damaged the railway bridge.
+severe|a严重的|very intense or damaging|The ~ storm tore roofs off houses.
+sewage|n污水|wastewater carried away through pipes|The treatment plant cleans ~ before discharge.
+sewer|n下水道|underground pipe carrying wastewater|An underground ~ carries waste away from homes.
+sew|v缝|join fabric with needle and thread|Can you ~ this button back on?
+sexual|a有性繁殖的|involving the union of reproductive cells|In flowering plants, ~ reproduction involves pollen and eggs.
+sex|n性别|biological category such as male or female|The vet checked the kitten's ~.
+shabby|a破旧的|worn out from long use|The ~ sofa had torn fabric and faded cushions.
+shade|n阴凉处|area sheltered from direct sunlight|We rested in the ~ of a tree.
+shadow|n影子|dark shape cast by blocking light|At sunset my ~ stretched across the road.
+shady|a背阴的|sheltered from direct sunlight|We found a ~ spot beneath an oak.
+shaft|n竖井|deep vertical passage into the ground|Miners descended the ~ in a metal cage.
+shake|v摇动|move back and forth quickly|Please ~ the bottle before pouring the juice.
+shallow|a浅的|having little depth|The water is ~ enough to see my feet.
+shall|p要不要|modal verb used to suggest an action|What ~ we do this afternoon?
+shameful|a可耻的|deserving strong moral disapproval|Stealing from a charity is ~ behavior.
+shame|n羞愧|painful feeling after doing something wrong|He felt deep ~ after cheating his friends.
+shampoo|n洗发水|liquid used to wash hair|This ~ leaves my hair soft and clean.
+shape|n形状|outer form of an object|Cut the paper into the ~ of a star.
+shareholder|n股东|person owning part of a company|Each ~ received a dividend from the company.
+share|v分享|let someone use or enjoy something too|Will you ~ your umbrella with me?
+shark|n鲨鱼|large fish with a cartilage skeleton|A ~ circled the boat, its fin above water.
+sharpen|v削尖|give a finer point or edge|Please ~ this pencil before the drawing lesson.
+sharply|r急剧地|suddenly and by a large amount|Prices rose ~ after the crop failed.
+sharp|a锋利的|having an edge that cuts easily|This knife is ~ enough to slice tomatoes.
+shatter|v粉碎|break suddenly into many pieces|Extreme heat can ~ this glass bowl.
+shaver|n剃须刀|electric tool for removing facial hair|My electric ~ needs charging before I trim my beard.
+shave|v剃|remove hair with a razor|He plans to ~ his beard before the interview.
+shawl|n披肩|large cloth worn around the shoulders|Grandma wrapped a knitted ~ around her shoulders.
+shear|v剪羊毛|cut the wool from sheep|Farmers ~ their sheep each spring.
+shed|n棚屋|small building for storage|We keep garden tools in a wooden ~.
+sheep|n绵羊|farm animal raised for wool|The farmer clipped wool from each ~.
+sheer|a陡峭的|rising or falling almost vertically|A ~ cliff dropped straight into the sea.
+sheet|n一张|single thin flat piece|Write your name on a blank ~ of paper.
+shelf|n搁板|flat board for storing objects|The dictionaries stand on the top ~.
+shell|n外壳|hard outer covering of an animal|The turtle withdrew its head into its ~.
+shelter|n避难处|place offering protection from danger|We found ~ from the rain under a bridge.
+shepherd|n牧羊人|person who looks after sheep|The ~ guided his flock down the hill.
+she|p她|pronoun referring to a female person|My aunt says ~ will visit tomorrow.
+shield|v保护|protect from danger or unwanted exposure|Use your hand to ~ your eyes from sunlight.
+shift|n轮班|scheduled period of work|The night ~ begins at midnight.
+shilling|n先令|former British coin worth twelve old pence|My grandfather kept an old British ~ worth twelve pence.
+shine|v照耀|give out bright light|Stars ~ brightly on clear nights.
+shiny|a有光泽的|reflecting light from a smooth surface|He polished his shoes until they were ~.
+shipment|n货运批次|goods transported together|A ~ of fresh fruit arrived by air.
+shipping|n运费|cost of transporting purchased goods|Orders over $50 qualify for free ~.
+shipwreck|n沉船残骸|remains of a destroyed ship|Divers explored a ~ on the ocean floor.
+ship|n轮船|large vessel for transporting people or goods|The cargo ~ sailed across the ocean.
+shirt|n衬衫|upper-body garment often with a collar|He wore a white ~ and a blue tie.
+shiver|v发抖|shake slightly from cold or fear|The icy wind made me ~.
+shock|n震惊|sudden feeling of great surprise|The unexpected news came as a ~.
+shoelace|n鞋带|cord used to fasten a shoe|I stopped to tie my loose ~.
+shoe|n鞋|covering worn on a foot|A stone got inside my left ~.
+shoot|v投篮|try to score by throwing a ball|Can you ~ from the three-point line?
+shopkeeper|n店主|person who owns or runs a store|The ~ unlocked the store at dawn.
+shopper|n购物者|person buying goods in a store|Each ~ received a free reusable bag.
+shopping|n购物|activity of buying goods|We did our weekly grocery ~ on Friday.
+shop|n商店|place where goods are sold|The corner ~ sells bread and milk.
+shore|n岸|land beside a large body of water|Waves carried the empty boat to ~.
+shortage|n短缺|situation where too little is available|The drought led to a water ~.
+shortcoming|n缺点|fault that reduces effectiveness|The phone's main ~ is its poor battery life.
+shortcut|n捷径|quicker route to a destination|Taking a ~ through the park saved ten minutes.
+shorten|v缩短|make less long|A shortcut can ~ the trip by ten minutes.
+shortly|r不久|after a brief interval|Our train leaves ~ after noon.
+shorts|n短裤|trousers ending near or above the knees|He wore ~ to keep his legs cool.
+short|a短的|lasting only a little time|We have time for a ~ break of five minutes.
+shot|n射门|attempt to score in a game|Her final ~ hit the goalpost.
+shoulder|n肩膀|joint connecting arm to upper body|She carried a bag over one ~.
+should|p应该|modal verb expressing advice|You ~ check the weather before hiking.
+shout|v大喊|speak in a very loud voice|We had to ~ over the engine noise.
+showcase|v展示|display the best qualities of something|The festival will ~ local musical talent.
+shower|n阵雨|brief period of rain|A sudden ~ left the pavement wet.
+show|v展示|let someone see something|Please ~ me your ticket at the gate.
+shrewd|a精明的|showing good practical judgment|Buying land before prices rose was a ~ move.
+shriek|n尖叫声|short high cry|She gave a ~ when the mouse jumped.
+shrimp|n虾|small shellfish with a curved body|I peeled a ~ and dipped it in sauce.
+shrink|v缩水|become smaller in size|This sweater may ~ in hot water.
+shrub|n灌木|low woody plant with several stems|A small evergreen ~ grows beside the door.
+shrug|v耸肩|raise the shoulders to express uncertainty|When asked why, he could only ~.
+shutdown|n停运|temporary stop in operations|The factory ~ lasted three days during repairs.
+shuttle|n接驳车|vehicle running regularly between two places|A free ~ runs between the hotel and airport.
+shut|v关闭|move something into a closed position|Please ~ the window to keep out the rain.
+shyness|n害羞|nervousness when meeting other people|Her ~ made it hard to start conversations.
+shy|a害羞的|nervous around other people|The ~ child hid behind his mother.
+sibling|n兄弟姐妹|brother or sister|My only ~ is a younger brother.
+sickness|n疾病|state of being ill|Several players missed practice because of ~.
+sick|a生病的|suffering from an illness|I felt too ~ to go to school.
+sidewalk|n人行道|paved path beside a road|Pedestrians should stay on the ~.
+sideways|r向一侧|toward one side|The crab moved ~ across the sand.
+side|n侧面|surface facing left or right|A dent marked the left ~ of the car.
+siege|n围困|military blockade of a defended place|The city's food ran out during the ~.
+sightseeing|n观光|visiting interesting places as a tourist|We spent our first day ~ in Rome.
+sight|n视力|ability to see|The operation restored her ~ in one eye.
+sigh|v叹气|breathe out audibly with emotion|The long list of chores made him ~.
+signal|n信号|action or sound conveying information|A whistle was the ~ to start running.
+signature|n签名|person's name written by hand|The contract needs your ~ at the bottom.
+significance|n重要性|importance or special meaning|The historian explained the ~ of the discovery.
+significantly|r显著地|by a noticeable amount|Travel time fell ~ after the bridge opened.
+significant|a显著的|large enough to be important|The changes led to a ~ drop in costs.
+signify|v表示|be a sign of something|Dark clouds can ~ an approaching storm.
+sign|n标志牌|board displaying information or instructions|A road ~ warned drivers of falling rocks.
+silence|n寂静|complete absence of sound|A sudden scream broke the nighttime ~.
+silently|r无声地|without making a sound|The owl flew ~ through the night.
+silent|a沉默的|making no sound or speech|The audience fell ~ as the conductor raised her hands.
+silhouette|n剪影|dark outline against a bright background|The tree's ~ stood out against the sunset.
+silicon|n硅|chemical element used in computer chips|The factory makes processors from thin ~ wafers.
+silky|a丝滑的|very smooth and soft|The lotion left my skin feeling ~.
+silk|n丝绸|smooth fabric made from silkworm fibers|This scarf is woven from pure ~.
+silly|a愚蠢的|showing little thought or judgment|I made a ~ mistake by adding instead of subtracting.
+silver|n银|shiny pale precious metal|The medal is made of solid ~.
+similarity|n相似之处|feature that two things share|One ~ between the twins is their laugh.
+similarly|r同样地|in much the same way|Both groups responded ~ to the treatment.
+similar|a相似的|alike but not exactly the same|These two songs have very ~ melodies.
+simple|a简单的|easy to understand or do|Even a beginner can follow these ~ instructions.
+simplicity|n简洁|quality of being easy to understand|I like the ~ of this one-button design.
+simplification|n简化|process of making something less complex|Removing extra rules allowed a ~ of the application process.
+simplify|v简化|make easier to understand or do|Remove unnecessary steps to ~ the process.
+simply|r仅仅|just or merely|I called ~ to say hello.
+simulate|v模拟|imitate conditions for study or training|Pilots use computers to ~ flying through storms.
+simulation|n模拟|model imitating a real process|The computer ~ showed how a flood might spread.
+simultaneously|r同时|at the same time|Both phones rang ~ at exactly noon.
+simultaneous|a同时发生的|happening at the same time|Two ~ concerts forced fans to choose between them.
+sincerely|r真诚地|with honest feelings|I ~ hope your dream comes true.
+sincere|a真诚的|expressing genuine feelings|Her ~ apology showed real regret.
+sincerity|n真诚|quality of expressing genuine feelings|His honesty convinced me of his ~.
+since|p自从|from a particular past time onward|I've lived here ~ 2018.
+singer|n歌手|person who performs songs|The lead ~ stepped up to the microphone.
+single|a单个的|only one in number|A ~ candle lit the entire room.
+singular|a单数的|referring to just one|“Child” is the ~ form of “children.”
+sing|v唱歌|make music with the voice|Can you ~ the chorus for us?
+sink|v下沉|go below the surface of water|Stones ~ when dropped into a pond.
+sin|n罪孽|act against a religious law|Some religions consider lying a ~.
+sip|n一小口|small amount drunk at once|She took a ~ of tea to check its temperature.
+siren|n警笛|device producing a loud warning sound|We heard the ambulance ~ before seeing its lights.
+sir|n先生|polite way to address a man|Excuse me, ~, you dropped your wallet.
+sister|n姐妹|girl or woman sharing a parent|My older ~ is my parents’ only daughter.
+site|n地点|location where something happens or stands|Workers fenced off the construction ~.
+situated|a位于某处的|located in a particular place|The village is ~ between two rivers.
+situation|n情况|set of circumstances at a particular time|The flood created a dangerous ~ for nearby residents.
+sit|v坐|rest with weight on a seat|Please ~ in the chair beside me.
+size|n尺寸|measure of how large something is|Do you have these shoes in a larger ~?
+skateboard|n滑板|short board mounted on four wheels|He rode his ~ down the ramp.
+skate|v滑冰|move on ice using special boots|We learned to ~ on a frozen lake.
+skating|n滑冰运动|activity of gliding on ice|Ice ~ is popular here when lakes freeze.
+skeleton|n骨骼|framework of bones supporting a body|The museum displayed a complete dinosaur ~.
+skeptical|a持怀疑态度的|doubtful about a claim|I'm ~ of advertisements promising instant success.
+skepticism|n怀疑|attitude of doubting unsupported claims|Scientists greeted the untested claim with ~.
+sketch|n草图|quick drawing with few details|The architect drew a rough ~ of the house.
+skiing|n滑雪运动|sport of gliding over snow on skis|We went downhill ~ at a mountain resort.
+skilled|a熟练的|trained and experienced in a task|Only a ~ carpenter could carve such fine detail.
+skillet|n煎锅|flat pan used for frying|Fry the eggs in a hot iron ~.
+skillful|a技艺高超的|showing great ability in an activity|A ~ pass sent the ball between two defenders.
+skill|n技能|ability developed through training|Cooking is a useful life ~.
+skimp|v节省过度|spend too little on something|Don't ~ on safety equipment to save money.
+skim|v略读|read quickly for main ideas|First ~ the article to understand its main point.
+skinny|a瘦的|very thin in body shape|The rescued dog was so ~ that its ribs showed.
+skin|n皮肤|natural outer covering of the body|Cold air makes the ~ on my hands dry.
+skip|v跳过|leave out an item or activity|If a question is too hard, ~ it for now.
+skirt|n裙子|garment hanging from the waist|She paired a pleated ~ with a blouse.
+ski|v滑雪|glide over snow on long runners|We learned to ~ on a gentle snowy slope.
+skull|n颅骨|bony structure protecting the brain|The helmet protects your ~ during a fall.
+skyline|n天际线|outline of buildings against the sky|New towers changed the city's ~.
+skyrocket|v猛涨|increase suddenly and very rapidly|Hotel prices ~ during the annual festival.
+skyscraper|n摩天大楼|extremely tall city building|The new ~ has more than eighty floors.
+sky|n天空|space seen above the earth|A bright moon lit the night ~.
+slab|n厚板|thick flat piece of hard material|The kitchen counter is a single ~ of marble.
+slack|a松弛的|hanging loosely instead of pulled tight|Pull the rope tighter if it feels ~.
+slam|v猛关|close with sudden force|Please don't ~ the door when you leave.
+slap|v拍打|hit with an open hand|I tried to ~ the mosquito on my arm.
+slavery|n奴隶制|system in which people are owned|Abolitionists campaigned to end ~.
+slave|n奴隶|person forced to live as property|The novel follows a ~ who escapes to freedom.
+sled|n雪橇|vehicle sliding over ice or snow|We rode a ~ down the snowy hill.
+sleek|a光滑流畅的|smooth and elegant in appearance|The sports car has a ~ curved body.
+sleepless|a失眠的|spent without being able to sleep|Exam worries gave me a ~ night.
+sleepy|a困倦的|feeling ready to fall asleep|The warm room made me ~.
+sleep|v睡觉|rest in a state of unconsciousness|I usually ~ eight hours a night.
+sleeve|n袖子|part of clothing covering an arm|Roll up your ~ so I can see your elbow.
+slender|a修长的|gracefully long and thin|The dancer raised her ~ arms above her head.
+slice|n薄片|thin flat piece cut from food|Would you like a ~ of bread?
+slideshow|n幻灯片放映|series of images shown in sequence|We watched a ~ of photos from the trip.
+slide|v滑动|move smoothly along a surface|Watch the penguin ~ across the ice.
+slightly|r稍微|to a small degree|Move the chair ~ to the left.
+slight|a轻微的|small in degree or amount|There is a ~ difference between the two shades.
+slim|a苗条的|attractively thin in build|The tailor adjusted the jacket to fit her ~ figure.
+slippery|a湿滑的|difficult to stand on securely|Be careful on the ~ wet tiles.
+slipper|n拖鞋|soft shoe worn indoors|The dog carried one bedroom ~ downstairs.
+slip|v滑倒|lose one's footing on a surface|Walk slowly so you don't ~ on the ice.
+slit|n狭缝|long narrow opening or cut|Light came through a thin ~ in the curtains.
+slogan|n口号|short memorable phrase promoting an idea|The campaign printed its ~ on every poster.
+slope|n斜坡|ground rising or falling at an angle|The children rolled down a grassy ~.
+slot|n狭长开口|narrow opening for inserting something|Drop your coin into the ~.
+slowdown|n放缓|reduction in speed or activity|A ~ in construction left fewer jobs available.
+slowly|r缓慢地|at a low speed|The snail moved ~ across the path.
+slow|a慢的|moving at a low speed|We got stuck behind a ~ tractor.
+slum|n贫民窟|poor crowded neighborhood with inadequate housing|Many families in the ~ lacked running water.
+sly|a狡猾的|clever at hiding intentions|The ~ fox waited until the farmer left.
+small|a小的|limited in size or amount|The box is too ~ to hold my shoes.
+smartphone|n智能手机|mobile phone that runs apps|I installed a navigation app on my ~.
+smartwatch|n智能手表|wrist device with computer functions|My ~ tracks my steps and displays messages.
+smart|a聪明的|quick to learn or understand|That ~ child solved the puzzle in seconds.
+smash|v砸碎|break violently into pieces|One blow could ~ the glass into pieces.
+smear|v涂抹|spread a substance across a surface|Actors often ~ dark paint under their eyes to look tired.
+smelly|a难闻的|having a strong unpleasant odor|He left his ~ gym socks outside.
+smell|v闻到|notice an odor through the nose|Can you ~ smoke from the kitchen?
+smile|n微笑|friendly expression with raised mouth corners|A warm ~ spread across her face.
+smog|n烟雾污染|dirty haze caused by air pollution|Thick ~ hid the city skyline.
+smoker|n吸烟者|person who regularly uses cigarettes|My uncle was a heavy ~ before he quit.
+smoke|n烟|cloud produced when something burns|Black ~ rose from the burning shed.
+smoothly|r顺利地|without difficulty or interruption|The ceremony went ~ without a single delay.
+smooth|a光滑的|having an even surface without bumps|The polished stone felt ~ to the touch.
+smuggle|v走私|carry goods across borders illegally|They tried to ~ rare birds through customs.
+snack|n零食|small amount eaten between meals|I packed an apple for an afternoon ~.
+snail|n蜗牛|slow creature with a coiled shell|A ~ left a shiny trail on the path.
+snake|n蛇|long reptile without legs|A ~ slid through the grass, flicking its tongue.
+snap|v折断|break suddenly with a sharp sound|Dry twigs ~ easily underfoot.
+snatch|v一把夺走|grab quickly and suddenly|A gull tried to ~ my sandwich.
+sneaker|n运动鞋|casual shoe with a rubber sole|The lace on my left ~ came undone.
+sneak|v偷偷溜走|move quietly to avoid being noticed|We tried to ~ past the sleeping dog.
+sneeze|v打喷嚏|expel air suddenly through the nose|Pepper always makes me ~.
+sniff|v嗅|draw air in through the nose|The dog bent down to ~ my shoes.
+snore|v打鼾|breathe noisily while asleep|I could hear my brother ~ through the wall.
+snowball|n雪球|ball of packed snow|She threw a ~ that broke apart on my coat.
+snowboard|n滑雪板|single wide board for riding on snow|Both boots are strapped to the same ~.
+snowfall|n降雪量|amount of snow that falls|The weather station recorded ten centimeters of ~.
+snowflake|n雪花|single crystal or cluster of ice|A six-pointed ~ landed on my glove.
+snowman|n雪人|human figure made of snow|We gave our ~ a carrot nose.
+snowstorm|n暴风雪|storm with heavy snow and wind|The ~ buried the road under deep drifts.
+snowy|a下雪的|having or covered with snow|We went sledding on a ~ afternoon.
+snow|n雪|soft white ice crystals falling from clouds|Fresh ~ covered the rooftops in white.
+soak|v浸泡|leave something in liquid|Let the beans ~ in water overnight.
+soap|n肥皂|substance used for washing|Wash your hands with ~ and water.
+soar|v翱翔|fly high with little effort|We watched eagles ~ above the canyon.
+sober|a清醒的|unaffected by alcohol|The driver drank only water and stayed ~.
+sob|v抽泣|cry with short catching breaths|The lost child began to ~ between gasps.
+soccer|n足球运动|team sport played by kicking a ball|A standard ~ match has two halves of 45 minutes each.
+sociable|a好交际的|enjoying the company of others|Our ~ neighbor loves meeting new people.
+socialism|n社会主义|system favoring collective ownership of production|In economics class, we compared capitalism and ~.
+socialist|n社会主义者|supporter of collective ownership of production|As a ~, she argued for public ownership of major industries.
+socialize|v社交|spend time interacting with others|The welcome party lets new students ~ after class.
+socially|r在社交方面|in interactions with other people|He feels more confident ~ after joining the club.
+social|a社交的|involving activities with other people|The club organizes ~ events for new students.
+society|n社会|people living together in organized communities|Education plays a vital role in modern ~.
+sociologist|n社会学家|expert studying human groups and institutions|The ~ interviewed families about changing social roles.
+sociology|n社会学|study of human groups and institutions|In ~ class we studied how families shape society.
+socket|n插座|opening where an electrical plug fits|Plug the lamp into the wall ~.
+sock|n短袜|knitted covering for the foot|I found the missing ~ inside my shoe.
+soda|n汽水|sweet fizzy soft drink|He opened a can of orange ~.
+sodium|n钠|chemical element with the symbol Na|Table salt contains ~ and chlorine.
+sofa|n沙发|long padded seat for several people|We sat together on the living room ~.
+soften|v使变软|make less hard or stiff|Warm water will ~ the dried beans.
+softly|r轻声地|in a quiet gentle way|She spoke ~ to the sleeping baby.
+software|n软件|programs used by a computer|Install the editing ~ before opening this file.
+soft|a柔软的|easy to press or bend|The pillow felt ~ beneath my head.
+soil|n土壤|upper earth layer where plants grow|Plant the seeds in moist ~.
+solar|a太阳的|relating to the sun|Rooftop ~ panels turn sunlight into electricity.
+soldier|n士兵|member of an army|The young ~ wore an army uniform.
+solely|r仅仅|only and without anything else|The team relies ~ on donations for funding.
+solemnly|r庄重地|in a serious and formal manner|The witnesses ~ promised to tell the truth.
+solemn|a庄重的|serious and formal in manner|Everyone stood in ~ silence at the memorial.
+sole|a唯一的|only one of its kind|She was the ~ survivor of the crash.
+solidarity|n团结|unity based on common interests|Workers marched together in ~ with striking nurses.
+solid|a固体的|having a definite shape and volume|Ice is water in its ~ state.
+solitary|a独自的|living or occurring alone|A ~ traveler stood alone on the platform.
+solitude|n独处|state of being alone|She enjoyed the peace and ~ of her mountain cabin.
+soloist|n独唱者|performer singing a part alone|The choir fell silent as the ~ began her verse.
+solo|n独奏|piece performed by one musician|The violinist played a beautiful ~.
+soluble|a可溶的|able to dissolve in liquid|Sugar is ~ in water.
+solution|n解决办法|an answer to a problem|A second bus seemed the simplest ~ to overcrowding.
+solvent|n溶剂|a liquid that dissolves substances|The ink will dissolve in a mild ~.
+solve|v解答|find the answer to|Can you ~ this puzzle without looking at the clues?
+somebody|p某人|a person of unknown identity|I heard ~ knocking but couldn't see a face.
+someday|r有朝一日|at an unspecified future time|I hope to climb that mountain ~.
+somehow|r以某种方式|in a way nobody knows|The kitten ~ escaped from the locked room.
+someone|p有人|an unspecified person|Could ~ hold the ladder while I climb?
+something|p某事物|an object of uncertain identity|There's ~ shiny under the sofa.
+sometimes|r有时|on certain occasions|I usually walk but ~ I take the bus.
+sometime|r改天|at an unspecified time|Let's have coffee ~ next week.
+somewhat|r略微|to a moderate extent|The jacket is ~ tight around my shoulders.
+somewhere|r在某处|in an unspecified place|My keys must be ~ in this room.
+some|p一些|an unspecified amount of|We still have ~ rice left for dinner.
+song|n歌曲|music with words to sing|Everyone joined in the last verse of the ~.
+sonnet|n十四行诗|a poem of fourteen lines|Our teacher asked us to write a fourteen-line ~.
+son|n儿子|a boy or man in relation to his parents|Their youngest ~ is a brother to three girls.
+soon|r不久|after a short time|Hurry back! Dinner will be ready ~.
+soothe|v安抚|help someone feel calmer|A familiar voice can ~ a frightened baby.
+sophisticated|a精密的|complex and highly advanced|The lab uses ~ sensors to detect tiny vibrations.
+sophomore|n大二学生|a second-year college student|As a college ~, I now mentor first-year students.
+sore|a疼痛的|painful when touched or used|My legs felt ~ after the long hike.
+sorrowful|a悲伤的|full of sadness|A ~ tune played as the mourners left.
+sorrow|n悲痛|a feeling of deep sadness|She wrote of her ~ at losing her sister.
+sorry|a抱歉的|feeling regret for a mistake|I'm ~ I broke your favorite mug.
+sort|v分类|arrange things into groups|Please ~ these buttons by size and color.
+soul|n灵魂|the spiritual part of a person|In the legend, his ~ lives on after death.
+soundtrack|n电影配乐|music recorded for a film|I bought the movie's ~ to hear the opening song again.
+sound|n声音|something heard by the ear|The sharp ~ of breaking glass woke us.
+soup|n汤|a liquid dish often served hot|She ladled hot tomato ~ into two bowls.
+source|n来源|the place something comes from|We traced the stream to its ~ in the hills.
+sour|a酸的|having a sharp acidic taste|The lemon was too ~ to eat alone.
+southeast|n东南方|the direction between south and east|A diagonal road leads ~ from the northwest corner.
+southern|a南部的|in or near the south|Our island's ~ coast faces Antarctica.
+southwest|n西南方|the direction between south and west|From the northeast gate, walk ~ across the park.
+south|n南方|the direction opposite north|The compass needle pointed north, so we turned ~.
+souvenir|n纪念品|an object kept to remember somewhere|I brought home a shell necklace as a ~.
+sovereignty|n主权|power to govern oneself|The treaty recognized the island's ~ over its territory.
+sow|v播种|put seeds into soil|Farmers ~ wheat seeds in neat rows.
+soybean|n大豆|a bean used to make tofu|A single ~ can grow into a plant with many pods.
+spacecraft|n航天器|a vehicle for travel beyond Earth|The unmanned ~ sent photos from orbit.
+spaceship|n宇宙飞船|a vessel for traveling between planets|The aliens landed their ~ on our roof.
+spacesuit|n宇航服|protective clothing worn by astronauts|The astronaut checked her ~ before leaving the capsule.
+space|n空间|room available for something|Is there enough ~ for a desk by the bed?
+spacious|a宽敞的|having plenty of room|The hall is ~ enough for eighty dancers.
+spade|n铲子|a digging tool with a flat blade|Use a ~ to dig holes for the trees.
+span|v跨越|stretch from side to side across|Two wooden bridges ~ the narrow river.
+spare|a备用的|kept for possible extra use|I keep a ~ key in my backpack.
+sparkle|v闪闪发光|shine with small flashes of light|Dewdrops ~ like diamonds in the sun.
+spark|n火花|a tiny glowing particle|One ~ from the campfire set the grass alight.
+sparse|a稀疏的|thinly scattered over an area|Vegetation is ~ on these dry rocky slopes.
+spatial|a空间的|relating to position and distance|Reading maps requires good ~ awareness.
+speaker|n演讲者|someone who addresses an audience|The first ~ took questions after her talk.
+speak|v说话|use one's voice to communicate|Please ~ louder so everyone can hear you.
+spear|n矛|a long pointed hunting weapon|The hunter threw a wooden ~ at the target.
+specialist|n专家|an expert in one field|My doctor referred me to a heart ~.
+specialization|n专业方向|a particular field of expertise|Her area of ~ is ancient Greek art.
+specialize|v专攻|focus on one particular field|After medical school she plans to ~ in surgery.
+specially|r特地|for a particular purpose|These gloves were ~ designed for handling hot metal.
+specialty|n拿手菜|a dish made particularly well|Our chef's ~ is duck with orange sauce.
+special|a特别的|different from the ordinary|We save these plates for ~ occasions.
+species|n物种|a distinct group of living organisms|Scientists discovered a new ~ of frog in the forest.
+specifically|r特意地|for one precise purpose|I came here ~ to see the rare manuscripts.
+specific|a具体的|precise and clearly identified|Give a ~ date instead of saying next month.
+specify|v明确说明|state exactly what is required|Please ~ your preferred seat when booking.
+specimen|n样本|an example collected for study|Each plant ~ carried a label with its collection date.
+spectacle|n壮观景象|an impressive sight or show|Fireworks over the harbor made a dazzling ~.
+spectacular|a壮观的|extremely impressive to see|The waterfall looks ~ after heavy rain.
+spectator|n观众|someone watching a public event|One excited ~ ran onto the field.
+spectrum|n范围|a full range of possibilities|The survey covered a wide ~ of political views.
+speculate|v推测|form guesses from limited evidence|Without the missing pages, historians can only ~.
+speculation|n猜测|a guess without firm evidence|The secret meeting fueled ~ about a merger.
+speech|n演讲|a formal talk to an audience|She gave a short ~ at graduation.
+speeding|n超速行驶|driving faster than legally allowed|The driver got a ticket for ~ in a school zone.
+speed|n速度|how fast something moves|The train reached a ~ of 200 kilometers per hour.
+spelling|n拼写|the letter order in a word|Check the ~ of each name before printing.
+spell|v拼写|give the letters of a word|Could you ~ your last name for me?
+spend|v花费|use money to buy something|I can only ~ ten dollars on lunch.
+sphere|n球体|a perfectly round solid shape|Roll the clay into a smooth ~.
+spice|n香料|a plant product that flavors food|Cinnamon is the main ~ in these cookies.
+spicy|a辛辣的|having a hot peppery flavor|Those chilies made the sauce too ~ for me.
+spider|n蜘蛛|an eight-legged creature that spins silk|A ~ caught a fly in its web.
+spike|n激增|a sudden sharp increase|The heat wave caused a ~ in electricity use.
+spill|v洒出|accidentally let liquid flow out|Walk slowly or you'll ~ the soup.
+spinach|n菠菜|a leafy green vegetable|She stirred baby ~ into the soup until the leaves wilted.
+spine|n脊柱|the bones along the back|Your ~ runs from the base of your skull down your back.
+spin|v旋转|turn around and around quickly|Watch the wheel ~ as the bike speeds up.
+spiral|n螺旋形|a curve winding around a center|The snail's shell forms a tight ~.
+spirited|a充满活力的|full of enthusiasm and energy|The dancers gave a ~ performance despite the heat.
+spiritual|a精神上的|relating to the soul or beliefs|Many pilgrims seek ~ guidance at the temple.
+spirit|n精神|the attitude shared by a group|The players showed great team ~ by helping one another.
+spite|n恶意|a wish to hurt someone|He hid her keys out of ~ after their quarrel.
+spit|v吐出|force something out of the mouth|Please ~ the cherry pits into this bowl.
+splashy|a引人注目的|designed to attract attention|The film opened with a ~ advertising campaign.
+splash|v溅洒|send drops of liquid flying|Children love to ~ water at each other.
+splendid|a极好的|extremely good or impressive|Our balcony offers a ~ view of the bay.
+split|v分摊|divide into separate shares|Let's ~ the bill equally among the four of us.
+spoil|v剧透|ruin enjoyment by revealing surprises|Don't ~ the ending! I'm still reading.
+spoken|a口头的|expressed aloud rather than in writing|The exam includes a test of ~ English.
+spokesman|n男发言人|a man representing an organization publicly|The company ~ read an official statement to reporters.
+spokesperson|n发言人|someone authorized to speak for others|The union chose Ana as its ~ for the talks.
+sponge|n海绵|a soft material that absorbs liquid|Wipe the wet counter with a dry ~.
+sponsor|v赞助|provide financial support for an event|A local bank agreed to ~ our race.
+spontaneous|a自发的|happening without advance planning|The surprise announcement drew ~ applause from the audience.
+spoonful|n一勺的量|as much as one spoon holds|Add a ~ of honey to your tea.
+spoon|n勺子|a small bowl with a handle|He stirred his tea with a silver ~.
+sportsman|n男运动员|a man who competes in sports|The retired ~ now coaches young athletes.
+sportswear|n运动服|clothes designed for physical exercise|The store sells ~ including running shorts and tracksuits.
+sport|n体育运动|a physical game with rules|Which team ~ do you prefer, soccer or basketball?
+spotless|a一尘不染的|completely clean and free of marks|After hours of scrubbing, the kitchen was ~.
+spotlight|n聚光灯|a lamp producing a narrow beam|A single ~ followed the dancer across the stage.
+spot|n斑点|a small round mark|The white dog has one black ~ on its ear.
+spouse|n配偶|a husband or wife|Married employees may bring a ~ to dinner.
+spray|v喷洒|scatter liquid in tiny drops|Use this bottle to ~ water on the leaves.
+spread|v涂抹|apply a thin even layer|Use the back of a spoon to ~ tomato sauce over the pizza base.
+springboard|n跳板|a flexible board for diving|The diver bounced twice on the ~ before jumping.
+springtime|n春季|the season of renewed plant growth|In ~ the orchard turns pink with blossoms.
+spring|n春天|the season following winter|The snow melts and flowers bloom in ~.
+sprinkler|n洒水器|a device that sprays water|The lawn ~ turns on every morning at six.
+sprinkle|v撒|scatter small amounts over something|Gently ~ sesame seeds over the bread.
+sprint|v冲刺|run fast over a short distance|Save enough energy to ~ the final fifty meters.
+sprout|v发芽|begin to grow from a seed|The beans should ~ in a few days.
+spur|v激励|encourage someone to take action|A little praise may ~ children to try again.
+spy|n间谍|someone who secretly gathers information|The ~ sent coded reports to a foreign government.
+squad|n小队|a small organized team|The coach picked a ~ of twelve players.
+square|n正方形|a shape with four equal sides and right angles|Draw a ~ with each side five centimeters long.
+squash|v压扁|crush something until it becomes flat|Don't ~ the sandwiches under those heavy bottles.
+squeeze|v挤压|press firmly from opposite sides|Gently ~ the lemon to release its juice.
+squirrel|n松鼠|bushy-tailed rodent that climbs trees|I watched a gray ~ race up a tree with a nut in its mouth.
+stability|n稳定性|the ability to remain steady|A wide base gives the lamp greater ~.
+stable|a稳定的|unlikely to move or change|Keep the temperature ~ while the eggs hatch.
+stab|v刺|push a pointed object into|Use a fork to ~ each potato before baking.
+stack|n一摞|a pile arranged in layers|A tall ~ of plates stood beside the sink.
+stadium|n体育场|a sports ground surrounded by seats|Fans packed the ~ for the cup final.
+staff|n全体员工|the employees of an organization|The hotel ~ wear matching blue uniforms.
+stage|n舞台|a platform for public performances|The actors bowed on ~ after the play.
+stain|n污渍|a mark difficult to remove|The coffee left a dark ~ on my shirt.
+staircase|n楼梯|a set of steps connecting floors|A winding ~ leads to the attic.
+stair|n一级楼梯|one step in a staircase|The bottom ~ creaks under my foot.
+stake|n利益关系|a personal interest in an outcome|Every parent has a ~ in the school's future.
+stale|a不新鲜的|no longer fresh to eat|The bread went ~ in the open bag.
+stall|n摊位|a small stand selling goods|She sells peaches at a market ~.
+stamina|n耐力|the ability to sustain effort|Running a marathon requires considerable ~.
+stamp|n邮票|a small label paying for postage|Stick a ~ on the envelope before mailing it.
+stance|n立场|an opinion held on an issue|The mayor explained her ~ on raising taxes.
+standard|n标准|a level used to judge quality|Every helmet must meet the same safety ~.
+standing|n声望|a person's reputation within a group|Years of good work earned her high ~ in the community.
+standpoint|n立场|a particular way of viewing something|From a financial ~, renting made more sense.
+stand|v站立|be upright on one's feet|Please ~ up when the judge enters.
+staple|n主食|a basic food eaten regularly|Rice is a dietary ~ in many countries.
+stare|v凝视|look fixedly for some time|It's rude to ~ at strangers on the bus.
+starry|a繁星满天的|filled with visible stars|We camped under a clear ~ sky.
+startle|v使惊吓|surprise someone suddenly|A sudden flash may ~ the horses.
+startup|n初创公司|a newly established business|The tech ~ hired its first employee in March.
+start|v开始|begin doing something|We should ~ cooking an hour before dinner.
+starvation|n饥饿|extreme suffering from lack of food|Emergency grain supplies saved thousands from ~.
+starve|v挨饿|suffer from too little food|Without fresh leaves, the caterpillars may ~.
+star|n恒星|a massive glowing ball of gas|The Sun is the nearest ~ to Earth.
+statement|n声明|an official written or spoken announcement|The company issued a ~ denying the rumor.
+statesman|n政治家|a respected and experienced political leader|The veteran ~ negotiated peace between the two nations.
+state|v陈述|express something clearly in words|Please ~ your name and address for the record.
+static|a静止不变的|showing no movement or change|Prices remained ~ for months before rising in May.
+stationary|a静止的|remaining in one position|The bus was completely ~ when we boarded.
+stationery|n文具|materials used for writing|The ~ shop sells envelopes, pens and paper.
+station|n车站|a place where trains stop|Meet me at the ~ before the train leaves.
+statistical|a统计学的|relating to numerical data analysis|We used ~ methods to compare average scores.
+statistics|n统计学|the study of collecting and interpreting data|Our ~ course covers probability and sampling.
+statistic|n统计数字|a numerical fact about a group|One ~ stood out in the report on school attendance.
+statue|n雕像|a three-dimensional figure made by an artist|A bronze ~ of the poet stands outside the library.
+status|n状态|the current condition of something|Check your flight ~ online for possible delays.
+statute|n成文法|a written law passed by lawmakers|A new ~ bans dumping waste in rivers.
+stay|v停留|remain in a place|We'll ~ here until the storm passes.
+steadily|r稳步地|at a regular continuous rate|Sales rose ~ by two percent each month.
+steady|a平稳的|regular and without sudden changes|The runners kept a ~ pace throughout the race.
+steak|n牛排|a thick cut of beef|How would you like your ~ cooked, rare or medium?
+stealth|n隐秘行动|movement intended to avoid notice|The fox approached its prey with remarkable ~.
+steal|v偷窃|take something without the owner's permission|A thief tried to ~ my bike last night.
+steamer|n蒸锅|a cooker using hot water vapor|Place the dumplings in a bamboo ~ above boiling water.
+steam|n蒸汽|hot water in gas form|A jet of ~ escaped from the boiling kettle.
+steel|n钢|a strong alloy made mainly from iron|The bridge rests on beams of reinforced concrete and ~.
+steep|a陡峭的|rising at a sharp angle|The hill was too ~ to cycle up.
+steer|v掌舵|control the direction of a vehicle|Use the wheel to ~ the boat toward shore.
+stem|n茎|the main stalk of a plant|Cut the rose ~ just below a leaf.
+step|n步骤|one action in a process|The first ~ in baking is to weigh the ingredients.
+stereo|n立体声音响|equipment that plays two-channel sound|He connected two speakers to his new ~.
+stern|a严厉的|very serious and strict|The teacher gave us a ~ warning about cheating.
+sticker|n贴纸|a label with an adhesive back|Peel the ~ off and put it on your notebook.
+sticky|a黏的|tending to cling to surfaces|The spilled syrup left the floor ~.
+stick|v粘贴|attach using something adhesive|Use glue to ~ the photo onto the card.
+stiffen|v变硬|become harder or less flexible|Wet towels can ~ as they freeze outside.
+stiff|a僵硬的|difficult to bend or move|My neck feels ~ after hours at the computer.
+still|r仍然|continuing up to the present|It's midnight and the neighbors are ~ awake.
+stimulate|v激发|encourage greater activity or interest|A good question can ~ lively debate.
+stimulus|n刺激物|something that produces a response|Bright light is a ~ that makes pupils shrink.
+stingy|a吝啬的|unwilling to spend or share|My uncle is too ~ to leave a tip.
+sting|v蜇|hurt with a sharp pointed organ|Bees may ~ if you disturb their hive.
+stink|v散发臭味|smell very unpleasant|My socks ~ after a long run.
+stir|v搅拌|mix by moving a spoon around|Please ~ the soup so it cooks evenly.
+stitch|n针脚|one loop of sewing thread|A single loose ~ let the seam open.
+stocking|n长筒袜|a long close-fitting leg covering|She found a hole in her left silk ~.
+stock|n库存|goods kept ready for sale|Sorry, this size is out of ~ until Friday.
+stomach|n胃|the organ that digests swallowed food|My ~ felt full after two bowls of noodles.
+stone|n石头|a hard piece of rock|He skipped a flat ~ across the lake.
+stony|a多石的|covered with small rocks|Wear sturdy boots on this ~ path.
+stool|n凳子|a seat without a back|The pianist adjusted the height of her ~.
+stoop|v弯腰|bend the upper body forward|I had to ~ to enter the low doorway.
+stoppage|n中断|a temporary interruption of activity|The strike led to a brief work ~.
+stop|v停止|bring an activity to an end|Please ~ typing while I record the interview.
+storage|n储存空间|space for keeping things|The cupboard provides extra ~ for pots and pans.
+storefront|n店面|the front of a shop|They painted the ~ blue to attract customers.

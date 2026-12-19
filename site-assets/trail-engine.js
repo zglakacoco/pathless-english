@@ -3,6 +3,7 @@
 (() => {
 'use strict';
 const day=86400000;
+const atlas=()=>window.PathlessAtlas;
 const normal=v=>String(v??'').toLowerCase().normalize('NFKC').trim().replace(/\s+/g,' ');
 const clean=v=>String(v||'').replace(/[{}]/g,'');
 const unique=q=>q?.answer&&q.distractors?.length===3&&new Set([q.answer,...q.distractors].map(normal)).size===4;
@@ -38,6 +39,7 @@ function library(curated,topics){
     if(!normal(sentence).includes(normal(r.word)))recall.text+=' · '+sentence;
     recall.text+=' ('+r.word[0]+'…)';
   }
+  if(atlas())list.push(...atlas().rows);
   return list;
 }
 function fresh(){return {v:3,stats:{},pins:[],recent:[],level:1,round:null,scope:'smart',total:0,lists:[],exposed:{}}}
@@ -59,20 +61,33 @@ function stage(s){
 }
 const validId=(st,key)=>Object.prototype.hasOwnProperty.call(st.stats,key)?st.stats[key]:null;
 function inScope(st,row,scope){
+  if(scope==='atlas')return row.atlas;
+  if(scope==='focus')return row.atlas&&!!row.phrase;
+  if(scope==='repair')return row.atlas&&validId(st,row.key)?.weak;
+  if(scope==='notes')return row.atlas&&row.noted;
+  if(scope==='novel')return row.atlas&&row.extra;
+  if(scope.startsWith('band:'))return row.atlas&&row.band===Number(scope.slice(5));
   if(scope.startsWith('list:'))return !!st.lists.find(x=>'list:'+x.id===scope)?.keys.includes(row.key);
   return scope==='smart'||scope==='core'&&row.custom||scope==='pins'&&st.pins.includes(row.key)||
    scope==='weak'&&validId(st,row.key)?.weak||scope==='topic:'+row.topic;
 }
 function candidates(st,lib,now,scope='smart',seen=[],includeFuture=false){
-  const avoid=new Set(seen),out=[];
+  const avoid=new Set(seen),out=[],pins=new Set(st.pins);
+  const selected=scope.startsWith('list:')?new Set(st.lists.find(x=>'list:'+x.id===scope)?.keys):null;
+  const held=st.coach?.held||{};
+  const studied=scope==='smart'&&atlas()?new Set(Object.keys(st.stats).filter(k=>k.startsWith('a:')).map(k=>k.slice(2))):null;
   for(let i=0;i<lib.length;i++){
     const r=lib[i],s=validId(st,r.key);
-    if(!inScope(st,r,scope)||avoid.has(normal(r.word)))continue;
+    if((selected?!selected.has(r.key):scope==='pins'?!pins.has(r.key):!inScope(st,r,scope))||avoid.has(r.atlas?r.word:normal(r.word)))continue;
+    if(r.atlas&&Object.hasOwn(held,r.word))continue;
+    if(!s&&!r.atlas&&!r.custom&&studied?.has(normal(r.word)))continue;
     if(s&&s.due>now&&!includeFuture)continue;
+    if(r.atlas&&st.exposed[r.key]>now&&!includeFuture&&!selected)continue;
     let score=s&&s.due<=now?140+(s.weak?40:0)+Math.min(12,(now-s.due)/day):s?-12:0;
-    if(st.pins.includes(r.key))score+=17;
+    if(pins.has(r.key))score+=17;
     if(r.custom)score+=20;
-    score-=Math.abs(st.level-r.level)*7;
+    if(r.atlas)score+=atlas().score(st,r,s,now);
+    else score-=Math.abs(st.level-r.level)*7;
     if(scope==='smart'&&!r.custom&&i%31===(st.total%31))score+=2;
     out.push({r,score});
   }
@@ -80,10 +95,11 @@ function candidates(st,lib,now,scope='smart',seen=[],includeFuture=false){
 }
 function start(st,lib,now,scope='smart',only=null){
   if(st.round&&!st.round.finished)return false;
-  const list=only?lib.filter(r=>r.key===only):candidates(st,lib,now,scope,[],['pins','weak'].includes(scope));
+  const list=only?lib.filter(r=>r.key===only&&!atlas()?.held(st,only)):candidates(st,lib,now,scope,[],['pins','weak','repair'].includes(scope));
   const early=scope.startsWith('list:')&&!list.length;
   if(early)list.push(...candidates(st,lib,now,scope,[],true));
-  const goal=Math.min(5,new Set(list.map(x=>normal(x.word))).size);
+  const size=atlas()&&['atlas','focus','novel','notes','repair'].includes(scope)||scope.startsWith('band:')?atlas()?.model(st).goal||5:5;
+  const goal=Math.min(size,new Set(list.map(x=>normal(x.word))).size);
   if(!goal)return false;
   st.scope=scope;
   st.round={scope,early,goal,seen:[],answers:[],retry:[],current:null,finished:false,only};
@@ -98,11 +114,12 @@ function advance(st,lib,now,random=Math.random){
     const ask=run.retry.shift();
     row=lib.find(r=>r.key===ask.key);qi=ask.qi;
   }else if(run.seen.length<run.goal){
-    const pool=candidates(st,lib,now,run.scope,run.seen,run.early||['pins','weak'].includes(run.scope));
+    const pool=candidates(st,lib,now,run.scope,run.seen,run.early||['pins','weak','repair'].includes(run.scope));
     row=run.only?lib.find(r=>r.key===run.only):pool[0];
     if(row){
       const s=validId(st,row.key);
-      if(s&&s.due<=now&&!run.only&&!(st.exposed[row.key]>now)){
+      if(row.atlas&&!run.only)qi=atlas().select(st,row,s,now);
+      else if(s&&s.due<=now&&!run.only&&!(st.exposed[row.key]>now)){
         const unseen=row.questions.findIndex((q,i)=>q.type==='transfer'&&!(s.seen&(1<<i)));
         qi=!s.transfer&&unseen>=0?unseen:s.next;
       }else if(s)qi=0;
@@ -113,7 +130,10 @@ function advance(st,lib,now,random=Math.random){
   const q=row.questions[qi],s=validId(st,row.key);
   const order=q.options.map((_,i)=>i);
   for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-  const mode=repeat?'retry':!s?'new':run.only?'warmup':s.due<=now?'due':'warmup';
+  // An already studied fact seen again in the dictionary is practice.
+  // That lookup should not erase its earlier independent evidence.
+  const previewed=row.atlas&&st.exposed[row.key]>now;
+  const mode=repeat?'retry':!s?'new':run.only||previewed?'warmup':s.due<=now?'due':'warmup';
   run.current={key:row.key,qi,order,mode,revisit:q.type==='transfer'&&!!(s?.seen&(1<<qi)),hint:false,study:(!!run.only&&!s)||(!repeat&&st.exposed[row.key]>now),guess:false,result:null};
   return true;
 }
@@ -128,7 +148,13 @@ function answer(st,lib,given,now){
   const success=correct&&independent;
   const r={key:a.key,given:typeof given==='string'?given.slice(0,100):given,qi:a.qi,mode:a.mode,hint:a.hint,study:a.study,guess:a.guess,correct,independent,unknown,at:now};
   const s=st.stats[row.key]??{visits:0,tier:0,correct:0,miss:0,help:0,tries:0,weak:false,transfer:false,delay:false};
-  if(a.mode==='new'||a.mode==='due'){
+  if(row.atlas){
+    // The comparison card reveals the selected distractor's definition and
+    // example. It cannot come straight back as an unassisted new word.
+    if(q.peers&&given>0)expose(st,[atlas().rows[q.peers[given-1]].key],now);
+    atlas().assess(st,row,a,r,s,now);
+  }
+  else if(a.mode==='new'||a.mode==='due'){
     s.visits+=1;s.weak=!success;
     if(success)s.correct++;else if(independent)s.miss++;else s.help++;
     if(a.mode==='due'&&success&&now-s.last>=day){
@@ -155,8 +181,9 @@ function answer(st,lib,given,now){
   return r;
 }
 function summary(st,lib,now){
-  const all=Object.values(st.stats);
-  return {count:all.length,weak:all.filter(s=>s.weak).length,due:all.filter(s=>s.due<=now).length,
+  const all=Object.entries(st.stats).filter(([k])=>!atlas()?.held(st,k))
+    .map(([k,s])=>k.startsWith('a:')&&st.exposed[k]>s.due?{...s,due:st.exposed[k]}:s);
+  return {count:Object.keys(st.stats).length,weak:all.filter(s=>s.weak).length,due:all.filter(s=>s.due<=now).length,
     verified:all.filter(s=>s.transfer&&!s.weak).length,
     next:Math.min(...all.filter(s=>s.due>now).map(s=>s.due),Infinity),
     usable:candidates(st,lib,now).length};
@@ -164,8 +191,12 @@ function summary(st,lib,now){
 // Compact per-sense counters keep a full catalogue well below the workspace limit.
 const fields=['visits','tier','correct','miss','help','tries','weak','transfer','delay','due','last','next','seen'];
 function pack(st){
-  const stats=Object.fromEntries(Object.entries(st.stats).map(([k,s])=>[k,fields.map(f=>s[f]??0)]));
-  return JSON.stringify({...st,stats});
+  const stats={},small=[];
+  for(const [k,s] of Object.entries(st.stats)){
+    if(k.startsWith('a:')&&atlas())small.push(atlas().encode(k,s));
+    else stats[k]=fields.map(f=>s[f]??0);
+  }
+  return JSON.stringify({...st,stats,...(small.length?{a4:small.join(',')}:{})});
 }
 function unpack(raw){
   const st=JSON.parse(raw);
@@ -174,6 +205,14 @@ function unpack(raw){
   st.exposed=st.exposed&&typeof st.exposed==='object'?st.exposed:{};
   for(const [key,s] of Object.entries(st.stats)){
     if(Array.isArray(s))st.stats[key]=Object.fromEntries(fields.map((f,i)=>[f,s[i]]));
+  }
+  if(st.a4){
+    if(!atlas())throw Error('Atlas data is missing');
+    for(const line of st.a4.split(',')){
+      const [k,s]=atlas().decode(line);
+      st.stats[k]=s;
+    }
+    delete st.a4;
   }
   return st;
 }

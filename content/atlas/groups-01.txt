@@ -1,0 +1,720 @@
+borrow lend owe repay invest save earn spend waste purchase rent sell cost afford donate
+accept except expect respect inspect reject approve ignore refuse suggest request demand
+rise raise arise lift fall decrease decline double maintain expand reduce recover accelerate
+win lose beat defeat compete train represent qualify draw match cheer support score
+look see stare glance watch notice recognize observe examine discover hide search spot
+listen hear whisper shout pronounce speak explain mention describe discuss argue interrupt
+say tell ask speak call repeat warn invite reply advise answer inform announce
+affect effect influence prevent protect create destroy avoid enable disturb change improve damage
+conclude propose suggest infer assume prove predict calculate estimate compare establish question test
+claim admit deny promise accuse defend insist demand confirm blame object warn complain
+apply employ hire appoint retire resign promote dismiss train recruit reward quit
+include exclude contain cover separate combine consist belong involve remove attach add
+appear disappear arrive leave enter return escape depart cross reach head travel move
+offer supply send receive return collect deliver charge raise store distribute purchase
+find lose miss remember forget understand learn teach remind recognize explain imagine
+allow forbid permit encourage force persuade order require refuse choose decide prefer
+mean intend consider realize wonder think remember expect understand agree believe admire regret
+admit accept blame forgive praise apologize encourage criticize respect doubt trust hate
+abolish enforce violate restrict approve pass amend introduce obey ignore propose
+bring take carry fetch send drop catch throw lift push pull pick hold drag turn
+burn freeze melt boil heat cool bake cook roast fry steam pour stir mix
+take make do get give put keep cause hold bring offer call set draw
+attach remove replace connect break adjust install repair fix build assemble lock
+check correct edit translate publish subscribe advertise copy print review record report
+found build establish manage design expand open join close develop fail run sell increase
+delay cancel arrange attend schedule plan postpone finish complete choose discuss start
+enter upload search transfer download type record update save delete print install store connect
+calculate divide multiply subtract add count estimate measure weigh total round compare
+treat cure recover examine diagnose prevent suffer heal injure protect operate breathe exercise
+strike crash burst explode flood sweep shake damage sink blow spread collapse rescue
+compete cooperate collaborate concentrate contribute communicate compare conflict complain compromise
+reserve book order serve pay tip eat taste cancel select arrange invite host attend
+collect recycle throw repair replace reuse preserve waste conserve reduce consume pollute protect
+agree argue deny object protest complain advise approve announce declare decide vote judge
+continue stop begin interrupt finish repeat pause restore remain change last wait resume
+join attend participate organize enter win vote run hold prepare host plan lead
+visit travel stay explore reach arrive miss depart leave follow direct guide choose
+walk run jump climb dance fly ride drive sail swim hike dive row slide stand
+push pull roll press stretch bend shake swing drag slide flow float spin strike
+choose select prefer consider compare avoid decide need want hope guess wonder expect
+understand notice learn memorize examine interpret summarize solve predict revise practice
+admire attract deserve impress respect blame praise appreciate please encourage frighten
+improve reduce increase damage repair save spend share invest divide distribute cut raise
+combine compare collect classify identify separate connect divide group arrange count order
+challenge question explain prove doubt support contradict dismiss argue investigate accuse answer
+affect reflect attract create observe stretch replace draw represent follow copy refuse demand
+claim declare complain explain announce offer report admit agree refuse promise predict
+bring remove keep choose prepare order serve avoid protect throw pour turn wash
+pay cost spend earn gain lose waste change improve fill deliver rent borrow trade
+start change improve prevent stop fail expect achieve accept continue create recognize
+student pupil teacher classmate principal tutor doctor nurse patient parent child guest host neighbor
+actor director singer musician drummer composer dancer writer designer artist painter poet editor author
+lawyer judge mayor president senator minister officer soldier citizen prisoner witness victim
+driver pilot captain passenger traveler tourist guide athlete coach referee player winner member leader
+scientist biologist researcher physician engineer professor journalist historian psychologist economist
+customer owner manager employee worker employer seller shopper cashier waiter chef assistant client partner
+son daughter uncle aunt cousin sister brother mother father husband wife relative
+infant teenager baby adult parent generation youth child boy girl man woman twin
+school college university classroom campus laboratory library office gym playground clinic dormitory cafeteria
+test exam assignment lesson project course homework score mark grade subject class lecture essay report
+question answer choice clue reason example detail result cause purpose method idea topic argument
+evidence proof opinion fact reason claim example theory observation conclusion explanation hypothesis prediction
+paragraph sentence letter word punctuation noun adjective verb phrase title text language meaning definition
+story poem book article magazine newspaper novel chapter dictionary journal report title page author
+audience stage theater movie film concert ticket song music band album performance exhibition actor
+experiment research sample data survey result theory evidence analysis method conclusion report hypothesis
+number amount total fraction rate percentage ratio average range scale sum quantity figure measure
+length distance width height weight speed temperature pressure volume area size degree depth mass density
+point line angle square circle triangle rectangle surface shape sphere pattern curve edge center side pair
+week day month year season decade century summer winter spring autumn morning evening noon night hour minute
+rain snow wind cloud storm sunshine fog thunder lightning flood drought weather climate temperature air sky
+river lake ocean sea beach coast island desert mountain hill forest valley field garden village waterfall
+north south east west direction distance left right top bottom edge front side back surface position
+planet earth universe moon sun star galaxy space rocket satellite station energy gravity atmosphere
+army nation country city state community society culture government election policy population region world
+street road bridge station bus train airport railway flight car truck bicycle boat ship plane vehicle
+house home building apartment room corner roof floor window door wall garden kitchen bedroom bathroom
+bed table chair desk shelf cabinet mirror sofa lamp blanket clock key bottle cup bowl plate glass knife
+hand arm leg foot mouth eye ear heart finger neck brain shoulder head face hair skin bone knee body
+dress shoe shirt hat coat sweater jacket skirt jeans trousers sock suit uniform pocket belt tie
+meal lunch dinner breakfast dish menu food soup rice bread cake egg meat fish fruit milk sugar water
+apple orange potato tomato banana carrot vegetable salt butter oil pepper cheese coffee tea juice chicken
+medicine exercise illness disease injury pain health hospital treatment symptom drug surgery doctor fever
+money income price cost value profit loss tax loan debt budget rent wage salary fee interest saving payment
+store shop factory company business industry market product customer service trade investment bank manager
+supply demand resource capital labor land enterprise production consumption competition distribution
+trade export import profit loss price cost tax balance payment exchange growth recession economy shortage surplus
+productivity efficiency quality value output input price quantity demand supply income cost profit
+policy law rule right duty responsibility freedom power authority decision justice crime control order
+peace war danger attack defense battle army soldier enemy safety victory risk fear conflict violence
+disaster damage danger rescue accident threat protection warning safety emergency risk cause fire
+internet network computer phone screen camera keyboard website message email video file software program
+paper pen pencil notebook map ruler book box bag desk letter dictionary label card stamp
+sound voice noise speech silence signal note song music light color picture image sign
+material wood glass metal paper steel plastic stone cotton wool iron gold copper rubber water oil
+air water fire earth light heat energy force power gas electricity fuel resource
+location place position site space room area district address distance route journey border direction destination
+task job career work opportunity purpose challenge experience skill effort success failure result progress goal
+plan project idea action effect change solution problem answer cause result need choice decision
+reason meaning question purpose method goal habit example experience activity opportunity challenge achievement
+joy pleasure happiness sadness disappointment hope fear anxiety anger surprise excitement pride respect trust
+relationship friendship communication difference connection agreement discussion argument conversation behavior
+importance possibility probability confidence certainty difficulty ability experience advantage result need choice
+event party festival birthday holiday concert dinner game race competition test meeting trip visit picnic
+club team group class crowd company community family couple pair member partner neighbor person
+game practice match exercise player sport goal score point ball competition race court field winner team
+art science history geography economics language biology chemistry physics literature education technology
+public private local national international personal social common special foreign general individual cultural
+possible probable impossible necessary available useful likely certain ready willing able successful important
+ordinary special unusual familiar strange rare common normal popular famous modern traditional natural artificial
+rich poor expensive cheap free valuable useful limited available necessary costly scarce affordable
+early late quick slow fast long short frequent recent ancient modern future daily sudden
+easy difficult simple clear complex complete correct wrong true accurate false obvious possible
+happy sad angry tired worried nervous afraid proud calm bored lonely upset
+hot cold warm cool wet dry dark bright light fresh clean dirty deep clear soft hard
+large small high low long short wide narrow deep shallow thick thin tall heavy light strong
+healthy sick tired weak strong safe dangerous active serious ill normal careful
+honest brave kind generous friendly shy patient proud polite clever lazy helpful responsible confident
+careful careless helpful harmful valuable successful powerful useful peaceful active positive negative
+different similar same opposite equal exact correct common single separate clear complete particular
+political economic social educational natural scientific financial environmental medical industrial historical
+beautiful famous interesting boring modern popular traditional unusual ancient original creative
+major minor huge tiny serious basic main essential important common difficult particular natural
+always often usually sometimes rarely never already still yet soon finally almost nearly immediately
+quickly carefully quietly loudly slowly suddenly simply clearly easily successfully probably completely
+however therefore otherwise besides instead although because unless while until since before after despite
+neither either each every some no several most few less
+across along behind beside beyond through toward between among inside outside without during above under
+available convenient suitable helpful responsible different capable familiar aware certain afraid
+calm safe harmful peaceful nervous dangerous serious normal successful natural careful confident
+record charge maintain consider require produce address reserve draw match issue measure order
+abandon absorb adapt adopt admit admire acquire achieve attract arrange approve assist accept accuse
+confirm confuse connect convince consider contribute consume control conduct contain concentrate
+determine describe discover develop discuss demand destroy divide design deliver decline defend depend
+increase improve influence involve include indicate inform introduce invent invest invite interfere
+prefer prepare prevent produce provide perform persuade practice predict prove protect present
+realize recognize record release remain remind report require research respond result reduce receive
+support suppose solve share suggest supply survive spend spread study succeed suffer satisfy surprise
+establish explain express encourage exchange expect examine exist experience expand explore estimate
+ability action attention advantage amount activity agreement attitude achievement accident agency argument
+condition decision effect experience evidence development difference difficulty education effort example result
+environment experiment exercise experience expression explanation expectation examination equipment energy
+practice price problem process product progress purpose project public pressure promise principle
+reaction research reason relationship resource responsibility result reward review risk respect role
+system success service solution society source skill structure study support subject suggestion situation
+abbey cathedral castle church temple palace
+abbreviation adjective noun adverb antonym clause pronoun
+acronym alphabet verb synonym prefix punctuation
+abdomen shoulder ankle brow cheek wrist elbow chin chest
+ability patience ambition courage attention effort memory
+abnormality symptom cause diagnosis injury disease remedy
+abolition reform adoption amendment enforcement renewal introduction
+abolitionist activist politician soldier inventor philosopher artist scientist
+abortion surgery vaccination therapy acupuncture diagnosis transplant
+abruptness clarity politeness accuracy humor tone patience
+absence attendance participation admission departure arrival invitation
+absentee applicant candidate graduate employee volunteer witness
+absenteeism addiction anxiety aggression poverty unemployment
+absorption evaporation circulation reflection friction pressure gravity
+abstention vote veto proposal election campaign debate
+abstinence addiction appetite exercise diet medication habit
+absurdity irony ambiguity logic truth evidence realism
+abundance shortage demand supply consumption waste reserve
+abyss cliff cave canyon valley plain mountain glacier
+academia agriculture industry medicine politics finance journalism law
+academy college laboratory library museum stadium church factory
+acceleration speed distance gravity direction mass pressure friction
+accelerator brake wheel mirror engine battery bumper
+accent spelling vocabulary grammar rhythm pronunciation handwriting
+accentuation repetition rhythm contrast volume pitch timing
+acceptability popularity cost accuracy availability safety convenience
+acceptance refusal invitation request application proposal complaint
+access control ownership responsibility training membership privacy
+accessibility safety privacy accuracy cost quality popularity
+accessory tool engine fuel vehicle battery equipment
+accident assault ceremony protest competition adventure rescue
+acclaim criticism confusion silence attention laughter protest
+accommodation transport food entertainment insurance tuition luggage
+accompaniment melody chord rhythm harmony voice
+accompanist conductor composer dancer singer actor announcer
+accomplice witness victim detective judge lawyer suspect
+accomplishment ambition failure opportunity obstacle effort award
+accord argument conflict debate election threat victory
+accordance contrast opposition conflict competition disagreement comparison
+accordion cello clarinet piano trumpet drum guitar flute
+account loan budget debt payment income
+accountability autonomy authority duty reputation trust privacy
+accountant architect judge banker broker attorney engineer
+accounting marketing advertising agriculture construction
+accreditation assessment admission funding inspection training application
+accumulation distribution loss consumption removal shortage supply
+accuracy speed detail clarity reliability safety originality
+accusation confession apology admission evidence defense alibi
+achievement challenge goal attempt failure talent experience
+acid salt water alcohol oil sugar metal
+acknowledgment dedication warning complaint invitation request explanation
+acne bruise blister allergy cough symptom fever
+acorn pine cone leaf branch root flower seed
+acquaintance adversary relative colleague neighbor stranger customer
+acquisition expense investment gift sale bargain debt
+acre mile centimeter liter pound inch
+acreage population climate altitude location coastline rainfall
+acrobat clown dancer magician musician announcer comedian
+action intention consequence skill memory attitude habit
+activity assignment lesson break lecture test discussion
+actress director producer critic writer designer photographer
+ad poster map report headline notice interview
+adaptation review translation summary introduction sequel biography
+adapter cable switch battery keyboard camera
+addict patient athlete volunteer doctor scientist caregiver
+addition division fraction percentage average
+additive ingredient flavor color chemical spice vitamin
+address surname age signature password number date
+adequacy accuracy importance relevance quality quantity cost
+adhesion tension friction pressure movement gravity resistance
+adhesive paper ink brush pencil scissors blade
+adjustment decision instruction replacement error comparison solution
+administration teaching research accounting training planning
+administrator assistant applicant advisor teacher clerk student
+admiral pilot sailor general soldier officer captain
+admiration annoyance anger fear envy sympathy surprise
+admission airfare rent salary tax fine deposit
+adolescence childhood adulthood infancy retirement birth marriage
+adolescent adult baby parent senior citizen teacher
+adoption marriage divorce birth burial separation friendship
+advancement decline failure change competition stability growth
+advantage disadvantage cost obstacle consequence risk goal
+adversity success prosperity wealth opportunity luck safety
+advertisement news story interview review letter photograph
+advertiser journalist publisher audience customer editor
+advice warning instruction question invitation offer promise
+advocacy opposition protection protest education charity
+aerodynamics chemistry botany astronomy anatomy algebra geology
+aerospace construction tourism agriculture mining retail
+affair accident celebration discovery meeting debate election
+affection admiration anger envy anxiety pride
+affiliate competitor customer partner parent supplier investor
+affiliation citizenship occupation ancestry religion address age
+affordability popularity quality availability safety design
+afterlife birth death childhood adulthood future history
+aftermath cause origin warning reaction solution prevention
+afternoon evening morning midnight noon night dawn sunrise
+afterthought intention priority aim assumption conclusion decision
+agency association government company committee school union
+agenda invitation announcement schedule report speech
+agent investor client manager assistant partner witness
+aggregate average percentage fraction minimum estimate difference
+agility balance strength endurance flexibility speed accuracy
+aging growth injury disease recovery sleep birth
+agitation calm excitement confusion boredom sadness anger
+agony relief pleasure fatigue fear weakness hunger
+agreement disagreement warning threat debate proposal promise
+aid advice money loan gift equipment instruction
+air soil ocean fire metal stone water
+aircraft boat bicycle train automobile truck submarine
+airfield bridge station runway highway terminal port
+airline airport airplane passenger pilot crew luggage
+airmail parcel postcard envelope stamp newspaper message
+airspace border territory sea land coast frontier
+airway lung artery heart brain stomach chest
+aisle entrance ceiling balcony corridor exit stage
+alarm bell clock light signal siren screen
+album camera frame portrait photograph diary pencil
+alertness patience anxiety attention memory curiosity confidence
+algorithm calculation formula graph equation theory experiment
+alienation belief friendship loyalty pride trust affection
+alignment length balance shape size angle position
+allegation evidence witness verdict rumor denial confession
+alley avenue bridge highway tunnel river sidewalk path
+alliance conflict competition peace rivalry opposition negotiation
+alligator snake frog turtle whale monkey shark
+allocation income budget expense donation investment loan
+allowance bonus salary tax rent fee pension
+alloy plastic wood glass rubber silk cotton
+allusion quotation metaphor statement conclusion argument definition
+ally enemy leader volunteer observer stranger
+almond apple carrot banana cherry grape lemon coconut
+alteration repair damage accident delay discovery failure
+alternative problem example solution cause choice requirement
+aluminum iron gold copper silver steel bronze lead
+amateur expert leader teacher judge audience coach
+ambassador minister mayor president journalist general lawyer
+amber diamond silver marble coal crystal copper
+ambulance truck taxi train bicycle van bus
+ambush attack retreat defense patrol rescue alarm
+amenity expense location climate view attraction service
+amnesia blindness injury allergy depression infection fever
+amount size value weight height distance length
+ampere volt gram liter degree
+amphibian bird fish mammal insect worm
+amplifier microphone speaker radio battery antenna cable
+amplitude frequency distance speed wavelength pressure temperature
+amusement annoyance anger grief surprise fear relief
+analogy example definition conclusion explanation argument evidence
+analysis observation prediction experiment discovery theory summary
+analyst engineer accountant investor director author reporter
+anarchy democracy monarchy socialism capitalism order
+ancestor aunt cousin brother nephew uncle daughter
+anchor sail rope wheel cabin deck
+anchorage beach island bay coast cliff channel
+anecdote novel essay poem song legend proverb
+angel ghost hero king devil giant monster
+animal mineral plant machine human rock object
+animation painting sculpture photography architecture literature poetry
+annex lobby attic basement courtyard balcony entrance
+anniversary birthday wedding ceremony holiday festival reunion
+anomaly trend rule pattern norm theory prediction
+answer problem riddle request clue instruction puzzle
+ant butterfly beetle bee mosquito spider fly caterpillar
+anthem carol song speech chant concert opera
+anthropology archaeology psychology economics biology botany history
+antibiotic aspirin vitamin protein antibody hormone acid
+anticipation regret relief surprise disappointment grief doubt
+antique souvenir gift photograph painting treasure ornament
+apartment cottage cabin tent hotel castle palace
+ape zebra elephant bear tiger camel donkey buffalo
+apartheid democracy equality immigration poverty freedom slavery
+apparatus material method result theory sample measurement
+apparel furniture food medicine jewelry equipment stationery
+appearance personality behavior attitude identity reputation character
+appendix index chapter title introduction summary glossary
+appetizer dessert soup lunch breakfast snack dinner
+apricot blueberry cherry coconut plum pineapple peach banana
+apron glove boot coat scarf cap belt
+aptitude training effort knowledge experience interest habit
+aquarium playground zoo library museum theater garden
+arbitration protest argument complaint agreement appeal punishment
+arc triangle square circle line angle point
+arch column wall roof floor door stair
+archaeologist astronomer astronaut artist chemist historian architect
+archery boxing football skiing tennis bowling
+archive library gallery laboratory museum classroom theater
+area circumference diameter angle height length volume
+arena auditorium playground theater park restaurant library
+arm leg foot head finger nose ear
+armchair bed towel cupboard table desk bookshelf
+armor sword shield helmet uniform weapon arrow
+army navy police government family crowd public
+aroma texture color shape sound weight flavor
+arrangement pattern quantity size location material function
+array pair item group sample category number
+arson theft robbery murder fraud violence assault
+artifact fossil painting building document photograph bone
+artisan artist merchant engineer farmer soldier architect
+artwork photograph manuscript map article speech recording
+ascent descent arrival departure journey landing crossing
+ash smoke flame coal dust steam sand
+aspect cause effect size problem example history
+aspiration regret fear concern memory achievement duty
+assembly lecture ceremony survey competition exhibition picnic
+assertion doubt question evidence explanation apology description
+asset debt cost income loss profit loan
+assistance request instruction authority advice permission responsibility
+asteroid star moon planet galaxy rocket satellite
+asylum citizenship visa border shelter freedom passport
+athlete referee spectator coach journalist volunteer doctor
+atmosphere ocean surface core continent land crust
+atom molecule cell gene organism element particle
+attachment title signature address message subject password
+attraction restaurant station hotel agency tourist souvenir
+attribution permission quotation copyright title date review
+auction exhibition meeting festival contest sale interview
+audio video diagram text photograph painting speech
+audit budget income loan expense payment tax
+audition rehearsal interview performance ceremony concert lesson
+authenticity accuracy originality importance age quality value
+author librarian reader publisher editor translator critic
+authorship ownership title publication translation permission copyright
+autobiography diary drama essay poem novel interview
+autograph photograph letter invitation souvenir address note
+automation production employment industry research agriculture transport
+autopilot radar engine wing wheel pilot compass
+autumn spring summer winter season holiday weekend
+avalanche flood hurricane earthquake drought blizzard fire
+aviation rail shipping tourism agriculture construction
+awe anger boredom shame grief relief sympathy
+axis surface angle circle orbit center pole
+axle engine brake fuel gear tire window
+abandonment protection discovery construction repair maintenance ownership
+appliance ingredient recipe utensil furniture meal electricity
+appointment interview deadline schedule message invitation payment
+appreciation regret concern anger envy relief trust
+apprentice manager expert teacher assistant customer employer
+approval objection instruction complaint examination fee application
+arithmetic history biology physics geography art literature
+assurance question apology threat suggestion order refusal
+astonishment boredom fear anger joy disgust sympathy
+awareness skill memory attention habit enthusiasm motivation
+babysitter gardener tutor doctor cook cleaner driver
+bachelor certificate diploma grade scholarship credit
+back forehead arm knee throat tongue ankle
+backache toothache headache fever cough allergy
+backbone advantage weakness burden reward risk result
+backdrop costume curtain stage script ticket audience
+background purpose example introduction conclusion opinion context
+backhand serve pass throw catch kick shot
+backlash praise interest support applause silence curiosity
+backlog deadline progress workload payment profit shortage
+backpack suitcase basket briefcase box purse carton
+backup original update password message folder program
+backyard balcony kitchen bedroom attic basement roof
+bacon beef chicken cheese bread carrot egg
+bacteria virus fungus insect plant fish bird
+badge uniform medal helmet passport ticket key
+badger rabbit fox wolf monkey beaver deer
+badminton basketball football baseball tennis volleyball boxing
+bag bowl bottle bucket barrel bin jar
+baggage ticket passport passenger crew meal seat
+bail fine rent loan fee salary insurance
+bait hook net rod rope boat fish
+baker barber butcher carpenter farmer driver nurse
+bakery bookstore boutique school factory hotel garage
+ball racket glove net goal whistle helmet
+ballad speech play film novel essay diary
+ballet opera circus concert comedy drama sport
+balloon kite cloud airplane rocket helicopter parachute
+ballot speech debate candidate outcome protest law
+ballroom bathroom bedroom kitchen cellar garage office
+balm bandage pill soap towel brush powder
+bamboo cedar oak pine cactus clover rose
+band chorus orchestra audience jury committee class
+bank island valley bridge lake field cliff
+bankruptcy profit investment income inflation employment growth
+banner badge card ticket photograph painting map
+banquet meeting interview concert lecture auction exhibition
+bar strip block ring sheet drop slice
+barbecue picnic concert dance parade meeting contest
+barge canoe submarine airplane yacht truck train
+barley corn rice wheat coffee cotton sugar
+barn garage kitchen hotel school cabin office
+barnacle crab shell fish whale dolphin shark
+barometer thermometer telescope microscope compass clock camera
+barrier entrance gate bridge sign tunnel doorway
+base roof surface edge center top side
+baseline goal estimate average standard maximum result
+basin basket bathtub sink mirror cabinet towel
+basis result conclusion intention exception example method
+bass melody beat rhyme volume chord
+batch sample ingredient recipe factory product package
+bath walk exercise meal nap appointment visit
+bathrobe blouse boot belt cap coat skirt
+baton ball racket whistle medal helmet net
+battle agreement negotiation retreat alliance protest victory
+bazaar park museum factory library restaurant theater
+beachfront downtown suburb countryside forest valley mountain
+beacon anchor compass sail engine map radio
+bead thread needle button belt ribbon cloth
+beak claw wing feather tail horn
+beam shadow reflection spark flame cloud smoke
+bean mushroom carrot apple grape berry leaf
+beanstalk root fruit flower seed branch leaf
+beard hair eyebrow cheek chin lip nose
+beast bird insect tree fish human plant
+beauty strength size value purpose location function
+bedding clothing furniture equipment food medicine
+bedtime breakfast lunch sunrise midnight noon afternoon
+beekeeper fisherman gardener shepherd farmer hunter cook
+beer wine milk coffee tea juice water
+beet cabbage broccoli potato tomato onion carrot
+beggar merchant banker customer soldier tourist prince
+beginning climax conclusion title chapter setting author
+behalf interest support absence presence request memory
+being object machine substance material structure product
+belief doubt fact question memory tradition hope
+belly back arm shoulder neck nose ear
+bench desk armchair bed shelf cabinet stool
+benchmark average maximum result prediction target record
+beneficiary donor volunteer employee founder applicant customer
+bereavement illness unemployment poverty injury childhood retirement
+betrayal honesty loyalty forgiveness friendship respect sympathy
+betting trade insurance investment advertising tourism
+beverage dessert appetizer snack meat vegetable soup
+bias fairness accuracy honesty respect evidence knowledge
+bib blanket toy bottle spoon chair
+bid sale bargain price profit tax loan
+bilingualism literacy grammar vocabulary translation accent fluency
+bill menu order table reservation tip change
+billboard poster newspaper radio magazine television website
+billion million hundred dozen half quarter
+bin broom brush soap towel bucket
+binoculars camera telescope microscope compass mirror
+biodiversity pollution climate ecology agriculture population energy
+biologist archaeologist chemist astronomer physicist historian
+biosphere atmosphere ocean climate planet surface sunlight
+biotechnology economics astronomy engineering geometry geography chemistry
+birthplace nationality address birthday childhood age occupation
+biscuit chocolate cake rice bread fruit cheese
+bit chunk drop slice bowl piece packet
+bitterness hope relief gratitude kindness joy sympathy
+blackboard chalk desk ruler seat notebook pencil
+blackout breakdown flood drought strike storm fire
+blacksmith bricklayer carpenter tailor builder baker butcher
+blast fire earthquake flood lightning smoke injury
+blaze spark smoke ash water thunder wind
+blessing disaster burden mistake problem threat accident
+blog newspaper textbook diary dictionary novel magazine
+blood sweat breath saliva milk water
+bloodshed peace agreement retreat negotiation alliance
+blossom root branch seed fruit leaf bark
+blueprint map photograph letter report budget contract
+blues jazz rock opera poetry ballet drama
+blur shadow reflection pattern image shape outline
+boarder visitor teacher principal graduate volunteer assistant
+boardroom bathroom bedroom lounge kitchen hallway lobby
+bodyguard secretary lawyer guide driver manager assistant
+body mind memory attitude personality soul brain
+boiler refrigerator oven microwave television computer radio
+boldness patience caution honesty kindness anger pride
+bolt nail hook chain hammer drill blade
+bond conflict competition barrier difference distance argument
+bookcase table bed desk sofa lamp chair
+booklet novel newspaper dictionary magazine letter poster
+bookmark cover page title index chapter paragraph
+boom crisis decline depression shortage inflation debt
+booth stage hall balcony entrance exit corridor
+bosom shoulder back arm wrist knee ankle
+boss colleague assistant client visitor employee partner
+bottom top edge middle corner surface side
+bough trunk root leaf seed fruit flower
+boulder pebble cliff sand clay dust gravel
+boundary distance length height depth center surface
+boy girl woman man father mother baby
+bracelet necklace ring watch earring scarf button
+bracket comma colon dash period question quotation
+brainstorming planning research analysis rehearsal decision evaluation
+brand price size quality product customer store
+brandy wine beer tea water coffee juice
+brass bronze steel gold silver copper iron
+bravery anger fear loyalty sympathy kindness patience
+breadth height length depth area volume distance
+breakthrough failure delay attempt experiment obstacle prediction
+breakup alliance reunion marriage friendship partnership cooperation
+breast neck back forehead shoulder hip stomach
+breaststroke archery boxing skating climbing running
+breed species habitat behavior diet color size
+breeze storm blizzard fog rain heat thunder
+brick tile stone cement wood steel glass
+bride bridegroom guest parent photographer minister musician
+briefing debate interview workshop exam rehearsal performance
+brilliance effort knowledge training discipline patience practice
+brim handle lid bottom surface center base
+bristle hair claw shell feather horn skin
+broadband television radio newspaper telephone battery cable
+brochure ticket map postcard timetable wallet passport
+brood colony herd pair pack crowd nest
+brook river pond ocean desert mountain valley
+broom hammer knife brush spoon pencil needle
+brotherhood competition conflict rivalry anger loneliness suspicion
+browser keyboard mouse printer monitor program password
+brunch dinner snack dessert soup beverage appetizer
+brute gentleman coward hero nurse judge prince
+bubble wave current steam flame drop crystal
+bud leaf fruit branch stem root bark
+buddy stranger enemy teacher neighbor parent boss
+budgeting research planning marketing management advertising accounting
+buffet menu restaurant waiter bill kitchen recipe
+bug feature command button password update setting
+bulb candle lamp switch battery wire plug
+bulk fraction minority piece pair group sample
+bull cow horse rabbit goat sheep pig
+bullet knife cannon rifle sword shield helmet
+bulletin article novel letter interview speech diary
+bullion loan jewelry cash credit debt tax
+bully victim witness friend teacher parent judge
+bump crack hole scratch stain shadow mark
+bunch slice piece drop bowl bottle box
+bundle pair single cluster piece roll sheet
+burden benefit reward privilege opportunity right pleasure
+bureau committee union company court school prison
+bureaucracy leadership democracy law election business authority
+bureaucrat voter candidate soldier politician lawyer scientist
+burglar detective witness guard victim police judge
+bush grass tree mushroom moss flower vine
+business university government charity hospital army museum
+businessman artist teacher scientist athlete farmer journalist
+businesswoman doctor lawyer soldier author dancer singer
+bustle silence traffic pollution crime poverty growth
+butter cheese yogurt cream milk egg bread
+buyer seller producer owner clerk cashier supplier
+buzz roar whisper scream laugh whistle
+bypass bridge tunnel railway alley canal crossing
+bat owl pigeon monkey tiger mouse frog
+beginner expert coach champion judge audience manager
+belonging loneliness anger confusion anxiety boredom fear
+cab bus van truck train motorcycle bicycle
+cabinetry bedding carpet curtain appliance decoration
+cadence melody harmony volume pitch accent tone
+cadet general leader captain pilot judge ambassador
+cafe bakery hospital cinema bookstore library stadium
+cafeteria classroom office clinic library playground laboratory
+caffeine sugar alcohol salt calcium vitamin protein
+cage nest shelter aquarium fence bowl basket
+calculator compass ruler pencil notebook eraser textbook
+calculus arithmetic geometry chemistry history biology geography
+calendar clock diary map dictionary newspaper timetable
+calf bull cow horse goat pig sheep
+calligraphy photography sculpture dance music drama poetry
+calorie gram liter inch ounce mile
+camouflage armor speed strength size weapon behavior
+camp farm factory village port station hotel
+camper guide pilot doctor sailor farmer student
+campfire tent blanket flashlight backpack map compass
+camping reading painting cooking skiing boxing
+campsite cabin hotel hostel park restaurant airport
+campus hospital station mall stadium factory harbor
+can jar bottle bag carton basket bowl
+canary eagle owl chicken duck goose swan
+cancellation departure arrival reservation delay payment confirmation
+cancer fever allergy infection blindness headache
+candy biscuit bread cheese soup fruit rice
+cane umbrella knife brush rope suitcase boot
+canopy trunk root bark seed branch leaf
+canteen bedroom kitchen gym office hospital classroom
+canvas paper brush ink pencil frame paint
+capability limitation achievement interest experience goal opportunity
+capacity shape material weight color price quality
+capital village province country border island territory
+capsule satellite rocket planet asteroid telescope station
+caption headline paragraph title quotation argument question
+car train bicycle bus plane boat truck
+caramel cream butter cinnamon flour honey milk
+caravan tent cottage apartment castle cabin hotel
+carbohydrate fat protein iron vitamin calcium salt
+carbon hydrogen oxygen silver gold iron nitrogen
+cardboard plastic glass leather silk rubber steel
+care neglect harm abuse injury support protection
+career hobby talent retirement salary degree training
+carelessness accuracy patience kindness honesty discipline courage
+caretaker architect builder teacher guest manager resident
+cargo fuel passenger crew ticket route destination
+carnival conference meeting exhibition auction contest workshop
+carpet curtain blanket towel pillow sheet mattress
+carriage engine platform track station tunnel ticket
+carrier passenger customer pilot ship captain driver
+cart truck boat train bicycle plane bus
+cartoon novel comedy documentary report portrait photograph
+cartoonist poet photographer actor singer journalist dancer
+cartridge keyboard screen printer cable mouse camera
+cascade pool ocean lake spring creek river
+case problem pattern result cause theory method
+cassette radio record speaker microphone album instrument
+cast audience director writer producer critic stage
+casualty soldier witness guard doctor passenger reporter
+cat dog mouse rabbit sheep donkey horse
+catalog receipt contract notice manual diary
+catalyst consequence obstacle delay solution example warning
+catastrophe success victory solution achievement blessing reward
+caterer photographer musician architect journalist lawyer tailor
+cattle sheep deer rabbit horse goat buffalo
+cauliflower broccoli cabbage onion carrot potato tomato
+cavalry navy police government council public crew
+cavity surface wall crack edge layer root
+celebrity stranger tourist neighbor guest relative friend
+census election debate interview experiment trial competition
+cent dollar pound euro gram mile
+centennial wedding birthday festival graduation retirement reunion
+century decade year month week day hour
+cereal toast soup meat salad milk cheese
+certainty confusion possibility doubt opinion guess assumption
+chairman assistant secretary visitor member candidate employee
+chairperson speaker participant guest reporter volunteer audience
+chairwoman director assistant accountant clerk client lawyer
+chalkboard notebook desk bookshelf computer chair ruler
+chamber tunnel bridge staircase tower courtyard roof
+champion opponent referee coach fan judge reporter
+championship rehearsal lesson practice exhibition interview meeting
+chance risk requirement goal challenge failure result
+chancellor student graduate teacher researcher librarian doctor
+chaos order silence harmony peace balance control
+characteristic location cause opinion date function history
+charm weakness beauty humor talent style attitude
+chart map paragraph photograph video diagram summary
+charter treaty law permission promise budget report
+chatter music whisper cry scream laughter whistle
+checklist manual receipt diary calendar ticket timetable
+checkout entrance exit shelf counter warehouse office
+checkpoint garage bridge border tunnel airport station
+cheerleader athlete referee coach reporter doctor spectator
+chef waiter customer baker teacher tailor lawyer
+chess football badminton baseball golf skiing
+chessboard ball net racket glove helmet whistle
+child adult parent teacher neighbor visitor passenger
+chill heat hunger thirst pain fatigue fever
+chimney window roof wall doorway ceiling balcony
+chimpanzee elephant camel tiger rabbit giraffe monkey
+china metal wood glass plastic cloth rubber
+chip screen battery cable keyboard camera lens
+choice requirement opinion habit reason advantage warning
+choir orchestra band club audience army committee
+chopsticks knife fork spoon bowl plate glass
+chore homework project hobby test lesson game
+cigar candle pencil pipe match tobacco
+cigarette packet match ash smoke flame tobacco
+cinema museum bookstore station restaurant school hospital
+cinnamon pepper salt sugar honey flour butter
+circuit switch battery wire cable motor magnet
+circumstance intention result suggestion aim explanation argument
+citation quotation explanation example analysis title conclusion
+city farm province country island continent district
+civilian soldier officer police pilot general prisoner
+civilization culture language tradition religion society government
+clarification confusion denial criticism disagreement suggestion question
+classic review draft sequel article journal dictionary
+classicism realism romance sculpture literature painting poetry
+classification description comparison analysis evaluation observation measurement
+classmate teacher neighbor friend coach parent relative
+cleanliness safety comfort location cost size appearance
+cleanup repair construction inspection training meeting festival
+clearing mountain valley path river cave desert
+clergy army council government staff family public
+climber swimmer runner driver artist farmer journalist
+clinic school pharmacy laboratory library hotel museum
+clip needle pencil pin spoon ruler eraser
+cloak skirt blouse scarf jacket belt boot
+cloakroom stage lobby balcony gallery kitchen basement
+clockwork battery steam electricity wind water engine
+clone ancestor parent relative twin child cousin
+closet drawer shelf desk bed chair carpet
+closure opening expansion reform construction repair
+clothes furniture food medicine equipment bedding jewelry

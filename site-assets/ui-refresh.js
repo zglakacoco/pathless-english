@@ -86,7 +86,7 @@
   search.innerHTML='<label class="ur-search-box"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="查一个词，例如 consider" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="查词" lang="en"></label><button class="btn" type="submit">查词</button><ul class="ur-suggest" role="listbox" hidden></ul>';
   const input=search.querySelector('input'),list=search.querySelector('.ur-suggest');
   let words=null;
-  const loadWords=()=>words||(words=fetch('/lexicon-index.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{const seen=new Set(a);for(const r of window.PathlessOfflineDictionary||[])if(/^[a-z][a-z' -]*$/.test(r[0])&&!seen.has(r[0])){seen.add(r[0]);a.push(r[0])}return a}));
+  const loadWords=()=>words||(words=fetch('/lexicon-index.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{const seen=new Set(a);for(const r of window.PathlessAtlas?.rows||[])if(!seen.has(r.word)){seen.add(r.word);a.push(r.word)}for(const r of window.PathlessOfflineDictionary||[])if(/^[a-z][a-z' -]*$/.test(r[0])&&!seen.has(r[0])){seen.add(r[0]);a.push(r[0])}return a}));
   const openWord=w=>{w=(w||'').trim();if(!w)return;list.hidden=true;window.PathlessLexicon?.open(w)};
   input.addEventListener('focus',loadWords,{once:true});
   input.addEventListener('input',async()=>{
@@ -98,7 +98,7 @@
     list.hidden=!starts.length;
   });
   input.addEventListener('blur',()=>setTimeout(()=>list.hidden=true,120));
-  search.onsubmit=async e=>{e.preventDefault();const q=input.value.trim().toLowerCase();const all=await loadWords();openWord(all.includes(q)?q:(all.find(w=>w.startsWith(q))||q))};
+  search.onsubmit=async e=>{e.preventDefault();const q=input.value.trim().toLowerCase();const all=await loadWords();openWord(window.PathlessAtlas?.index.has(q)||all.includes(q)?q:(all.find(w=>w.startsWith(q))||q))};
   hub.querySelector('.role-hub-head')?.after(search);
 
   // Daily word: keep it, but as a slim line under the search instead of a separate card.
