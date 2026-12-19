@@ -10,7 +10,7 @@ const PLCore = (() => {
     for(const c of norm(meaning)) h=Math.imul(h^c.charCodeAt(0),16777619);
     return 'sense:'+encodeURIComponent(norm(word))+'~'+(h>>>0).toString(36);
   }
-  function csv(raw) {
+  function csv(raw, limit=30) {
     raw=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
     const first=raw.split('\n')[0], sep=first.includes('\t')?'\t':first.includes('|')?'|':',';
     const records=[];
@@ -34,7 +34,7 @@ const PLCore = (() => {
     const columns=headers.map(keys=>labels.findIndex(k=>keys.includes(k)));
     const named=columns[0]>=0;
     if(named)records.shift();
-    if(!records.length||records.length>30)throw Error('一次请输入 1 至 30 条记录。');
+    if(!records.length||records.length>limit)throw Error('一次请输入 1 至 '+limit+' 条记录。');
     return records.map(({cells,line})=>{
       const [word,meaning,example,phrase]=columns.map((index,i)=>cells[named?index:i]||'');
       return {line,word,meaning,example,phrase,source:'导入材料',confirmed:false,

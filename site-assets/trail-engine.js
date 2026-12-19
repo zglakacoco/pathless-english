@@ -7,7 +7,9 @@ const normal=v=>String(v??'').toLowerCase().normalize('NFKC').trim().replace(/\s
 const clean=v=>String(v||'').replace(/[{}]/g,'');
 const unique=q=>q?.answer&&q.distractors?.length===3&&new Set([q.answer,...q.distractors].map(normal)).size===4;
 function library(curated,topics){
-  const list=curated.map(x=>({...x,source:'精练',key:'p:'+x.id,custom:true}));
+  const scenes={...window.PathlessSecondScenes,...window.PathlessReadingScenes};
+  const list=curated.map(x=>({...x,source:'精练',key:'p:'+x.id,custom:true,
+    questions:scenes[x.id]?[...x.questions,scenes[x.id]]:x.questions}));
   const known=new Set(list.map(r=>normal(r.word)+'|'+normal(r.def)));
   for(const g of topics)for(const x of g.words){
     const q=x.questions.find(a=>a.kind==='synonym'&&a.passage);
@@ -21,13 +23,33 @@ function library(curated,topics){
     known.add(sig);
     // A reverse recall item cannot be reported as new-context comprehension.
     const one={type:'context',text:q.passage,options,hint:'先判断高亮词的词性，再尝试代入英文释义。',why:x.meaning+'。把释义放回原句，检查是否符合上下文。',clue:''};
+    // Give the original sentence when several headwords share a definition.
+    const aliases=(x.aliases||[]).filter(alias=>!['goodbye','bean curd','lab','exam','rubber','photo','outskirt','resume'].includes(normal(x.word))&&normal(alias)!=='mathematics');
     const two={type:'recall',text:x.definition,options:[],hint:'首字母 '+x.word[0]+'，共 '+x.word.length+' 个字符。',why:'原句中的表达是 '+clean(q.passage),clue:''};
     list.push({key:'t:'+x.id,id:x.id,word:x.word,zh:x.meaning,def:x.definition,level:Math.min(3,Math.max(1,+x.band||2)),
-      source:g.title,topic:String(g.id),questions:[one,two],guide:'用这个义项写一个发生在不同地点的新句子。'});
+      aliases,source:g.title,topic:String(g.id),questions:[one,two],guide:'用这个义项写一个发生在不同地点的新句子。'});
+  }
+  const counts=new Map();
+  for(const r of list)counts.set(normal(r.def),(counts.get(normal(r.def))||0)+1);
+  for(const r of list)if(!r.custom&&counts.get(normal(r.def))>1){
+    const [first,recall]=r.questions;
+    const sentence=first.text.replace('{'+r.word+'}','______');
+    // Do not leak another occurrence of the same word.
+    if(!normal(sentence).includes(normal(r.word)))recall.text+=' · '+sentence;
+    recall.text+=' ('+r.word[0]+'…)';
   }
   return list;
 }
-function fresh(){return {v:3,stats:{},pins:[],recent:[],level:1,round:null,scope:'smart',total:0}}
+function fresh(){return {v:3,stats:{},pins:[],recent:[],level:1,round:null,scope:'smart',total:0,lists:[],exposed:{}}}
+// If the learner has just seen the meaning, record guided practice.
+function expose(st,keys,now){
+  st.exposed=Object.fromEntries(Object.entries(st.exposed||{}).filter(([,until])=>until>now));
+  const a=st.round?.current;
+  for(const key of keys){
+    st.exposed[key]=now+30*60000;
+    if(a&&!a.result&&a.key===key)a.study=true;
+  }
+}
 function stage(s){
   if(!s)return '未练习';
   if(s.weak)return '需要巩固';
@@ -37,6 +59,7 @@ function stage(s){
 }
 const validId=(st,key)=>Object.prototype.hasOwnProperty.call(st.stats,key)?st.stats[key]:null;
 function inScope(st,row,scope){
+  if(scope.startsWith('list:'))return !!st.lists.find(x=>'list:'+x.id===scope)?.keys.includes(row.key);
   return scope==='smart'||scope==='core'&&row.custom||scope==='pins'&&st.pins.includes(row.key)||
    scope==='weak'&&validId(st,row.key)?.weak||scope==='topic:'+row.topic;
 }
@@ -58,10 +81,12 @@ function candidates(st,lib,now,scope='smart',seen=[],includeFuture=false){
 function start(st,lib,now,scope='smart',only=null){
   if(st.round&&!st.round.finished)return false;
   const list=only?lib.filter(r=>r.key===only):candidates(st,lib,now,scope,[],['pins','weak'].includes(scope));
+  const early=scope.startsWith('list:')&&!list.length;
+  if(early)list.push(...candidates(st,lib,now,scope,[],true));
   const goal=Math.min(5,new Set(list.map(x=>normal(x.word))).size);
   if(!goal)return false;
   st.scope=scope;
-  st.round={scope,goal,seen:[],answers:[],retry:[],current:null,finished:false,only};
+  st.round={scope,early,goal,seen:[],answers:[],retry:[],current:null,finished:false,only};
   return advance(st,lib,now);
 }
 function advance(st,lib,now,random=Math.random){
@@ -73,13 +98,13 @@ function advance(st,lib,now,random=Math.random){
     const ask=run.retry.shift();
     row=lib.find(r=>r.key===ask.key);qi=ask.qi;
   }else if(run.seen.length<run.goal){
-    const pool=candidates(st,lib,now,run.scope,run.seen,['pins','weak'].includes(run.scope));
+    const pool=candidates(st,lib,now,run.scope,run.seen,run.early||['pins','weak'].includes(run.scope));
     row=run.only?lib.find(r=>r.key===run.only):pool[0];
     if(row){
       const s=validId(st,row.key);
-      if(s&&s.due<=now&&!run.only){
-        if(row.custom)qi=s.visits===1?2:s.next;
-        else qi=s.next;
+      if(s&&s.due<=now&&!run.only&&!(st.exposed[row.key]>now)){
+        const unseen=row.questions.findIndex((q,i)=>q.type==='transfer'&&!(s.seen&(1<<i)));
+        qi=!s.transfer&&unseen>=0?unseen:s.next;
       }else if(s)qi=0;
       run.seen.push(normal(row.word));
     }
@@ -89,7 +114,7 @@ function advance(st,lib,now,random=Math.random){
   const order=q.options.map((_,i)=>i);
   for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   const mode=repeat?'retry':!s?'new':run.only?'warmup':s.due<=now?'due':'warmup';
-  run.current={key:row.key,qi,order,mode,hint:false,study:!!run.only&&!s,guess:false,result:null};
+  run.current={key:row.key,qi,order,mode,revisit:q.type==='transfer'&&!!(s?.seen&(1<<qi)),hint:false,study:(!!run.only&&!s)||(!repeat&&st.exposed[row.key]>now),guess:false,result:null};
   return true;
 }
 function answer(st,lib,given,now){
@@ -98,10 +123,10 @@ function answer(st,lib,given,now){
   const row=lib.find(r=>r.key===a.key);if(!row)return false;
   const q=row.questions[a.qi],unknown=given===null;
   if(!unknown&&(q.options.length?!a.order.includes(given):!normal(given)))return false;
-  const correct=!unknown&&(q.options.length?given===0:normal(given)===normal(row.word));
+  const correct=!unknown&&(q.options.length?given===0:[row.word,...(row.aliases||[])].some(x=>normal(given)===normal(x)));
   const independent=!a.study&&!a.guess&&!a.hint&&a.mode!=='retry'&&a.mode!=='warmup';
   const success=correct&&independent;
-  const r={key:a.key,qi:a.qi,mode:a.mode,hint:a.hint,study:a.study,guess:a.guess,correct,independent,unknown,at:now};
+  const r={key:a.key,given:typeof given==='string'?given.slice(0,100):given,qi:a.qi,mode:a.mode,hint:a.hint,study:a.study,guess:a.guess,correct,independent,unknown,at:now};
   const s=st.stats[row.key]??{visits:0,tier:0,correct:0,miss:0,help:0,tries:0,weak:false,transfer:false,delay:false};
   if(a.mode==='new'||a.mode==='due'){
     s.visits+=1;s.weak=!success;
@@ -114,7 +139,7 @@ function answer(st,lib,given,now){
     s.tier=success?Math.min(5,s.tier+1):0;
     s.due=now+[1,1,3,7,14,30][s.tier]*day;
     s.last=now;
-    s.next=row.custom?(a.qi===0?2:a.qi===2?1:0):1-a.qi;
+    s.next=row.custom?(a.qi===0?2:a.qi>=2?1:0):1-a.qi;
     st.level=Math.max(1,Math.min(3,st.level+(success ? 0.5 : -0.5)));
     if(!success){
       const qi=row.custom?(a.qi===1?0:1):1-a.qi;
@@ -124,7 +149,7 @@ function answer(st,lib,given,now){
   s.seen=(s.seen||0)|(1<<a.qi);
   st.stats[row.key]=s;
   st.total++;
-  a.result={...r,given:typeof given==='string'?given.slice(0,100):given};
+  a.result={...r};
   run.answers.push(r);
   st.recent=[r,...st.recent].slice(0,50);
   return r;
@@ -145,10 +170,12 @@ function pack(st){
 function unpack(raw){
   const st=JSON.parse(raw);
   if(st?.v!==3||!st.stats||!Array.isArray(st.recent)||!Array.isArray(st.pins))return fresh();
+  st.lists=Array.isArray(st.lists)?st.lists.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.keys)):[];
+  st.exposed=st.exposed&&typeof st.exposed==='object'?st.exposed:{};
   for(const [key,s] of Object.entries(st.stats)){
     if(Array.isArray(s))st.stats[key]=Object.fromEntries(fields.map((f,i)=>[f,s[i]]));
   }
   return st;
 }
-window.PathlessTrailEngine={pack,unpack,library,fresh,answer,advance,start,summary,stage,candidates,normal,clean,day};
+window.PathlessTrailEngine={pack,unpack,library,fresh,expose,answer,advance,start,summary,stage,candidates,normal,clean,day};
 })();

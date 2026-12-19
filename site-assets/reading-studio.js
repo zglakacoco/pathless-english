@@ -340,6 +340,7 @@
       const first=part==='main',toNext=first&&other.some(r=>!r);
       const weak=keys.filter((_,i)=>rows[i]&&!rows[i].independent);
       const peek=first?unit.next.title:unit.main.title;
+      const word=!preview&&W.PathlessReadingWords?.get(unit.id);
       return `<div class="rs-recap"><div class="rs-banner">
         <div><div class="rs-kicker">${practice?'重练 · 不改变首次记录':label(part)+' · 双步复盘'}</div><h2 lang="en">${h(unit[part].title)}</h2>
         <p>独立双对 ${count.independent}/${count.attempted}　使用提示 ${count.helped} 题</p></div>
@@ -347,6 +348,9 @@
         ${toNext?`<div class="rs-box rs-import"><div><h3>新文迁移 · ${h(peek)}</h3>
          <p>${weak.length?'先练 '+weak.map(k=>skills[k]).join('、')+'，再核验其余能力。':'换一个故事，再独立找出证据。'}迁移成绩单独记录。</p></div>
          ${mainBtn('transfer',other.some(Boolean)?'继续迁移':'开始迁移')}</div>`:''}
+        ${word?`<div class="rs-box rs-import"><div><h3>把 ${h(word.word)} 用到新场景</h3>
+           <p>加入「复习收藏」，用短文以外的例句和搭配再练。</p></div>
+           ${word.saved?pill('已加入词汇收藏','rs-ok'):btn('word-pin','加入词汇收藏')}</div>`:''}
         <div class="rs-head"><h3>逐项核对</h3><span>展开查看原题</span></div>
         ${keys.map((k,i)=>{
           const r=rows[i],f=unit[part].questions[k],paired=other[i],a=results(state,unit,'main')[i];
@@ -443,6 +447,10 @@
         case 'next':if(store.rows[id])start();return;
         case 'transfer':practice=false;part='next';start();return;
         case 'other':practice=false;part=part==='main'?'next':'main';start();return;
+        case 'word-pin':
+          if(page!=='recap'||preview||!W.PathlessReadingWords)return;
+          if(!W.PathlessReadingWords.pin(unit.id)){alertUser('暂时无法持久保存，请检查学习空间的存储状态。');return}
+          draw(true);return;
         case 'again':practice=true;scratch=empty();start();return;
         case 'paste':page=lines.length?'article':'paste';break;
         case 'edit':page='paste';break;

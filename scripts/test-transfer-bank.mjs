@@ -11,7 +11,11 @@ const load = () => {
 };
 const cards = load();
 assert.deepEqual(load(), cards, 'IDs, options and item order must be stable on reload');
-assert.ok(cards.length >= 24);
+assert.ok(cards.length >= 36);
+assert.deepEqual(cards.slice(24,36).map(c=>c.id),[
+  'spare-extra','spare-give','claim-statement','order-request','order-sequence','fund-support',
+  'offer-propose','responsible-cause','breakdown-details','issue-problem','necessary-essential','responsibility-duty'
+]);
 
 const existing = {window:{}};
 runInNewContext(read('site-assets/skill-bank.js'), existing);
@@ -24,7 +28,10 @@ const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[{}\[\]]/gu,''
 const signature = (word, def) => normalize(word) + '/' + normalize(def);
 const ids = new Set(), phrases = new Set(), senses = new Set(), prompts = new Set(), levels = new Set();
 const words = new Map();
-const types = ['context','collocation','transfer'];
+const types = ['context','collocation','transfer','transfer'];
+for(const file of ['second-scenes','reading-scenes'])runInNewContext(read('site-assets/'+file+'.js'),scope);
+const extra={...scope.window.PathlessSecondScenes,...scope.window.PathlessReadingScenes};
+assert.equal(Object.keys(extra).length,cards.length);
 for (const card of cards) {
   const {id,word,level,pos,def,zh,phrase,guide,questions} = card;
   assert.match(id,/^[a-z]+(?:-[a-z]+)+$/);
@@ -43,6 +50,9 @@ for (const card of cards) {
   assert(!senses.has(signature(word,def)),id);
   senses.add(signature(word,def));
   words.set(word, (words.get(word)||0)+1);
+  assert.ok(extra[id],'Missing alternate transfer for '+id);
+  assert.notEqual(normalize(extra[id].options[0]),normalize(questions[2].options[0]),id);
+  questions.push(extra[id]);
   assert.deepEqual(questions.map(q=>q.type),types,id);
   for (const q of questions) {
     const {type,text,options,clue,hint,trap,why}=q;
@@ -70,9 +80,15 @@ for (const card of cards) {
   }
 }
 assert.equal(levels.size,3);
-assert.equal(prompts.size,cards.length*3);
+assert.equal(prompts.size,cards.length*4);
 assert.equal(senses.size,cards.length);
-for(const word of ['charge','maintain','consider','attribute','match'])assert.ok(words.get(word)>1,word);
+for(const word of ['charge','maintain','consider','attribute','match','spare','order'])assert.ok(words.get(word)>1,word);
+for(const [id,word] of [['spare-extra','spare'],['scarce-supply','scarce'],['plausible-believable','plausible']]){
+  const target=cards.find(card=>card.id===id);
+  assert.ok(target && target.word===word && target.pos==='adjective', 'Reading link: '+id);
+  const reading = normalize(read('site-assets/reading-studio.js'));
+  for(const q of target.questions)assert(!reading.includes(normalize(q.text)),'Reading scene reused '+id);
+}
 assert.equal(classroom.length,18);
 for(const item of classroom){
   assert.ok(senses.has(signature(item.word,item.meaning)), 'Missing classroom sense '+item.word);
