@@ -150,7 +150,7 @@ function answer(st,lib,given,now){
   if(!a||a.result||run.finished)return false;
   const row=lib.find(r=>r.key===a.key);if(!row)return false;
   const q=row.questions[a.qi],unknown=given===null;
-  if(!unknown&&(q.options.length?!a.order.includes(given):!normal(given)))return false;
+  if(!unknown&&(q.options.length?(!Number.isInteger(given)||given<0||given>=q.options.length||!a.order.includes(given)):!normal(given)))return false;
   const correct=!unknown&&(q.options.length?given===0:[row.word,...(row.aliases||[])].some(x=>normal(given)===normal(x)));
   const independent=!a.study&&!a.guess&&!a.hint&&a.mode!=='retry'&&a.mode!=='warmup';
   const success=correct&&independent;

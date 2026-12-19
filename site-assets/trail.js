@@ -110,7 +110,7 @@ function play(){
   const intro={sense:'高亮词在这里是什么意思？',contrast:'哪一句里的 '+html(r.word)+' 符合下方释义？',cloze:'根据英文释义和语境选词填空。',context:'高亮词在这里是什么意思？',collocation:'哪个选项能补全搭配？',transfer:r.depth?'换一个陌生的语境，选出高亮词的意思。':q.fresh?'在未见过的句子里写出原词。':'换一个场景，判断高亮词的意思。',recall:r.atlas?'根据语境和英文释义写出原词。':'根据英文释义，回忆上次学过的词。'};
   const why=a.study?'你刚看过这个义项，本题记为有帮助的练习。':r.atlas?coach.decision(r,state.stats[r.key],a):a.mode==='due'?'上次练习已过复习间隔，本题不提供提示。':a.mode==='warmup'?'这次提前练习不改变独立成绩或下次复习时间。':
     a.mode==='retry'?'刚才答错或使用了帮助，换个角度再试一次。':r.depth?'同一个词的不同用法各自安排复习。读完句子，再选择符合语境的解释。':r.custom?'本题来自精选义项，接下来的难度会随作答调整。':'来自「'+r.source+'」主题词库，延迟回忆会要求拼写。';
-  const title=(listTitle(run.scope)?'<div class="tr-kicker tr-set-label">'+html(listTitle(run.scope))+'</div>':'')+`<div class="tr-line"><div>${tag(a.revisit?'旧场景复习':label[q.type])} ${tag(a.study?'看过释义':reason[a.mode],'soft')} ${r.depth?tag(D.stages[D.stage(state)].title,'soft'):r.atlas?tag(A.bands[r.band-1],'soft'):''}</div><span>${a.mode==='retry'?'巩固练习':run.seen.length+' / '+run.goal}</span></div>
+  const title=(run.scope==='focus6'?'<div class="tr-kicker tr-set-label">熟词僻义专项</div>':listTitle(run.scope)?'<div class="tr-kicker tr-set-label">'+html(listTitle(run.scope))+'</div>':'')+`<div class="tr-line"><div>${tag(a.revisit?'旧场景复习':label[q.type])} ${tag(a.study?'看过释义':reason[a.mode],'soft')} ${r.depth?tag(D.stages[D.stage(state)].title,'soft'):r.atlas?tag(A.bands[r.band-1],'soft'):''}</div><span>${a.mode==='retry'?'巩固练习':run.seen.length+' / '+run.goal}</span></div>
   ${progress(run)}<p class="tr-ask">${intro[q.type]}</p><p class="tr-sentence" lang="en">${r.depth?P.sentence(q,a,html,done):sentence(q,done)}</p>${r.depth&&q.clue&&!done?'<p class="dv-help">可点选一个英文单词，标出你的判断依据。此项不计分。</p>':''}${q.gloss&&(!done||R)?`<div class="a4-gloss"><span>${html(r.pos)}${q.letters?' · '+q.letters+' 个字母':''}</span><b lang="en">${html(q.gloss)}</b></div>`:''}`;
   if(done){
     const right=q.options[0]||r.word,picked=done.unknown?'暂时不会':q.options.length?q.options[done.given]:done.given;
@@ -288,6 +288,9 @@ function action(ev){
       if(!E.start(state,lib,Date.now(),'family:'+r.word,r.key))break;
       const c=state.round.current;
       c.qi=D.select(state,r,{...state.stats[r.key],foil:other.slot},Date.now(),true);
+      // A resolved confusion no longer has a stored foil. E.start may
+      // therefore have shuffled a longer question before we selected this pair.
+      c.order=c.order.filter(i=>i<r.questions[c.qi].options.length);
       page='play';persist();show();break;
     }
     case 'cue5':if(a&&!a.result&&index.get(a.key)?.depth&&index.get(a.key).questions[a.qi]?.clue){
@@ -369,9 +372,9 @@ view.addEventListener('toggle',e=>{
 },true);
 view.addEventListener('change',e=>{if(page==='lists'){lists.change(e.target);return}if(e.target.id==='tr-topic'){filter=e.target.value;limit=35;results();topicButton()}});
 view.addEventListener('keydown',e=>{
-  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||page!=='play'||e.target.matches('input,button,select,summary'))return;
+  if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||page!=='play'||e.target.matches('input,select,textarea'))return;
   const k=e.key.toUpperCase();
-  if(k==='ENTER'&&view.querySelector('[data-trail=next]')){e.preventDefault();view.querySelector('[data-trail=next]').click()}
+  if(k==='ENTER'&&!e.target.matches('button,summary')&&view.querySelector('[data-trail=next]')){e.preventDefault();view.querySelector('[data-trail=next]').click()}
   else if(/^[ABCD]$/.test(k)){e.preventDefault();view.querySelectorAll('.tr-option')['ABCD'.indexOf(k)]?.click()}
 });
 view.addEventListener('close',()=>{R?.stop();lists?.clear();if(page==='lists')view.replaceChildren();if(!stale){home();dailyRefresh?.()}});

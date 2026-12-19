@@ -22,11 +22,15 @@ for(let i=0;i<P.daily.length;i++){
   const today=R.entry(at,i),r=today.row;
   daily.add(today.word);
   const html=R.dailyHTML(today,i,false,false);
+  const scene=P.daily.find(d=>d[0]===r.word)[4];
   a.ok(html.includes('data-try6="'+r.key+'"'));
   a.ok(html.indexOf('class="wb-lead"')<html.indexOf('class="wb-body"'));
   a.ok(R.dailyHTML(today,i,false,true).indexOf('data-try6')<0);
   for(let stage=0;stage<3;stage++){
     const shown=R.compare(r,stage).replace(/<[^>]+>/g,'');
+    const plain=shown.replaceAll('&#39;',"'").replaceAll('&quot;','"');
+    a.ok(plain.includes(scene));
+    a.ok(!plain.includes(r.samples[stage].plain));
     for(const peer of r.family){
       a.ok(shown.includes(peer.zh));
       a.ok(!shown.includes(peer.samples[3].plain));
@@ -76,6 +80,15 @@ w.speechSynthesis.getVoices=()=>[];
 R.playVoice(button);a.match(status.textContent,/没有可用的美式/);
 console.log('PASS · speech API mocks for absent, delayed and exact regional voices, heteronyms, missing frequency');
 
+for(const r of D.rows){
+  a.ok(R.sounds(r).every(s=>s.length>=1));
+  // Review each meaning after losing the single reserved transfer scene.
+  const html=R.review({state:{stats:{[r.key]:{seen:8,correct:1,miss:1,help:0,tries:0,weak:true}},pins:[]},
+    r,q:r.questions[3],a:{result:{unknown:true,correct:false,independent:true},order:r.family.map(x=>x.slot)},
+    run:{retry:[{}]},title:'exercise',result:'retry',btn:()=>'',timestamp:()=>''});
+  a.match(html,/新句已练完/);
+  a.doesNotMatch(html,/undefined|NaN|\[object Object\]/);
+}
 const selected=D.rows.filter(r=>r.focus6),list=[selected[0],selected.find(r=>r.word!==selected[0].word)];
 a.equal(P.focusCount,new Set(selected.map(r=>r.word)).size);
 for(let i=0;i<3;i++){

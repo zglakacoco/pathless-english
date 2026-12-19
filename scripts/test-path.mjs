@@ -92,6 +92,16 @@ click('pair5',0);a.equal(saved().round.current.mode,'warmup');
 a.equal(saved().round.current.order.length,2);
 click('answer',0);click('next');click('path');
 a.ok(!saved().memory5.pairs[0].cleared);
+// A later, independent success clears s.foil but the history remains.
+const resolved=saved();
+delete resolved.stats[target].foil;
+resolved.memory5.pairs[0].cleared=Date.now();
+db.set(key,E.pack(resolved));
+dialog.close();runInNewContext(source.trail,ctx);
+click('pair5',0);
+a.deepEqual([...saved().round.current.order].sort(),[0,1]);
+click('answer',2);a.equal(saved().round.current.result,null);
+click('answer',0);click('next');click('path');
 click('families');
 a.match(dialog.innerHTML,/下一页/);
 a.doesNotMatch(dialog.innerHTML,/a percentage/);

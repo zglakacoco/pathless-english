@@ -1,5 +1,5 @@
 /* Pathless · original daily essays, contextual review and speech controls.
-   Only the marked study example may enter the daily view. Transfer items stay sealed. */
+   The featured usage has a separate illustration. Transfer items stay sealed. */
 (()=>{
 'use strict';
 const W=window,pack=W.PathlessStudyPack,E=W.PathlessTrailEngine,D=W.PathlessDepth,A=W.PathlessAtlas,M=W.PathlessMemory;
@@ -97,9 +97,10 @@ function dailyHTML(today,back,active,held){
 }
 function compare(r,stage){
   const order=[r,...r.family.filter(x=>x!==r)];
+  const example=byKey.get(r.key)?.[4];
   return order.map(x=>`<section><h4>${x===r?'今日用法 · ':''}${escape(x.zh)}</h4>
       <b lang="en">${escape(x.phrase)}</b>
-      <p lang="en">${W.PathlessPathView.sentence(x.questions[stage],{},escape,true)}</p>
+      <p lang="en">${x===r&&example?wrapWord(example,r.word):W.PathlessPathView.sentence(x.questions[stage],{},escape,true)}</p>
       <small>${escape(x.guide)}</small></section>`).join('');
 }
 function mount({host,state,active,start,expose,stale}){
@@ -147,15 +148,20 @@ function difficulty(r,q){
   const level=Math.max(1,Math.min(4,tier+cost));
   return [level,A.bands[level-1]];
 }
+function spentChecks(s,r){
+  const tests=r.questions.flatMap((q,i)=>q.type==='transfer'?[i]:[]);
+  return tests.length>0&&!s.transfer&&tests.every(i=>s.seen&(1<<i));
+}
 function status(s,r){
-  const canTransfer=!!(r.depth||r.atlas||r.custom);
+  const spent=spentChecks(s,r);
+  const canTransfer=!!(r.depth||r.atlas||r.custom)&&!spent;
   const n=s.weak?0:s.transfer?3:s.delay?2:s.correct?1:0,total=canTransfer?3:2;
   const next=['独立答对','隔天独答','新句通过'];
   const title=n?next[n-1]:s.weak?'需要巩固':'等待独答';
   return `<div class="wb-mastery">
     <div><span>本义掌握度</span> <b>${n} / ${total}</b></div>
     <div class="wb-meter" aria-label="${title}">${next.slice(0,total).map((label,i)=>`<i class="${n>i?'earned':''}" title="${label}"></i>`).join('')}</div>
-    <strong>${title}</strong></div>`;
+    <strong>${title}</strong></div>${spent?'<p class="wb-note">新句已练完，暂缺新的迁移验证。本义按两项回忆表现记录。</p>':''}`;
 }
 const priorities=['降低','自动','优先'];
 function frequency(word){
@@ -173,7 +179,7 @@ function contextSettings({r,q,st,s,timestamp}){
     <p>同一义项达到复习时间后，优先项排在前面，降低项靠后。改动不影响本轮成绩。</p>
     <p>难度 ${n} / 4 · 按语境档位和题型估算。词频参考站内 ECDICT 的 COCA 词头排名，数字越小越常见，不区分义项。</p>
     <p>独立答对 ${s.correct} / ${s.correct+s.miss}　·　辅助 ${s.help} 次　·　订正 ${s.tries} 次</p>
-    <p>掌握度按独立答对、至少隔一天独答${r.depth||r.atlas||r.custom?'和新句验证':''}记录。需要巩固时重新积累。</p>
+    <p>掌握度按独立答对、至少隔一天独答${(r.depth||r.atlas||r.custom)&&!spentChecks(s,r)?'和新句验证':''}记录。需要巩固时重新积累。</p>
     <p>下次复习 · ${timestamp(s.due)}</p></div></details>`;
 }
 function choices(a,q,r){
@@ -208,10 +214,9 @@ function explanation(r,q,d){
     <p class="wb-gloss">${escape(r.zh)}${r.phrase?'　<b lang="en">'+escape(r.phrase)+'</b>':''}</p>`;
   const completed=r.atlas&&q.type!=='collocation'&&q.type!=='context'?q.why:'';
   const note=r.atlas?q.detail||((q.type==='context'&&r.noted||q.type==='collocation')?q.why:''):q.why;
-  const first=completed;
-  const guidance=r.atlas&&!note&&!first?contextGuide(r,q):'';
+  const guidance=r.atlas&&!note&&!completed?contextGuide(r,q):'';
   return def+(note?'<p class="wb-explain">'+escape(note)+'</p>':'')+
-    (first?'<blockquote lang="en">'+wrapWord(first,r.word)+'</blockquote>':'')+
+    (completed?'<blockquote lang="en">'+wrapWord(completed,r.word)+'</blockquote>':'')+
     (guidance?'<p class="wb-explain">'+guidance+'</p>':'')+
     (r.custom&&r.guide?'<p class="wb-detail">'+escape(r.guide)+'</p>':'');
 }
