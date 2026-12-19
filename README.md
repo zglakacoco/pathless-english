@@ -2,7 +2,7 @@
 
 ## Pathless 3 · 语境学习工作台
 
-[体验智能词汇练习](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=words) · [双篇精读](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=read) · [教师课堂](https://pathless-english-demo.kyleforarsenal.chatgpt.site/classroom?role=teacher)
+[体验智能词汇练习](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=words) · [我的词表](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=lists) · [双篇精读](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=read) · [教师课堂](https://pathless-english-demo.kyleforarsenal.chatgpt.site/classroom?role=teacher)
 
 [学习证据、教学设计、功能边界和测试](docs/learning-studio.md)
 
@@ -36,8 +36,12 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v61, commit `ed37425a099d8327439a1828fbbfe6a3ae5ec1e4`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
+Current public source baseline: Sites v62, commit `5757ef20cef6f19d4fd0f3d04d138a0571377dc5`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
 
+
+### Sites v62 release notes
+
+Public implementation `0abd9e7dcbb3422609fc53d461135f498fecc149`. Personal lists now support paste or UTF-8 text, CSV and TSV files with manual sense confirmation. Reading recaps link to vocabulary practice. The library has 2,733 practice entries, including 36 selected senses with 144 authored questions. Two distinct transfer scenes allow another unseen check after an unsuccessful first attempt. Existing progress and classroom records are preserved. No new database migration.
 
 ### Sites v61 release notes
 
