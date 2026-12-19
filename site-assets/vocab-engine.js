@@ -50,7 +50,7 @@
   function record(id,q,{correct=false,assisted=false,retry=false,unknown=false}={}){if(!id||!q)return;const d=read(id), k=q.dimension, a=d.totals[k]||(d.totals[k]=[0,0,0,0,0,0]);const slot=retry?(correct?3:4):assisted?(correct?2:5):(correct?0:1);a[slot]++;
     // Atlas retains compact per-word skill counters in its own workspace record.
     // Keep legacy totals and recent answers without duplicating 8,000 sense objects.
-    if(q.source!=='atlas'){d.bySense||={};const b=d.bySense[q.senseId]||(d.bySense[q.senseId]={}), v=b[k]||(b[k]=[0,0,0,0,0,0]);v[slot]++}d.recent.unshift([q.id,q.senseId,q.wordId,k,Date.now(),slot,unknown?1:0,assisted?1:0]);d.recent=d.recent.slice(0,200);W.PathlessStorage.setItem(key(id),JSON.stringify(d));}
+    if(q.source!=='atlas'&&q.source!=='depth'){d.bySense||={};const b=d.bySense[q.senseId]||(d.bySense[q.senseId]={}), v=b[k]||(b[k]=[0,0,0,0,0,0]);v[slot]++}d.recent.unshift([q.id,q.senseId,q.wordId,k,Date.now(),slot,unknown?1:0,assisted?1:0]);d.recent=d.recent.slice(0,200);W.PathlessStorage.setItem(key(id),JSON.stringify(d));}
   function report(id){const d=read(id);return Object.entries(dimensions).filter(([k])=>k!=='other').map(([k,label])=>{const a=d.totals[k]||[0,0,0,0,0,0],n=a[0]+a[1];return {key:k,label,independent:a[0],incorrect:a[1],assisted:a[2],assistedIncorrect:a[5],retry:a[3]+a[4],total:a.reduce((s,x)=>s+x,0),sample:n,accuracy:n?Math.round(a[0]/n*100):null};});}
   function legacyCounts(id){const get=k=>{try{return JSON.parse(W.PathlessStorage.getItem(k))||{}}catch{return {}}};const p=get('pathless-assessment-'+id),v=get('pathless-manual-'+id+'-vocab-v2'),c=get('pathless-manual-'+id+'-context-v1');return {assessment:p.total||0,basic:Object.values(v).reduce((n,r)=>n+(r.attempts||0),0),context:Object.values(c).reduce((n,r)=>n+(r.attempts||0),0)};}
   function mastery(id){
@@ -74,8 +74,8 @@
   // The adaptive studio shares the existing ledger and uses stable, sense-specific IDs.
   function registerTrail(r,q){
     const s=sense({word:r.word,sourceId:'trail:'+r.key,definition:r.def,meaning:r.zh,source:r.source,band:r.level});
-    const dimension=q.type==='recall'?'spelling':q.type==='cloze'?'context':q.type;
-    return question(s,'trail:'+r.key+':'+q.type+(r.atlas?':'+r.questions.indexOf(q):''),dimension,r.atlas?'atlas':'trail');
+    const dimension=q.type==='recall'?'spelling':['contrast','sense','cloze'].includes(q.type)?'context':q.type;
+    return question(s,'trail:'+r.key+':'+q.type+(r.atlas||r.depth?':'+r.questions.indexOf(q):''),dimension,r.depth?'depth':r.atlas?'atlas':'trail');
   }
   W.PathlessVocabEngine={registerTrail,VERSION,reminder,catalogue,registerContext,registerPractice,registerLegacy,record,report,legacyCounts,read,dimensions,lemma,mastery,modelVersion:'2.0.2'};
 })();

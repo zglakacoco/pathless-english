@@ -19,14 +19,14 @@ function render({state,btn,html,active}){
     due?'先复习到期词，再根据表现补入新词。':
     sample?'独立作答中，「'+A.labels[sample.i]+'」还可以提高。'+explanations[sample.i]:
     s.count?'每次只练一小组，下一轮会参考你的独立作答。':'从精选语境开始。读句子、辨词义，再试着不看选项写出这个词。';
-  const band=A.bands[Math.round(m.rating)-1],latest=m.events[0];
+  const band=A.bands[Math.round(A.target(m,state))-1],latest=m.events[0];
   const main=active?'继续上次练习':due?'开始复习':'开始训练';
   const ratio=(n,d)=>d?n+' / '+d:'尚未练习';
   const toggle=(id,val,current,label)=>`<button type="button" data-trail="${id}" data-val="${val}" aria-pressed="${String(current)===String(val)}">${label}</button>`;
   const totals=m.skills.reduce((t,a)=>[t[0]+a[0],t[1]+a[1],t[2]+a[2],t[3]+(a[6]||0),t[4]+a[5]],[0,0,0,0,0]);
   const held=Object.keys(m.held||{}).filter(w=>A.index.has(w));
   return `<div class="a4">
-    <div class="tr-line"><div class="tr-kicker">PATHLESS　/　VOCABULARY</div>${btn('browse','浏览全部词头','atlas','tr-link')}</div>
+    <div class="tr-line"><div class="tr-kicker">PATHLESS　/　VOCABULARY</div>${window.PathlessPathView?btn('path','分层训练','','tr-link'):''}${btn('browse','浏览全部词头','atlas','tr-link')}</div>
     <div class="a4-banner">
       <div class="a4-eyebrow">${format(s.total)} 个英文词头　·　原创语境练习</div>
       <h2>${active?'继续上一轮':due?'有 '+due+' 个词到期':'今天练 '+m.goal+' 个词'}</h2>

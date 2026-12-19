@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node scripts/test.mjs && node scripts/test-classroom.mjs && node scripts/test-classroom-restart.mjs && node scripts/test-transfer-bank.mjs && node scripts/test-trail.mjs && node scripts/test-atlas.mjs && node scripts/test-reading-studio.mjs && node scripts/test-lesson-planner.mjs",
+    "test": "node scripts/build.mjs && node scripts/test.mjs && node scripts/test-classroom.mjs && node scripts/test-classroom-restart.mjs && node scripts/test-transfer-bank.mjs && node scripts/test-trail.mjs && node scripts/test-atlas.mjs && node scripts/test-senses.mjs && node scripts/test-path.mjs && node scripts/test-reading-studio.mjs && node scripts/test-lesson-planner.mjs",
     "dev": "node scripts/build.mjs && TEMP_DEMO=1 node scripts/classroom-demo.mjs"
   }
 }

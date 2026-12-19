@@ -114,7 +114,14 @@ function retention(s,now){
   if(!s?.last)return 0;
   return Math.pow(.85,Math.max(0,now-s.last)/HOUR/Math.max(1,s.span||24));
 }
-function target(m){return m.mode==='auto'?m.rating:Number(m.mode)}
+function target(m,st){
+  if(m.mode!=='auto')return Number(m.mode);
+  const d=W.PathlessDepth;
+  if(!d||!st.path5)return m.rating;
+  const prior=d.stages[d.stage(st)].band;
+  // A path is a starting preference. Independent outcomes can shift it.
+  return clamp(prior+.64*(m.rating-1.8),1,4);
+}
 function skillIndex(q){return types.indexOf(q.type)}
 function weakness(m,i){
   const [good,n]=m.skills[i];
@@ -127,7 +134,7 @@ function score(st,row,s,now){
   // Stable shuffled tie breaks prevent an alphabetical stream of new words.
   const dice=(Math.imul(row.rank^(st.total+123),2654435761)>>>0)/4294967296;
   const bonus=row.noted&&m.seen<12?1.35:0;
-  return 13-Math.abs(row.band-target(m))*9+dice*4+(row.phrase ? .75 : 0)+(row.extra?1:0)+bonus;
+  return 13-Math.abs(row.band-target(m,st))*9+dice*4+(row.phrase ? .75 : 0)+(row.extra?1:0)+bonus;
 }
 function select(st,row,s,now){
   const m=model(st);
@@ -176,7 +183,7 @@ function assess(st,row,a,r,s,now){
   if(a.mode==='warmup')return;
   if(a.mode==='retry'){s.tries++;record[3]++;if(r.correct)record[4]++;return}
   const previous=+s.last||0,late=a.mode==='due'&&now-previous>=DAY;
-  const oldSpan=s.span||24,remembered=retention(s,now);
+  const oldSpan=s.base||s.span||24,remembered=retention(s,now);
   const grade=r.unknown?'unknown':a.hint?'hint':a.guess?'guess':a.study?'study':r.correct?'pass':'miss';
   const difficulty=row.band+(q.type==='recall' ? .42 : q.type==='transfer' ? .55 : q.type==='collocation' ? .25 : 0);
   const expected=1/(1+Math.exp((difficulty-m.rating-.72)*1.22));
@@ -221,18 +228,18 @@ function assess(st,row,a,r,s,now){
 // catalogue reordering. The original trail store and all older IDs still work.
 function encode(key,s){
   const flags=Number(!!s.weak)+2*Number(!!s.transfer)+4*Number(!!s.delay);
-  return [key.slice(2),...[s.last,s.span,s.correct,s.miss,s.help,s.tries,s.tier,flags,s.seen,s.prev,s.good,s.bad]
+  return [key.slice(2),...[s.last,s.span,s.correct,s.miss,s.help,s.tries,s.tier,flags,s.seen,s.prev,s.good,s.bad,...(s.base&&s.base!==s.span?[s.base]:[])]
     .map(n=>Number(n||0).toString(36))].join('.');
 }
 function decode(line){
   const [word,...fields]=line.split('.');
-  if(!/^[a-z]+$/.test(word)||fields.length!==12||fields.some(n=>!/^[a-z0-9]+$/.test(n)))throw Error('Invalid practice state');
+  if(!/^[a-z]+$/.test(word)||![12,13].includes(fields.length)||fields.some(n=>!/^[a-z0-9]+$/.test(n)))throw Error('Invalid practice state');
   const values=fields.map(n=>parseInt(n,36));
-  const [last,span,correct,miss,help,tries,tier,flags,seen,prev,good,bad]=values;
-  if(values.some(n=>!Number.isSafeInteger(n))||span<1||span>2160||tier>7||flags>7||prev>4||seen>31||good>31||bad>31)
+  const [last,span,correct,miss,help,tries,tier,flags,seen,prev,good,bad,base=span]=values;
+  if(values.some(n=>!Number.isSafeInteger(n))||span<1||span>2160||base<1||base>2160||tier>7||flags>7||prev>4||seen>31||good>31||bad>31)
     throw Error('Invalid practice counters');
-  return ['a:'+word,{last,span,correct,miss,help,tries,tier,seen,prev,good,bad,visits:correct+miss+help,
+  return ['a:'+word,{last,span,base,correct,miss,help,tries,tier,seen,prev,good,bad,visits:correct+miss+help,
     weak:!!(flags&1),transfer:!!(flags&2),delay:!!(flags&4),due:last+span*HOUR}];
 }
-W.PathlessAtlas={rows,index,bands,types,labels,blank,model,score,select,assess,retention,summary,encode,decode,skillIndex,pack,held};
+W.PathlessAtlas={rows,index,bands,types,labels,blank,model,score,select,assess,retention,summary,encode,decode,skillIndex,pack,held,target};
 })();

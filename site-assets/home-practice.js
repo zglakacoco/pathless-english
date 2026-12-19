@@ -22,7 +22,8 @@
   const j=hero.querySelector('#demoJump');
   if(j){
     j.classList.add('secondary');
-    if(window.PathlessAtlas)j.insertAdjacentHTML('beforebegin','<a class="btn tr-now" href="/?role=student&studio=atlas">词汇进阶</a>');
+    if(window.PathlessDepth)j.insertAdjacentHTML('beforebegin','<a class="btn tr-now" href="/?role=student&studio=path">分层训练</a>');
+    else if(window.PathlessAtlas)j.insertAdjacentHTML('beforebegin','<a class="btn tr-now" href="/?role=student&studio=atlas">词汇进阶</a>');
     j.insertAdjacentHTML('beforebegin','<a class="btn tr-now" href="/?role=student&studio=words">体验 5 词挑战</a>');
     j.textContent='观看导览';
   }
