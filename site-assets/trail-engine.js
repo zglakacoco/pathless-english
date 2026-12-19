@@ -1,0 +1,154 @@
+/* Pathless 3 · individual sense scheduling. Delayed, unaided evidence only.
+   No text or student identity leaves the active PathlessStorage workspace. */
+(() => {
+'use strict';
+const day=86400000;
+const normal=v=>String(v??'').toLowerCase().normalize('NFKC').trim().replace(/\s+/g,' ');
+const clean=v=>String(v||'').replace(/[{}]/g,'');
+const unique=q=>q?.answer&&q.distractors?.length===3&&new Set([q.answer,...q.distractors].map(normal)).size===4;
+function library(curated,topics){
+  const list=curated.map(x=>({...x,source:'精练',key:'p:'+x.id,custom:true}));
+  const known=new Set(list.map(r=>normal(r.word)+'|'+normal(r.def)));
+  for(const g of topics)for(const x of g.words){
+    const q=x.questions.find(a=>a.kind==='synonym'&&a.passage);
+    const sig=normal(x.word)+'|'+normal(x.definition);
+    if(!unique(q)||!x.definition||!x.meaning||known.has(sig)||!q.passage.includes('{'+x.word+'}'))continue;
+    const target=x.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    if(new RegExp('(^|[^a-z])'+target+'([^a-z]|$)','i').test(x.definition))continue;
+    if(x.definition.length>172||!x.word.trim())continue;
+    const options=[q.answer,...q.distractors];
+    if(options.some(v=>!normal(v)||normal(v)===normal(x.word)))continue;
+    known.add(sig);
+    // A reverse recall item cannot be reported as new-context comprehension.
+    const one={type:'context',text:q.passage,options,hint:'先判断高亮词的词性，再尝试代入英文释义。',why:x.meaning+'。把释义放回原句，检查是否符合上下文。',clue:''};
+    const two={type:'recall',text:x.definition,options:[],hint:'首字母 '+x.word[0]+'，共 '+x.word.length+' 个字符。',why:'原句中的表达是 '+clean(q.passage),clue:''};
+    list.push({key:'t:'+x.id,id:x.id,word:x.word,zh:x.meaning,def:x.definition,level:Math.min(3,Math.max(1,+x.band||2)),
+      source:g.title,topic:String(g.id),questions:[one,two],guide:'用这个义项写一个发生在不同地点的新句子。'});
+  }
+  return list;
+}
+function fresh(){return {v:3,stats:{},pins:[],recent:[],level:1,round:null,scope:'smart',total:0}}
+function stage(s){
+  if(!s)return '未练习';
+  if(s.weak)return '需要巩固';
+  if(s.transfer)return '跨语境验证通过';
+  if(s.delay)return '延迟回忆通过';
+  return '待独立验证';
+}
+const validId=(st,key)=>Object.prototype.hasOwnProperty.call(st.stats,key)?st.stats[key]:null;
+function inScope(st,row,scope){
+  return scope==='smart'||scope==='core'&&row.custom||scope==='pins'&&st.pins.includes(row.key)||
+   scope==='weak'&&validId(st,row.key)?.weak||scope==='topic:'+row.topic;
+}
+function candidates(st,lib,now,scope='smart',seen=[],includeFuture=false){
+  const avoid=new Set(seen),out=[];
+  for(let i=0;i<lib.length;i++){
+    const r=lib[i],s=validId(st,r.key);
+    if(!inScope(st,r,scope)||avoid.has(normal(r.word)))continue;
+    if(s&&s.due>now&&!includeFuture)continue;
+    let score=s&&s.due<=now?140+(s.weak?40:0)+Math.min(12,(now-s.due)/day):s?-12:0;
+    if(st.pins.includes(r.key))score+=17;
+    if(r.custom)score+=20;
+    score-=Math.abs(st.level-r.level)*7;
+    if(scope==='smart'&&!r.custom&&i%31===(st.total%31))score+=2;
+    out.push({r,score});
+  }
+  return out.sort((a,b)=>b.score-a.score).map(c=>c.r);
+}
+function start(st,lib,now,scope='smart',only=null){
+  if(st.round&&!st.round.finished)return false;
+  const list=only?lib.filter(r=>r.key===only):candidates(st,lib,now,scope,[],['pins','weak'].includes(scope));
+  const goal=Math.min(5,new Set(list.map(x=>normal(x.word))).size);
+  if(!goal)return false;
+  st.scope=scope;
+  st.round={scope,goal,seen:[],answers:[],retry:[],current:null,finished:false,only};
+  return advance(st,lib,now);
+}
+function advance(st,lib,now,random=Math.random){
+  const run=st.round;
+  if(!run||run.finished||run.current&&!run.current.result)return false;
+  const repeat=run.retry.length&&(run.seen.length>=run.goal||run.retry[0].after<=run.seen.length);
+  let row,qi=0;
+  if(repeat){
+    const ask=run.retry.shift();
+    row=lib.find(r=>r.key===ask.key);qi=ask.qi;
+  }else if(run.seen.length<run.goal){
+    const pool=candidates(st,lib,now,run.scope,run.seen,['pins','weak'].includes(run.scope));
+    row=run.only?lib.find(r=>r.key===run.only):pool[0];
+    if(row){
+      const s=validId(st,row.key);
+      if(s&&s.due<=now&&!run.only){
+        if(row.custom)qi=s.visits===1?2:s.next;
+        else qi=s.next;
+      }else if(s)qi=0;
+      run.seen.push(normal(row.word));
+    }
+  }
+  if(!row){run.finished=true;run.current=null;return true}
+  const q=row.questions[qi],s=validId(st,row.key);
+  const order=q.options.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  const mode=repeat?'retry':!s?'new':run.only?'warmup':s.due<=now?'due':'warmup';
+  run.current={key:row.key,qi,order,mode,hint:false,study:!!run.only&&!s,guess:false,result:null};
+  return true;
+}
+function answer(st,lib,given,now){
+  const run=st.round,a=run?.current;
+  if(!a||a.result||run.finished)return false;
+  const row=lib.find(r=>r.key===a.key);if(!row)return false;
+  const q=row.questions[a.qi],unknown=given===null;
+  if(!unknown&&(q.options.length?!a.order.includes(given):!normal(given)))return false;
+  const correct=!unknown&&(q.options.length?given===0:normal(given)===normal(row.word));
+  const independent=!a.study&&!a.guess&&!a.hint&&a.mode!=='retry'&&a.mode!=='warmup';
+  const success=correct&&independent;
+  const r={key:a.key,qi:a.qi,mode:a.mode,hint:a.hint,study:a.study,guess:a.guess,correct,independent,unknown,at:now};
+  const s=st.stats[row.key]??{visits:0,tier:0,correct:0,miss:0,help:0,tries:0,weak:false,transfer:false,delay:false};
+  if(a.mode==='new'||a.mode==='due'){
+    s.visits+=1;s.weak=!success;
+    if(success)s.correct++;else if(independent)s.miss++;else s.help++;
+    if(a.mode==='due'&&success&&now-s.last>=day){
+      s.delay=true;
+      if(q.type==='transfer'&&!(s.seen&(1<<a.qi)))s.transfer=true;
+    }
+    if(!success){s.delay=false;s.transfer=false}
+    s.tier=success?Math.min(5,s.tier+1):0;
+    s.due=now+[1,1,3,7,14,30][s.tier]*day;
+    s.last=now;
+    s.next=row.custom?(a.qi===0?2:a.qi===2?1:0):1-a.qi;
+    st.level=Math.max(1,Math.min(3,st.level+(success ? 0.5 : -0.5)));
+    if(!success){
+      const qi=row.custom?(a.qi===1?0:1):1-a.qi;
+      run.retry.push({key:row.key,qi,after:run.seen.length+2});
+    }
+  }else if(a.mode==='retry')s.tries++;
+  s.seen=(s.seen||0)|(1<<a.qi);
+  st.stats[row.key]=s;
+  st.total++;
+  a.result={...r,given:typeof given==='string'?given.slice(0,100):given};
+  run.answers.push(r);
+  st.recent=[r,...st.recent].slice(0,50);
+  return r;
+}
+function summary(st,lib,now){
+  const all=Object.values(st.stats);
+  return {count:all.length,weak:all.filter(s=>s.weak).length,due:all.filter(s=>s.due<=now).length,
+    verified:all.filter(s=>s.transfer&&!s.weak).length,
+    next:Math.min(...all.filter(s=>s.due>now).map(s=>s.due),Infinity),
+    usable:candidates(st,lib,now).length};
+}
+// Compact per-sense counters keep a full catalogue well below the workspace limit.
+const fields=['visits','tier','correct','miss','help','tries','weak','transfer','delay','due','last','next','seen'];
+function pack(st){
+  const stats=Object.fromEntries(Object.entries(st.stats).map(([k,s])=>[k,fields.map(f=>s[f]??0)]));
+  return JSON.stringify({...st,stats});
+}
+function unpack(raw){
+  const st=JSON.parse(raw);
+  if(st?.v!==3||!st.stats||!Array.isArray(st.recent)||!Array.isArray(st.pins))return fresh();
+  for(const [key,s] of Object.entries(st.stats)){
+    if(Array.isArray(s))st.stats[key]=Object.fromEntries(fields.map((f,i)=>[f,s[i]]));
+  }
+  return st;
+}
+window.PathlessTrailEngine={pack,unpack,library,fresh,answer,advance,start,summary,stage,candidates,normal,clean,day};
+})();

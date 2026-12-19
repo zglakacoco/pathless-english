@@ -69,5 +69,10 @@
     }
     return rows.sort((a,b)=>b.last-a.last);
   }
-  W.PathlessVocabEngine={VERSION,reminder,catalogue,registerContext,registerPractice,registerLegacy,record,report,legacyCounts,read,dimensions,lemma,mastery,modelVersion:'2.0.2'};
+  // The adaptive studio shares the existing ledger and uses stable, sense-specific IDs.
+  function registerTrail(r,q){
+    const s=sense({word:r.word,sourceId:'trail:'+r.key,definition:r.def,meaning:r.zh,source:r.source,band:r.level});
+    return question(s,'trail:'+r.key+':'+q.type,q.type==='recall'?'spelling':q.type,'trail');
+  }
+  W.PathlessVocabEngine={registerTrail,VERSION,reminder,catalogue,registerContext,registerPractice,registerLegacy,record,report,legacyCounts,read,dimensions,lemma,mastery,modelVersion:'2.0.2'};
 })();

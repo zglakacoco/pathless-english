@@ -68,7 +68,7 @@
     const classroom=document.createElement('a');
     classroom.className='btn';
     classroom.href='/classroom?role='+role;
-    classroom.textContent=role==='teacher'?'课堂作业 · 邀请与讲评 →':'今天 · 我的课堂作业 →';
+    classroom.textContent=role==='teacher'?'课堂作业 · 邀请与讲评':'今天 · 我的课堂作业';
     (role==='teacher'?teacherHub:studentHub).querySelector('.role-hub-head').after(classroom);
     const allowed=role==='teacher'?[...studentPages,...teacherPages,'home','about']:[...studentPages,'home','about'];
     const page=location.hash.slice(1);

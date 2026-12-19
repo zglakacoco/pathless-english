@@ -28,7 +28,7 @@ const meter=(n,total)=>`<div class="progress"><div class="track"><i style="width
 const route='/?role='+role;
 $('role').textContent=T?'教师课堂':'我的课堂';
 $('brand').href=$('back').href=route;
-$('back').textContent=T?'返回工作台 ↗':'自主学习 ↗';
+$('back').textContent=T?'返回工作台':'自主学习';
 const ui={page:'home',selected:null,task:null,draft:null,attempt:null};
 let data={links:[],tasks:[],profiles:[]}, timer, busy=false, locked=false, lastCheck=0;
 const task=()=>data.tasks.find(t=>t.id===ui.task);
@@ -109,7 +109,7 @@ function home(){
     hero('Today  /  今天',next?next.title:'今天的课堂',
       next?`${titleFor(next)} · ${phaseName(next.phase)} · 剩 ${next.stats[next.phase].total-next.stats[next.phase].count} 题`:
       tasks.find(t=>t.due&&t.phase==='waiting')?'本轮已完成。下次复习见下方记录。':'没有待做的课堂任务。可以先自主学习。',
-      (next?primary('play',next.history.length?'继续练习 →':'开始练习 →',next.id):'<a class="button" href="/?role=student">进入自主学习</a>')+btn('refresh','刷新','','secondary'));
+      (next?primary('play',next.history.length?'继续练习':'开始练习',next.id):'<a class="button" href="/?role=student">进入自主学习</a>')+btn('refresh','刷新','','secondary'));
   const list=tasks.map(t=>{
     const a=t.stats.first;
     return `<article class="row"><div><div class="tags">${tag(phaseName(t.phase),t.phase==='end'?'good':'')}${t.flags.length?tag('有争议','warn'):''}</div>
@@ -120,6 +120,7 @@ function home(){
   }).join('');
   return cover+`<div class="grid"><div class="stack"><section class="box">${select}
     ${T?`<div class="metrics">${metric(tasks.length,'已布置')+metric(tasks.filter(t=>t.stats.first.count===t.stats.first.total).length,'完成首轮')+metric(flags,'待处理反馈')}</div>`:''}
+    ${T&&window.PathlessLessonPlanner?PathlessLessonPlanner.html(tasks,data.profiles.find(p=>p.id===ui.selected)?.name,data.now):''}
     <div class="list">${list||empty(T?'这位学生还没有收到作业。':'收到老师的作业后，它会显示在这里。')}</div></section></div>
     <aside class="stack">${linksBox()}${card('如何看待成绩','<p class="muted">独立首答、使用提示和即时重测分别记录。隔天换个场景再答一次，才能看出理解是否稳固。</p>')}</aside></div>`;
 }
@@ -133,7 +134,7 @@ function linksBox(){
   }).join('');
   const retired=data.links.filter(l=>!data.profiles.some(p=>p.id===l.profile));
   return card('学生关联',`<div>${rows||empty('请先在教师工作台创建档案并完成同步。')}${retired.map(l=>btn('unlink','解除已停用档案的关联',l.id)).join('')}</div>
-    <p class="small">请将一次性邀请码私下交给对应学生。<a href="/?role=teacher#teacher">管理档案 ↗</a></p>`);
+    <p class="small">请将一次性邀请码私下交给对应学生。<a href="/?role=teacher#teacher">管理档案</a></p>`);
 }
 
 const sample=`word,meaning,example,phrase
@@ -150,7 +151,7 @@ function draftPage(){
   <span class="eyebrow">01 / Materials</span><h2>导入复习材料</h2>
   <p class="small">每行一词，四列依次为单词、英文释义、例句、搭配。可粘贴表格或使用 CSV，含逗号的字段请用双引号包围。最多 30 条。</p>
   <label for="drafttext">材料原文</label><textarea id="drafttext" placeholder="word,meaning,example,phrase" spellcheck="false">${h(d.raw)}</textarea>
-  <div class="line">${actionRow(btn('sample','填入示例')+btn('upload','选择 CSV / TXT'))}${primary('parse','提取并匹配题库 →')}</div>
+  <div class="line">${actionRow(btn('sample','填入示例')+btn('upload','选择 CSV / TXT'))}${primary('parse','提取并匹配题库')}</div>
   <input id="csvfile" type="file" accept=".csv,.txt,.tsv" hidden>
   <small>重新提取将替换清单。仅处理文本。照片请手动转录。站内候选题须逐项确认，示例未核对学校考纲。</small></section>
   <section class="box" id="checklist"><div><span class="eyebrow">02 / Verification</span><h2>核对词表</h2></div>
@@ -169,7 +170,7 @@ function draftPage(){
   <aside class="stack">${card('布置作业',input('作业名称','title',d.title,72)+`<label>选择已关联学生<select id="recipient"><option value="">请选择</option>${activeLinks().map(l=>`<option value="${h(l.id)}" ${d.link===l.id?'selected':''}>${h(data.profiles.find(p=>p.id===l.profile).name)}</option>`).join('')}</select></label>
   ${meter(ready,keep.length)}<p class="small">布置时随机排列选项，之后版本固定。请在预览中逐一检查题意、答案和解析。</p>
   ${!activeLinks().length?strip('请先从课堂邀请一位学生。','warn'):''}
-  ${primary('preview','预览学生练习 →')+btn('home','返回课堂','','link')}<p class="small">草稿保留在当前页面中。刷新会清空未布置的草稿。</p>`)}
+  ${primary('preview','预览学生练习')+btn('home','返回课堂','','link')}<p class="small">草稿保留在当前页面中。刷新会清空未布置的草稿。</p>`)}
   ${card('从题库选题',`<p class="small">点选词条加入核对清单。首轮、重测、延迟题可分别编辑。</p><div class="wordbank">${data.bank.map((r,i)=>btn('addBank',r.word,i,'tiny')).join('')}</div><p class="small">同形词仅作候选。义项不一致时请手动选择或自行编写。</p>`)}</aside></div>`;
 }
 function parseDraft(){
@@ -261,7 +262,7 @@ function feedback(t){
     ${strip('你的答案 · '+a.given,a.ok?'good':'bad')}<p>正确答案　<b>${h(a.key)}</b></p>
     <p>${h(a.why)}</p><small>${h(a.feedback)}</small>
     <div class="line">${a.flagged?tag('已反馈给教师'):btn('flag','题目有疑问',a.id,'link')}
-    ${primary(more?'play':'report',more?'下一题 →':'查看本轮结果 →',t.id)}</div>
+    ${primary(more?'play':'report',more?'下一题':'查看本轮结果',t.id)}</div>
   </article></div>`;
 }
 function report(t){
@@ -356,6 +357,13 @@ async function handle(op,v){
     case 'accept':await call('accept',{...ui.invite,confirm:true});ui.invite=null;await load();go('home');notify('关联成功');break;
     case 'unlink':modal('解除关联或撤销邀请',strip('双方将无法再访问本次关联的课堂任务。重新关联不会自动恢复共享。','warn'),btn('revoke','确认解除',v,'danger')+btn('close','取消'));break;
     case 'revoke':await call('revoke',{link:v});signalChange();await load();ui.draft=null;go('home');break;
+    case 'fromPlan':{
+      if(d&&(d.raw||d.rows.length))throw Error('已有备课草稿，请先完成草稿，或在新标签页中备课。');
+      const rows=PathlessLessonPlanner.rows(data.tasks.filter(t=>t.link===selected()?.id));
+      if(!rows.length||!selected())throw Error('暂无需要复讲的词义。');
+      ui.draft={rows,title:'下节课 · 新语境复习',raw:'',parsed:'',link:selected().id,request:rid()};
+      go('draft');notify('已提取薄弱义项，请为每条编写新题并核对。');break;
+    }
     case 'new':
       if(!d)ui.draft={rows:[],title:'期末词汇复习',raw:'',link:selected()?.state==='active'?selected().id:''};
       go('draft');break;
@@ -461,6 +469,8 @@ async function start(){
 async function sync(){
   if(!account||busy||locked||document.hidden)return;
   busy=true;
+  const fingerprint=()=>JSON.stringify([data.profiles,data.links,data.tasks.map(t=>[t.id,t.revision,t.phase])]);
+  const old=fingerprint();
   const before=task()?.revision,phase=task()?.phase,links=data.links.map(l=>l.id+l.state).join(),oldTask=ui.task;
   try{
     await load();
@@ -468,7 +478,7 @@ async function sync(){
     const changed=links!==data.links.map(l=>l.id+l.state).join();
     if(changed||oldTask&&(!task()||before!==task().revision||phase!==task().phase)){
       dialog.close();if(ui.draft&&changed)ui.draft.link='';draw();
-    }else if(ui.page==='home'&&!dialog.open)draw();
+    }else if(ui.page==='home'&&!dialog.open&&old!==fingerprint())draw();
     app.style.visibility='';dialog.style.visibility='';
   }catch{if(!locked&&(app.style.visibility==='hidden'||Date.now()-lastCheck>30000))lock()}
   finally{busy=false}
