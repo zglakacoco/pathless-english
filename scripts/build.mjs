@@ -1,3 +1,4 @@
+import {compileStudy} from './study-build.mjs';
 import {compileSenses} from './senses-build.mjs';
 import {compileAtlas} from './atlas-build.mjs';
 import {mkdirSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
@@ -12,8 +13,11 @@ for(const file of readdirSync('site-assets')){
 }
 const atlas=compileAtlas();
 const senses=compileSenses(atlas);
+const study=compileStudy(atlas,senses);
+assets['/study-data.js']={type:types.js,binary:false,data:'window.PathlessStudyPack='+JSON.stringify(study)+';'};
+console.log('Pathless 6 · '+study.daily.length+' daily features, '+study.focusCount+' words with selected readings');
 assets['/sense-data.js']={type:types.js,binary:false,data:'window.PathlessSensePack='+JSON.stringify(senses)+';'};
-console.log('Pathless 5 · '+senses.families.length+' families, '+senses.contexts+' original annotated contexts');
+console.log('Pathless 6 · '+senses.families.length+' families, '+senses.contexts+' original annotated contexts');
 assets['/atlas-data.js']={type:types.js,binary:false,data:'window.PathlessAtlasPack='+JSON.stringify(atlas)+';'};
 console.log('Pathless 4 · '+atlas.rows.length+' headwords, '+atlas.scenes+' alternate contexts, '+atlas.focus+' focused usage tasks');
 mkdirSync('dist/server',{recursive:true});

@@ -1,0 +1,142 @@
+admit ədˈmɪt
+angle ˈæŋɡəl
+appear əˈpɪə əˈpɪr
+arrest əˈrest
+art ɑːt ɑːrt
+ask ɑːsk æsk
+attach əˈtætʃ
+blow bləʊ bloʊ
+bowl bəʊl boʊl
+branch brɑːntʃ bræntʃ
+bridge brɪdʒ
+burst bɜːst bɝːst
+by baɪ
+channel ˈtʃænəl
+chart tʃɑːt tʃɑːrt
+click klɪk
+color ˈkʌlə ˈkʌlɚ
+condition kənˈdɪʃən
+control kənˈtrəʊl kənˈtroʊl
+court kɔːt kɔːrt
+critical ˈkrɪtɪkəl
+crop krɒp krɑːp
+deposit dɪˈpɒzɪt dɪˈpɑːzɪt
+discipline ˈdɪsəplɪn
+division dɪˈvɪʒən
+draft drɑːft dræft
+dull dʌl
+exchange ɪksˈtʃeɪndʒ
+expression ɪkˈspreʃən
+fire faɪə faɪr
+flag flæɡ
+focus ˈfəʊkəs ˈfoʊkəs
+forge fɔːdʒ fɔːrdʒ
+fork fɔːk fɔːrk
+forward ˈfɔːwəd ˈfɔːrwɚd
+ground ɡraʊnd
+help help
+index ˈɪndeks
+iron ˈaɪən ˈaɪɚn
+just dʒʌst
+kill kɪl
+knot nɒt nɑːt
+license ˈlaɪsəns
+lock lɒk lɑːk
+log lɒɡ lɔːɡ
+monitor ˈmɒnɪtə ˈmɑːnɪtɚ
+nail neɪl
+pad pæd
+plug plʌɡ
+pocket ˈpɒkɪt ˈpɑːkɪt
+pool puːl
+post pəʊst poʊst
+pound paʊnd
+practice ˈpræktɪs
+preserve prɪˈzɜːv prɪˈzɝːv
+pressure ˈpreʃə ˈpreʃɚ
+prime praɪm
+process ˈprəʊses ˈprɑːses
+promote prəˈməʊt prəˈmoʊt
+quote kwəʊt kwoʊt
+raw rɔː
+recall rɪˈkɔːl
+recall:4 ˈriːkɔːl
+recognize ˈrekəɡnaɪz
+refer rɪˈfɜː rɪˈfɝː
+relieve rɪˈliːv
+represent ˌreprɪˈzent
+reserve rɪˈzɜːv rɪˈzɝːv
+rest rest
+reverse rɪˈvɜːs rɪˈvɝːs
+ride raɪd
+round raʊnd
+row rəʊ roʊ
+row:3 raʊ
+school skuːl
+seal siːl
+secure sɪˈkjʊə sɪˈkjʊr
+send send
+shell ʃel
+skip skɪp
+solution səˈluːʃən
+sort sɔːt sɔːrt
+spell spel
+spirit ˈspɪrɪt
+square skweə skwer
+stamp stæmp
+star stɑː stɑːr
+stem stem
+store stɔː stɔːr
+stress stres
+tape teɪp
+track træk
+treat triːt
+view vjuː
+wing wɪŋ
+above əˈbʌv
+after ˈɑːftə ˈæftɚ
+alien ˈeɪliən
+bail beɪl
+broad brɔːd
+bump bʌmp
+compact kəmˈpækt
+compact:3 ˈkɒmpækt ˈkɑːmpækt
+compact:4 ˈkɒmpækt ˈkɑːmpækt
+consideration kənˌsɪdəˈreɪʃən kənˌsɪdɚˈreɪʃən
+craft krɑːft kræft
+defense dɪˈfens
+defense:3 dɪˈfens ˈdiːfens
+departure dɪˈpɑːtʃə dɪˈpɑːrtʃɚ
+detail ˈdiːteɪl
+dismiss dɪsˈmɪs
+domestic dəˈmestɪk
+engagement ɪnˈɡeɪdʒmənt
+extra ˈekstrə
+fence fens
+filter ˈfɪltə ˈfɪltɚ
+flow fləʊ floʊ
+grill ɡrɪl
+lobby ˈlɒbi ˈlɑːbi
+machine məˈʃiːn
+mint mɪnt
+moderate ˈmɒdərət ˈmɑːdɚət
+moderate:3 ˈmɒdəreɪt ˈmɑːdɚeɪt
+moderate:4 ˈmɒdəreɪt ˈmɑːdɚeɪt
+needle ˈniːdəl
+partial ˈpɑːʃəl ˈpɑːrʃəl
+pole pəʊl poʊl
+price praɪs
+rail reɪl
+reading ˈriːdɪŋ
+resistance rɪˈzɪstəns
+scope skəʊp skoʊp
+scrap skræp
+screw skruː
+sensitive ˈsensətɪv
+sport spɔːt spɔːrt
+stable ˈsteɪbəl
+stone stəʊn stoʊn
+through θruː
+thread θred
+trunk trʌŋk
+voice vɔɪs

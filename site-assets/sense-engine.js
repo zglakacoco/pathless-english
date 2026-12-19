@@ -25,9 +25,10 @@ function setStage(st,v){
   settings(st).stage=v;A.model(st).mode='auto';return true;
 }
 const hidden=(st,k)=>k.startsWith('d:')?!!st.path5?.hidden?.[k]:A.held(st,k);
-const scopes=scope=>['depth','confusions','due5'].includes(scope)||scope.startsWith('family:');
+const scopes=scope=>['depth','focus6','confusions','due5'].includes(scope)||scope.startsWith('family:');
 function allowed(st,row,scope){
   if(scope==='depth')return !!row.depth;
+  if(scope==='focus6')return !!row.depth&&!!row.focus6;
   if(scope.startsWith('family:'))return row.depth&&row.word===scope.slice(7);
   if(scope==='due5')return (row.depth||row.atlas)&&!!st.stats[row.key];
   if(scope==='confusions')return (row.depth||row.atlas)&&!!st.stats[row.key]?.weak;
@@ -44,8 +45,11 @@ function priority(st,r,s,now,scope){
   const tier=level===0?[5,3,1,0]:level===1?[1,4,4,2]:[0,1,4,5];
   const jitter=(Math.imul((r.rank^((st.total+3)*1103)),2654435761)>>>0)/4294967296;
   const has=r.family.some(x=>st.stats[x.key]);
-  const starter=!p?.n&&r.word==='charge'&&r.slot===[1,0,3][level]?10:0;
-  return (scope==='smart'?9:13)+tier[r.slot]+jitter*7+(has?2:0)+starter;
+  const band=W.PathlessStudyPack?.lex?.[r.word]||[];
+  const familiar=level===0?band[1]===1?5:0:level===1?band[2]===1?4:0:r.focus6?4:0;
+  const highFrequency=band[0]>0&&band[0]<=3000?(level===0?4:2):0;
+  const starter=!p?.n&&r.word==='charge'&&r.slot===[1,0,3][level]?22:0;
+  return (scope==='smart'?9:13)+tier[r.slot]+jitter*7+(has?2:0)+starter+(scope==='smart'?0:familiar+highFrequency);
 }
 function questionSet(row){
   const group=row.family,others=group.filter(r=>r!==row);
@@ -68,7 +72,7 @@ for(const [word,data] of pack.families){
   const family=[];families.set(word,family);
   for(const [slot,[pos,def,phrase,guide,...lines]] of data.entries()){
     const base=A.index.get(word),key='d:'+word+':'+slot;
-    const r={depth:true,word,key,id:key,slot,pos:POS[pos[0]],zh:pos.slice(1),phrase,guide,def,
+    const r={depth:true,focus6:W.PathlessStudyPack?.focus?.[word]?.includes(slot),word,key,id:key,slot,pos:POS[pos[0]],zh:pos.slice(1),phrase,guide,def,
       source:'一词多义',level:Math.min(3,1+slot),rank:base.rank^(slot+17)*1103515245,
       samples:lines.map(parse),family};
     Object.defineProperty(r,'questions',{configurable:true,get(){
@@ -79,7 +83,7 @@ for(const [word,data] of pack.families){
 }
 function contrastSlot(row,level,foil){
   const n=row.family.filter(r=>r!==row).findIndex(r=>r.slot===foil);
-  return n===-1?4+level:7+level*3+n;
+  return n===-1?4+level:7+level*(row.family.length-1)+n;
 }
 function select(st,row,s,now,only){
   const level=stage(st);
@@ -144,7 +148,7 @@ function decode(line){
   const data=f.map(x=>parseInt(x,36));
   if(!index.has(key)||f.length!==12||f.some(x=>!/^[0-9a-z]+$/.test(x))||data.some(n=>!Number.isSafeInteger(n)))throw Error('Invalid sense data');
   const [last,span,base,correct,miss,help,tries,tier,flags,seen,prev,foil]=data;
-  if(!base||!span||span>2160||base>2160||tier>7||flags>7||prev>15||foil>4)throw Error('Invalid schedule');
+  if(!base||!span||span>2160||base>2160||tier>7||flags>7||seen>65535||prev>=index.get(key).questions.length||foil>index.get(key).family.length)throw Error('Invalid schedule');
   return [key,{last,span,base,correct,miss,help,tries,tier,weak:!!(flags&1),transfer:!!(flags&2),delay:!!(flags&4),
     seen,prev,visits:correct+miss+help,due:last+span*HOUR,...(foil?{foil:foil-1}:{})}];
 }

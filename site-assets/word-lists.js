@@ -84,7 +84,7 @@
           const multi=x.choices.length>1;
           return `<section class="tr-row"><div class="tr-line"><b lang="en">${html(x.token)}</b><span>${multi?'选词义 · 可多选':'单一匹配'}</span></div>
             ${x.choices.map(r=>`<div class="tr-row-choice"><label><input type="checkbox" data-list-key="${html(r.key)}" ${draft.selected.has(r.key)?'checked':''} aria-label="${html(r.word+' '+(multi?r.zh+' '+r.source:'选入词表'))}"><span>
-             ${multi||draft.revealed.has(r.key)?html(r.zh)+' · '+html(r.def):html(r.word)}<small>${html(r.source)} · ${r.atlas?r.extra?'独立新句':'辨义与填空':r.depth?'四义对比':r.custom?'多场景':'语境与拼写'}</small></span></label>
+             ${multi||draft.revealed.has(r.key)?html(r.zh)+' · '+html(r.def):html(r.word)}<small>${html(r.source)} · ${r.atlas?r.extra?'独立新句':'辨义与填空':r.depth?'多义对比':r.custom?'多场景':'语境与拼写'}</small></span></label>
              ${multi||draft.revealed.has(r.key)?'':link('reveal','看释义',r.key)}</div>`).join('')}</section>`;
         }).join('')}
         <div class="tr-actions tr-save"><strong id="tr-selected" role="status">选中 ${draft.selected.size} 个义项</strong>

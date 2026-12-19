@@ -1,0 +1,207 @@
+charge tʃɑːdʒ tʃɑːrdʒ
+draw drɔː
+run rʌn
+break breɪk
+take teɪk
+make meɪk
+get ɡet
+put pʊt
+give ɡɪv
+hold həʊld hoʊld
+set set
+turn tɜːn tɝːn
+bring brɪŋ
+go ɡəʊ ɡoʊ
+come kʌm
+play pleɪ
+look lʊk
+keep kiːp
+call kɔːl
+stand stænd
+leave liːv
+fall fɔːl
+pass pɑːs pæs
+move muːv
+catch kætʃ
+carry ˈkæri ˈkeri
+pick pɪk
+raise reɪz
+drop drɒp drɑːp
+hit hɪt
+beat biːt
+cut kʌt
+bank bæŋk
+light laɪt
+spring sprɪŋ
+case keɪs
+match mætʃ
+point pɔɪnt
+key kiː
+right raɪt
+left left
+fair feə fer
+watch wɒtʃ wɑːtʃ
+ring rɪŋ
+book bʊk
+rock rɒk rɑːk
+field fiːld
+table ˈteɪbəl
+board bɔːd bɔːrd
+train treɪn
+mine maɪn
+bat bæt
+plant plɑːnt plænt
+park pɑːk pɑːrk
+wave weɪv
+hand hænd
+head hed
+foot fʊt
+back bæk
+face feɪs
+arm ɑːm ɑːrm
+heart hɑːt hɑːrt
+eye aɪ
+mouth maʊθ
+mouth:v maʊð
+present ˈprezənt
+present:v prɪˈzent
+record ˈrekɔːd ˈrekɚd
+record:v rɪˈkɔːd rɪˈkɔːrd
+object ˈɒbdʒɪkt ˈɑːbdʒekt
+object:v əbˈdʒekt
+subject ˈsʌbdʒɪkt ˈsʌbdʒekt
+subject:v səbˈdʒekt
+address əˈdres ˈædres
+address:v əˈdres
+address:3 əˈdres
+content ˈkɒntent ˈkɑːntent
+content:a kənˈtent
+content:v kənˈtent
+conduct kənˈdʌkt
+conduct:n ˈkɒndʌkt ˈkɑːndʌkt
+produce prəˈdjuːs prəˈduːs
+produce:n ˈprɒdjuːs ˈproʊduːs
+project ˈprɒdʒekt ˈprɑːdʒekt
+project:v prəˈdʒekt
+advance ədˈvɑːns ədˈvæns
+contract ˈkɒntrækt ˈkɑːntrækt
+contract:v kənˈtrækt
+figure ˈfɪɡə ˈfɪɡjɚ
+lead liːd
+lead:4 led
+interest ˈɪntrəst
+capital ˈkæpɪtəl
+account əˈkaʊnt
+balance ˈbæləns
+market ˈmɑːkɪt ˈmɑːrkɪt
+value ˈvæljuː
+return rɪˈtɜːn rɪˈtɝːn
+demand dɪˈmɑːnd dɪˈmænd
+service ˈsɜːvɪs ˈsɝːvɪs
+trade treɪd
+cost kɒst kɔːst
+rate reɪt
+stock stɒk stɑːk
+company ˈkʌmpəni
+firm fɜːm fɝːm
+bill bɪl
+share ʃeə ʃer
+order ˈɔːdə ˈɔːrdɚ
+deal diːl
+issue ˈɪʃuː
+claim kleɪm
+state steɪt
+mean miːn
+consider kənˈsɪdə kənˈsɪdɚ
+cover ˈkʌvə ˈkʌvɚ
+form fɔːm fɔːrm
+matter ˈmætə ˈmætɚ
+change tʃeɪndʒ
+support səˈpɔːt səˈpɔːrt
+cause kɔːz
+effect ɪˈfekt
+note nəʊt noʊt
+report rɪˈpɔːt rɪˈpɔːrt
+test test
+study ˈstʌdi
+result rɪˈzʌlt
+force fɔːs fɔːrs
+reason ˈriːzən
+mark mɑːk mɑːrk
+course kɔːs kɔːrs
+class klɑːs klæs
+period ˈpɪəriəd ˈpɪriəd
+paper ˈpeɪpə ˈpeɪpɚ
+term tɜːm tɝːm
+degree dɪˈɡriː
+sound saʊnd
+space speɪs
+line laɪn
+word wɜːd wɝːd
+letter ˈletə ˈletɚ
+sign saɪn
+check tʃek
+save seɪv
+spend spend
+lose luːz
+win wɪn
+meet miːt
+pay peɪ
+drive draɪv
+stop stɒp stɑːp
+open ˈəʊpən ˈoʊpən
+close kləʊs kloʊs
+close:v kləʊz kloʊz
+stay steɪ
+press pres
+bear beə ber
+reach riːtʃ
+strike straɪk
+work wɜːk wɝːk
+serve sɜːv sɝːv
+build bɪld
+lift lɪft
+follow ˈfɒləʊ ˈfɑːloʊ
+miss mɪs
+finish ˈfɪnɪʃ
+last lɑːst læst
+cross krɒs krɔːs
+push pʊʃ
+pull pʊl
+tie taɪ
+join dʒɔɪn
+fit fɪt
+wear weə wer
+lie laɪ
+fine faɪn
+hard hɑːd hɑːrd
+fast fɑːst fæst
+high haɪ
+low ləʊ loʊ
+deep diːp
+long lɒŋ lɔːŋ
+short ʃɔːt ʃɔːrt
+clear klɪə klɪr
+bright braɪt
+cool kuːl
+warm wɔːm wɔːrm
+cold kəʊld koʊld
+general ˈdʒenərəl
+still stɪl
+free friː
+strong strɒŋ strɔːŋ
+heavy ˈhevi
+sharp ʃɑːp ʃɑːrp
+wild waɪld
+safe seɪf
+dark dɑːk dɑːrk
+poor pɔː pʊr
+rich rɪtʃ
+fresh freʃ
+common ˈkɒmən ˈkɑːmən
+full fʊl
+sweet swiːt
+flat flæt
+smart smɑːt smɑːrt
+kind kaɪnd
+clean kliːn

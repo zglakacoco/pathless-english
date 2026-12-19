@@ -87,6 +87,9 @@ function candidates(st,lib,now,scope='smart',seen=[],includeFuture=false){
     if((r.depth||r.atlas)&&st.exposed[r.key]>now&&!includeFuture&&!selected)continue;
     let score=s&&s.due<=now?140+(s.weak?40:0)+Math.min(12,(now-s.due)/day):s?-12:0;
     if(pins.has(r.key))score+=17;
+    // A preference only orders eligible work. The due date and reserved
+    // transfer questions never move in response to a preference change.
+    if(s&&s.due<=now)score+=(st.priority6?.[r.key]||0)*66;
     if(r.custom)score+=20;
     if(r.depth)score+=depth().priority(st,r,s,now,scope);
     else if(r.atlas)score+=atlas().score(st,r,s,now);
@@ -163,6 +166,9 @@ function answer(st,lib,given,now){
     // The comparison card reveals the selected distractor's definition and
     // example. It cannot come straight back as an unassisted new word.
     if(q.peers&&given>0)expose(st,[atlas().rows[q.peers[given-1]].key],now);
+    if(!correct&&typeof given==='string'){
+      const peer=atlas().index.get(normal(given));if(peer)expose(st,[peer.key],now);
+    }
     atlas().assess(st,row,a,r,s,now);
   }
   else if(a.mode==='new'||a.mode==='due'){

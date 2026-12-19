@@ -41,13 +41,13 @@ function render({state:st,btn,html,active}){
   return `<div class="dv">
    <div class="tr-line"><div class="tr-kicker">PATHLESS　/　分层训练</div>${btn('atlas','进阶词库 · '+fmt(A.rows.length),'','tr-link')}</div>
    <div class="dv-switch" role="group" aria-label="学习阶段">${D.stages.map((s,i)=>btns('route',i,s.title,level)).join('')}</div>
-   <div class="dv-hero">${art}<div class="tr-kicker">${stage.name}　/　${D.families.size} 个多义词</div>
-   <h2>${active?'继续这一轮':'一个词，四种用法'}</h2>
+   <div class="dv-hero">${art}<div class="tr-kicker">${stage.name}　/　${fmt(D.families.size)} 个多义词</div>
+   <h2>${active?'继续这一轮':'熟悉的词，新的意思'}</h2>
    <p>${active?'完成这轮后就能切换学习阶段。':stage.note}</p>
    <div class="tr-actions">${btn('start',active?'继续上次练习':'开始一词多义',active?'':'depth','tr-btn tr-light')}${!active?btn('families','浏览义项','','tr-link'):''}</div></div>
    <p class="dv-sample" lang="en"><small>例句 · ${stage.title}</small><span>${examples[level].replace('light','<b>light</b>')}</span></p>
    ${active?'':`<div class="tr-line"><span>每轮词数</span><div class="dv-switch dv-size" role="group" aria-label="每轮词数">${[5,10,15].map(n=>btns('goal',n,n,size)).join('')}</div></div>
-   <div class="tr-actions">${due?btn('start','先复习到期项 · '+due,'due5','tr-btn'):''}${weak?btn('start','巩固易错项 · '+weak,'confusions','tr-btn tr-pale'):''}${btn('start','综合练习 · '+fmt(A.rows.length)+' 词','atlas','tr-link')}</div>`}
+   <div class="tr-actions">${W.PathlessStudyPack?.focusCount?btn('start','熟词僻义专项 · '+fmt(W.PathlessStudyPack.focusCount)+' 词','focus6','tr-btn tr-pale'):''}${due?btn('start','先复习到期项 · '+due,'due5','tr-btn'):''}${weak?btn('start','巩固易错项 · '+weak,'confusions','tr-btn tr-pale'):''}${btn('start','综合练习 · '+fmt(A.rows.length)+' 词','atlas','tr-link')}</div>`}
    <p class="tr-note">阶段决定首选义项、例句难度和综合练习的起点。切换后保留每个义项的进度。分层供选练参考，不代表官方考纲。</p>
    <section><div class="tr-line"><h3>义项进度</h3><span>${stage.title}已练 ${p.goals[level]} 次</span></div>
      <div class="dv-rates">${[[new Set(studied.map(([k])=>row(k).word)).size,'已练多义词'],[studied.length,'已练义项'],[mastered,'延迟答对'],[verified,'新句通过']].map(([n,t])=>`<div>${t}<b>${n}</b></div>`).join('')}</div>
@@ -67,21 +67,25 @@ function render({state:st,btn,html,active}){
    ${held.length?'<section><h3>已暂停的义项</h3>'+held.map(r=>btn('release5','恢复 '+html(r.word+' · '+r.zh),r.key,'tr-link')).join(' ')+'</section>':''}
    </div>`;
 }
-function catalog({state:st,html,btn},term=''){
+function catalog({state:st,html,btn},term='',offset=0){
   const level=D.stage(st),t=term.trim().toLowerCase(),map=D.families;
-  const matches=[...map.keys()].filter(w=>w.includes(t)||map.get(w).some(r=>r.zh.includes(t)||r.phrase.toLowerCase().includes(t)));
+  const focus=t==='熟词僻义';
+  const matches=[...map.keys()].filter(w=>focus?map.get(w).some(r=>r.focus6):w.includes(t)||map.get(w).some(r=>r.zh.includes(t)||r.phrase.toLowerCase().includes(t)));
   matches.sort((x,y)=>Number(y===t)-Number(x===t)||x.localeCompare(y));
-  return `<p class="tr-note">${matches.length} 个词 · 展开后 30 分钟内按辅助练习记录。</p>`+matches.map(w=>{
+  const shown=matches.slice(offset,offset+32);
+  const pages=matches.length>32?`<div class="tr-line dv-pages">${offset?btn('dv-page','上一页',offset-32,'tr-link'):''}<span>${offset+1} 至 ${offset+shown.length} / ${matches.length}</span>${offset+32<matches.length?btn('dv-page','下一页',offset+32,'tr-link'):''}</div>`:'';
+  return `<p class="tr-note">${matches.length} 个词 · 展开后 30 分钟内按辅助练习记录。</p>`+pages+shown.map(w=>{
     const group=map.get(w);
-    return `<div class="dv-group"><details data-family="${html(w)}"><summary><strong lang="en">${html(w)}</strong>　${group.filter(r=>st.stats[r.key]?.delay).length} / 4 延迟答对</summary>
-      ${group.map(r=>`<div class="dv-item"><b>${r.slot+1}　${html(r.zh)}　·　${html(r.pos)}</b>
+    return `<div class="dv-group"><details data-family="${html(w)}"><summary><strong lang="en">${html(w)}</strong>　${group.filter(r=>st.stats[r.key]?.delay).length} / ${group.length} 延迟答对</summary>
+      ${group.map(r=>`<div class="dv-item"><b>${r.slot+1}　${html(r.zh)}　·　${html(r.pos)}${r.focus6?'　<span class="dv-focus">熟词僻义</span>':''}</b>
       <p lang="en">${html(r.def)} · ${html(r.phrase)}</p><p lang="en">${sentence(r.questions[level],{},html,true)}</p>
       <small>${html(r.guide)} · ${W.PathlessTrailEngine.stage(st.stats[r.key])}</small></div>`).join('')}</details>
       ${group.some(r=>!D.hidden(st,r.key))?btn('start','练一个义项','family:'+w,'tr-link'):''}</div>`;
-  }).join('');
+  }).join('')+pages;
 }
 function families({state:st,html,btn}){
   return `<div class="dv"><div class="tr-line"><h2>${D.stages[D.stage(st)].title} · 多义词</h2>${btn('path','返回分层训练','','tr-link')}</div>
+    <div class="tr-actions">${btn('dv-filter','全部多义词','','tr-link')}${W.PathlessStudyPack?.focusCount?btn('dv-filter','熟词僻义 · '+W.PathlessStudyPack.focusCount,'熟词僻义','tr-link'):''}</div>
     <input id="dv-query" type="search" placeholder="查找单词、搭配或中文意思" aria-label="查找多义词" autocomplete="off">
     <div id="dv-catalog">${catalog({state:st,html,btn})}</div></div>`;
 }

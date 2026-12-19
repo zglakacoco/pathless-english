@@ -1,0 +1,140 @@
+accent ˈæksent
+administration ədˌmɪnɪˈstreɪʃən
+agree əˈɡriː
+aim eɪm
+answer ˈɑːnsə ˈænsɚ
+appeal əˈpiːl
+appreciate əˈpriːʃieɪt
+argument ˈɑːɡjəmənt ˈɑːrɡjəmənt
+assume əˈsjuːm əˈsuːm
+avenue ˈævənjuː ˈævənuː
+background ˈbækɡraʊnd
+backup ˈbækʌp
+bare beə ber
+bitter ˈbɪtə ˈbɪtɚ
+block blɒk blɑːk
+budget ˈbʌdʒɪt
+chair tʃeə tʃer
+challenge ˈtʃælɪndʒ
+charm tʃɑːm tʃɑːrm
+circle ˈsɜːkəl ˈsɝːkəl
+clash klæʃ
+column ˈkɒləm ˈkɑːləm
+compound ˈkɒmpaʊnd ˈkɑːmpaʊnd
+compound:4 kəmˈpaʊnd
+conductor kənˈdʌktə kənˈdʌktɚ
+consume kənˈsjuːm kənˈsuːm
+country ˈkʌntri
+crowd kraʊd
+custom ˈkʌstəm
+dash dæʃ
+delivery dɪˈlɪvəri dɪˈlɪvɚi
+dense dens
+determine dɪˈtɜːmɪn dɪˈtɝːmɪn
+development dɪˈveləpmənt
+diamond ˈdaɪəmənd
+die daɪ
+dip dɪp
+dive daɪv
+dock dɒk dɑːk
+double ˈdʌbəl
+drain dreɪn
+drill drɪl
+dry draɪ
+ease iːz
+element ˈelɪmənt ˈeləmənt
+enter ˈentə ˈentɚ
+establishment ɪˈstæblɪʃmənt
+execute ˈeksɪkjuːt ˈeksəkjuːt
+exhaust ɪɡˈzɔːst ɪɡˈzɑːst
+exposure ɪkˈspəʊʒə ɪkˈspoʊʒɚ
+fault fɔːlt fɑːlt
+fill fɪl
+fix fɪks
+flare fleə fler
+fly flaɪ
+fortune ˈfɔːtʃuːn ˈfɔːrtʃən
+foundation faʊnˈdeɪʃən
+fringe frɪndʒ
+function ˈfʌŋkʃən
+generation ˌdʒenəˈreɪʃən
+grain ɡreɪn
+grant ɡrɑːnt ɡrænt
+groove ɡruːv
+hail heɪl
+hang hæŋ
+home həʊm hoʊm
+image ˈɪmɪdʒ
+impression ɪmˈpreʃən
+independent ˌɪndɪˈpendənt
+jacket ˈdʒækɪt
+knock nɒk nɑːk
+lean liːn
+leg leɡ
+life laɪf
+medium ˈmiːdiəm
+minor ˈmaɪnə ˈmaɪnɚ
+model ˈmɒdəl ˈmɑːdəl
+observe əbˈzɜːv əbˈzɝːv
+odd ɒd ɑːd
+offense əˈfens
+offense:3 ˈɒfens ˈɑːfens
+offense:4 ˈɒfens ˈɑːfens
+oil ɔɪl
+pan pæn
+pin pɪn
+port pɔːt pɔːrt
+position pəˈzɪʃən
+power ˈpaʊə ˈpaʊɚ
+profile ˈprəʊfaɪl ˈproʊfaɪl
+promise ˈprɒmɪs ˈprɑːmɪs
+proof pruːf
+purchase ˈpɜːtʃəs ˈpɝːtʃəs
+qualify ˈkwɒlɪfaɪ ˈkwɑːləfaɪ
+rank ræŋk
+reaction riˈækʃən
+recover rɪˈkʌvə rɪˈkʌvɚ
+register ˈredʒɪstə ˈredʒɪstɚ
+release rɪˈliːs
+room ruːm
+rough rʌf
+routine ruːˈtiːn
+sack sæk
+sale seɪl
+scoop skuːp
+seat siːt
+see siː
+sense sens
+settlement ˈsetəlmənt
+shade ʃeɪd
+sheet ʃiːt
+shift ʃɪft
+skin skɪn
+soil sɔɪl
+stage steɪdʒ
+stall stɔːl stɑːl
+steep stiːp
+stick stɪk
+strength streŋθ
+string strɪŋ
+stuff stʌf
+style staɪl
+suit suːt
+sum sʌm
+survey ˈsɜːveɪ ˈsɝːveɪ
+survey:3 səˈveɪ sɚˈveɪ
+survey:4 səˈveɪ sɚˈveɪ
+swallow ˈswɒləʊ ˈswɑːloʊ
+tag tæɡ
+temper ˈtempə ˈtempɚ
+tender ˈtendə ˈtendɚ
+ticket ˈtɪkɪt
+toll təʊl toʊl
+tongue tʌŋ
+trail treɪl
+trial ˈtraɪəl
+unit ˈjuːnɪt
+wake weɪk
+water ˈwɔːtə ˈwɑːtɚ
+weather ˈweðə ˈweðɚ
+yield jiːld

@@ -27,14 +27,14 @@ class Element {
   close(){this.open=false;this.events.close?.()}
   press(id,val=''){this.events.click({target:{closest:()=>({dataset:{trail:id,val:String(val)}})}})}
 }
-const hub=new Element();let dialog;
+const hub=new Element(),daily=new Element();let dialog;
 const ctx={window:w,console,URL,URLSearchParams,history:{replaceState(){}},
   location:{search:'?studio=path',href:origin+'/?studio=path'},
-  document:{body:{append:d=>dialog=d},createElement:()=>new Element(),addEventListener(){},querySelector:()=>hub}};
+  document:{body:{append:d=>dialog=d},createElement:()=>new Element(),addEventListener(){},querySelector:s=>s.includes('lex-discovery')?daily:hub}};
 let order=0;
 const source={};
 for(const name of ['vocab-engine','transfer-bank','second-scenes','reading-scenes','trail-engine','classroom-core','word-lists',
-  'atlas-data','atlas','atlas-view','learning-model','sense-data','sense-engine','path-view','trail']){
+  'atlas-data','atlas','atlas-view','learning-model','sense-data','study-data','sense-engine','path-view','study','trail']){
   const file=name+'.js';
   a.ok(page.indexOf(file)>order,'script order '+name);order=page.indexOf(file);
   source[name]=await fetchText(file);
@@ -46,6 +46,8 @@ const click=(...args)=>{
   dialog.press(...args);
   a.doesNotMatch(dialog.innerHTML,/undefined|NaN|\[object Object\]/);
 };
+a.match(daily.innerHTML,/WORD OF THE DAY/);
+a.match(daily.innerHTML,/探索用法/);
 a.match(dialog.innerHTML,/开始一词多义/);
 click('route',2);a.equal(saved().path5.stage,2);a.match(dialog.innerHTML,/archival material/);
 click('route',1);a.match(dialog.innerHTML,/Travel/);
@@ -58,6 +60,13 @@ a.doesNotMatch(dialog.innerHTML,/收取费用/);
 click('cue5',q.text.indexOf('dollar'));
 click('answer',1);
 a.equal(saved().round.current.result.cueHit,true);
+a.match(dialog.innerHTML,/wb-panes/);a.match(dialog.innerHTML,/题目难度/);
+a.match(dialog.innerHTML,/第 923 位/);a.match(dialog.innerHTML,/学习优先级/);
+a.match(dialog.innerHTML,/本义掌握度/);
+a.match(dialog.innerHTML,/英式发音/);a.match(dialog.innerHTML,/美式发音/);
+a.ok(dialog.innerHTML.indexOf('wb-question')<dialog.innerHTML.indexOf('wb-entry'));
+a.equal((dialog.innerHTML.match(/class="wb-idx"/g)||[]).length,4);
+a.match(dialog.innerHTML,/wb-wrong/);
 a.match(dialog.innerHTML,/给设备充电/);
 a.match(dialog.innerHTML,/with your cable/);
 a.match(dialog.innerHTML,/收取费用/);
@@ -84,10 +93,12 @@ a.equal(saved().round.current.order.length,2);
 click('answer',0);click('next');click('path');
 a.ok(!saved().memory5.pairs[0].cleared);
 click('families');
-a.match(dialog.innerHTML,/charge a fee/);
+a.match(dialog.innerHTML,/下一页/);
 a.doesNotMatch(dialog.innerHTML,/a percentage/);
 dialog.events.input({target:{id:'dv-query',value:'charge'}});
-a.match(dialog.querySelector('#dv-catalog').innerHTML,/1 个词/);
+a.match(dialog.querySelector('#dv-catalog').innerHTML,/data-family="charge"/);
+a.match(dialog.querySelector('#dv-catalog').innerHTML,/charge a fee/);
+a.doesNotMatch(dialog.querySelector('#dv-catalog').innerHTML,/a percentage/);
 dialog.events.toggle({target:{open:true,dataset:{family:'charge'}}});
 a.ok(saved().exposed[target]>Date.now());
 click('start','family:charge');

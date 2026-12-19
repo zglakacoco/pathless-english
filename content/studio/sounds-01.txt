@@ -1,0 +1,145 @@
+abstract ˈæbstrækt
+abstract:4 æbˈstrækt
+act ækt
+acute əˈkjuːt
+add æd
+age eɪdʒ
+ahead əˈhed
+approach əˈprəʊtʃ əˈproʊtʃ
+article ˈɑːtɪkəl ˈɑːrtɪkəl
+atmosphere ˈætməsfɪə ˈætməsfɪr
+attack əˈtæk
+barrel ˈbærəl ˈberəl
+beam biːm
+belt belt
+bit bɪt
+blanket ˈblæŋkɪt
+bolt bəʊlt boʊlt
+bounce baʊns
+box bɒks bɑːks
+bug bʌɡ
+cap kæp
+care keə ker
+chill tʃɪl
+chip tʃɪp
+clock klɒk klɑːk
+coast kəʊst koʊst
+code kəʊd koʊd
+collect kəˈlekt
+commission kəˈmɪʃən
+complex ˈkɒmpleks ˈkɑːmpleks
+connection kəˈnekʃən
+crack kræk
+crush krʌʃ
+culture ˈkʌltʃə ˈkʌltʃɚ
+current ˈkʌrənt ˈkɝːənt
+date deɪt
+decline dɪˈklaɪn
+desert ˈdezət ˈdezɚt
+desert:2 dɪˈzɜːt dɪˈzɝːt
+desert:3 dɪˈzɜːt dɪˈzɝːt
+desert:4 dɪˈzɜːt dɪˈzɝːt
+develop dɪˈveləp
+direct dəˈrekt
+down daʊn
+dress dres
+duck dʌk
+exercise ˈeksəsaɪz ˈeksɚsaɪz
+extend ɪkˈstend
+family ˈfæməli
+fancy ˈfænsi
+feature ˈfiːtʃə ˈfiːtʃɚ
+fitting ˈfɪtɪŋ
+gather ˈɡæðə ˈɡæðɚ
+glare ɡleə ɡler
+grand ɡrænd
+grasp ɡrɑːsp ɡræsp
+guard ɡɑːd ɡɑːrd
+hatch hætʃ
+hedge hedʒ
+hollow ˈhɒləʊ ˈhɑːloʊ
+house haʊs
+house:2 haʊz
+idle ˈaɪdəl
+labor ˈleɪbə ˈleɪbɚ
+leak liːk
+margin ˈmɑːdʒɪn ˈmɑːrdʒɪn
+master ˈmɑːstə ˈmæstɚ
+material məˈtɪəriəl məˈtɪriəl
+memory ˈmeməri
+mind maɪnd
+minute ˈmɪnɪt
+minute:3 maɪˈnjuːt maɪˈnuːt
+minute:4 maɪˈnjuːt maɪˈnuːt
+mount maʊnt
+nature ˈneɪtʃə ˈneɪtʃɚ
+nerve nɜːv nɝːv
+operation ˌɒpəˈreɪʃən ˌɑːpəˈreɪʃən
+over ˈəʊvə ˈoʊvɚ
+package ˈpækɪdʒ
+palm pɑːm
+passage ˈpæsɪdʒ
+performance pəˈfɔːməns pɚˈfɔːrməns
+piece piːs
+pitch pɪtʃ
+production prəˈdʌkʃən
+quarter ˈkwɔːtə ˈkwɔːrtɚ
+race reɪs
+rally ˈræli
+range reɪndʒ
+receive rɪˈsiːv
+reference ˈrefərəns
+reflection rɪˈflekʃən
+resolution ˌrezəˈluːʃən
+review rɪˈvjuː
+score skɔː skɔːr
+scratch skrætʃ
+second ˈsekənd
+security sɪˈkjʊərəti sɪˈkjʊrəti
+shake ʃeɪk
+shape ʃeɪp
+shock ʃɒk ʃɑːk
+side saɪd
+sit sɪt
+skim skɪm
+slip slɪp
+spare speə sper
+spin spɪn
+split splɪt
+spread spred
+squeeze skwiːz
+stake steɪk
+standard ˈstændəd ˈstændɚd
+stir stɜː stɝː
+straight streɪt
+stream striːm
+swing swɪŋ
+talk tɔːk
+throw θrəʊ θroʊ
+title ˈtaɪtəl
+top tɒp tɑːp
+trick trɪk
+twist twɪst
+use juːz
+use:2 juːs
+use:4 juːs
+volume ˈvɒljuːm ˈvɑːljuːm
+ward wɔːd wɔːrd
+waste weɪst
+weigh weɪ
+well wel
+withdraw wɪðˈdrɔː
+witness ˈwɪtnəs
+wound wuːnd
+wound:4 waʊnd
+yard jɑːd jɑːrd
+suite swiːt
+camp kæmp
+caution ˈkɔːʃən
+chase tʃeɪs
+jog dʒɒɡ dʒɑːɡ
+loop luːp
+outstanding aʊtˈstændɪŋ
+statement ˈsteɪtmənt
+tax tæks
+tune tjuːn tuːn

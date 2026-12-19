@@ -543,7 +543,16 @@ window.PathlessEditorial = {
     if(!changed)return '';
     return section('遮词回想','<p>'+esc(sample[1]||sample[0])+'</p>'+quote(masked)+'<details><summary>核对原句</summary>'+quote(sample[3])+'</details>');
   }
-  function body(w,d){
+  function readings(w,requested){
+    const group=window.PathlessDepth?.families.get(w);
+    if(!group)return '';
+    const chosen=group.find(x=>x.key===requested);
+    const examples=rows=>teaching(rows.map(x=>[x.def,x.zh,x.pos+' · '+x.phrase,x.samples[0].plain,x.guide]));
+    const rest=group.filter(x=>x!==chosen);
+    return (chosen?section('正在学习的用法',examples([chosen])):'')+
+      '<details class="lex-fold"><summary>语境辨义 · '+(chosen?'其他 ':'')+rest.length+' 种用法</summary>'+examples(rest)+'</details>';
+  }
+  function body(w,d,requested){
     const senseSections=Object.entries(pos).map(([key,label])=>{const rows=d.s.filter(s=>s[0]===key);return rows.length?'<details><summary>'+label+' · '+rows.length+' 个义项</summary><ol>'+rows.map(reference).join('')+'</ol></details>':''}).join('');
     const published=d.q.map(([line,id,title])=>quote(line)+'<a href="https://www.gutenberg.org/ebooks/'+Number(id)+'" target="_blank" rel="noopener">'+esc(title)+'</a>').join('');
     const bilingual=([line,zh,credit])=>{const id=credit.match(/#(\d+)/)?.[1];return quote(line)+'<p>'+esc(zh)+'</p><small><a href="https://tatoeba.org/en/sentences/show/'+id+'" target="_blank" rel="noopener">'+esc(credit)+'</a></small>'};
@@ -600,7 +609,7 @@ window.PathlessEditorial = {
     const practice=curated?fold('用一道题试试','<p lang="en">“We consider the bridge unsafe.” What have the speakers decided?</p><div class="lex-choices"><button type="button" data-bridge="choice">They are thinking about crossing it.</button><button type="button" data-bridge="opinion">They believe it is dangerous.</button></div><p role="status" class="lex-result"></p>'):recall(w,d);
     const resources=section('课程中的用法',teaching(d.t))+section('搭配与辨析',d.usage?'<p>'+esc(d.usage[0])+'</p>'+quote(d.usage[1]):'')+section('书中用例',published);
     const references=curated?'<ol>'+d.s.map(reference).join('')+'</ol>':senseSections;
-    return '<header class="lex-title"><h2 lang="en">'+esc(w)+'</h2></header><div class="lex-sound"><button type="button" data-pronounce="'+esc(w)+'">听发音</button>'+(d.i?'<span>美式 '+esc(d.i)+'</span>':'')+'</div>'+forms+reading+senses+
+    return '<header class="lex-title"><h2 lang="en">'+esc(w)+'</h2></header><div class="lex-sound"><button type="button" data-pronounce="'+esc(w)+'">听发音</button>'+(d.i?'<span>美式 '+esc(d.i)+'</span>':'')+'</div>'+readings(w,requested)+forms+reading+senses+
       (curated?'':definitions?fold('更多课程与语境',resources):resources)+practice+fold('查看全部 '+d.s.length+' 个参考义项',d.s.length?references:'')+
       '<footer>'+(vsenses?'释义、导读与例句来自 Vocabulary.com，保留原文并标注出处。':'')+'课程释义来自 Pathless。参考释义与词汇关系来自 Princeton WordNet，中文对应词来自 Chinese Open WordNet。词形来自 ECDICT，美式音标来自 ipa-dict。 <a href="/lexicon-credits.json" target="_blank">资料署名与许可</a></footer>';
   }
@@ -641,10 +650,10 @@ window.PathlessEditorial = {
       const entry=window.PathlessAtlas?.index.get(w);
       const atlas=entry?section('词汇进阶 · 原创语境',teaching([[entry.def,entry.zh,entry.pos,entry.example]])):'';
       if(entry)document.dispatchEvent(new CustomEvent('pathless-atlas-looked-up',{detail:entry.key}));
-      if(Object.hasOwn(data,w)){article.innerHTML=body(w,data[w])+atlas;const target=senseId&&[...article.querySelectorAll('[data-sense]')].find(el=>el.dataset.sense===senseId);if(target){target.closest('details.lex-fold')?.setAttribute('open','');target.querySelector('details').open=true;target.focus()}return}
+      if(Object.hasOwn(data,w)){article.innerHTML=body(w,data[w],senseId)+atlas;const target=senseId&&[...article.querySelectorAll('[data-sense]')].find(el=>el.dataset.sense===senseId);if(target){target.closest('details.lex-fold')?.setAttribute('open','');target.querySelector('details').open=true;target.focus()}return}
       const core=(window.PathlessOfflineDictionary||[]).filter(r=>r[0]===w);
       if(entry){
-        article.innerHTML='<h2>'+esc(w)+'</h2><button data-pronounce="'+esc(w)+'">听发音</button>'+atlas+
+        article.innerHTML='<h2>'+esc(w)+'</h2><button data-pronounce="'+esc(w)+'">听发音</button>'+readings(w,senseId)+atlas+
           teaching(core.filter(r=>r[1]!==entry.def).map(([,def,zh,pos])=>[def,zh,pos]))+'<footer>Pathless 内置词典</footer>';
         return;
       }
@@ -659,9 +668,7 @@ window.PathlessEditorial = {
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
   document.addEventListener('click',e=>{const b=e.target.closest('[data-lex-entry]');if(b)open(b.dataset.lexEntry,b.dataset.senseTarget)});
   function mount(host){
-    host.innerHTML='<div class="lex-discovery"><div><small>每日一词</small><button type="button" class="lex-daily">查看今日词条</button><p class="lex-daily-line" lang="en"></p></div><button type="button" class="btn secondary" data-lex-entry="">打开内置词典</button></div>';
-    const b=host.querySelector('.lex-daily');
-    load('index').then(list=>{const day=Math.floor((Date.now()+8*3600000)/86400000),w=list[(day*997)%list.length];b.textContent=w;b.dataset.lexEntry=w;return load(w[0]).then(shard=>{const d=shard[w];host.querySelector('.lex-daily-line').textContent=d.g?.[0]||d.t.find(t=>t[3])?.[3]||d.b?.[0]?.[0]||d.q[0]?.[0]||d.s.find(s=>s[3].length)?.[3][0]||''})}).catch(()=>{b.textContent='打开词典';b.dataset.lexEntry=''});
+    host.innerHTML='<div class="lex-discovery"><small>每日一词</small><button type="button" class="lex-daily" data-lex-entry="address">address</button><p class="lex-daily-line" lang="en">To address an issue is to start dealing with it.</p></div>';
   }
   window.PathlessLexicon={open,mount};
   const linkedWord=new URLSearchParams(location.search).get('word');

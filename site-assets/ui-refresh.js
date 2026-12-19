@@ -101,7 +101,7 @@
   search.onsubmit=async e=>{e.preventDefault();const q=input.value.trim().toLowerCase();const all=await loadWords();openWord(window.PathlessAtlas?.index.has(q)||all.includes(q)?q:(all.find(w=>w.startsWith(q))||q))};
   hub.querySelector('.role-hub-head')?.after(search);
 
-  // Daily word: keep it, but as a slim line under the search instead of a separate card.
+  // Keep the essay mount directly below the learner search.
   const dailyWord=page.querySelector('.lex-discovery')?.parentElement;
   if(dailyWord&&dailyWord!==page){dailyWord.classList.add('ur-daily-word');search.after(dailyWord)}
 

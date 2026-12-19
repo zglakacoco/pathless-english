@@ -31,7 +31,8 @@ if(teacher){
   slot.querySelector('button').onclick=launch;
   return;
 }
-const A=W.PathlessAtlas,coach=W.PathlessAtlasView,D=W.PathlessDepth,P=W.PathlessPathView;
+const A=W.PathlessAtlas,coach=W.PathlessAtlasView,D=W.PathlessDepth,P=W.PathlessPathView,R=W.PathlessReview;
+let dailyRefresh;
 const lib=E.library(W.PathlessTransferBank||[],W.PathlessTopicGroups||[]),index=new Map(lib.map(r=>[r.key,r]));
 const key='pathless-manual-self-trail-v3';
 let state=E.fresh(),warning='',stale=false,readOnly=false;
@@ -108,13 +109,14 @@ function play(){
   const a=run.current,r=index.get(a.key),q=r.questions[a.qi],done=a.result,mayHelp=a.mode!=='due';
   const intro={sense:'高亮词在这里是什么意思？',contrast:'哪一句里的 '+html(r.word)+' 符合下方释义？',cloze:'根据英文释义和语境选词填空。',context:'高亮词在这里是什么意思？',collocation:'哪个选项能补全搭配？',transfer:r.depth?'换一个陌生的语境，选出高亮词的意思。':q.fresh?'在未见过的句子里写出原词。':'换一个场景，判断高亮词的意思。',recall:r.atlas?'根据语境和英文释义写出原词。':'根据英文释义，回忆上次学过的词。'};
   const why=a.study?'你刚看过这个义项，本题记为有帮助的练习。':r.atlas?coach.decision(r,state.stats[r.key],a):a.mode==='due'?'上次练习已过复习间隔，本题不提供提示。':a.mode==='warmup'?'这次提前练习不改变独立成绩或下次复习时间。':
-    a.mode==='retry'?'刚才答错或使用了帮助，换个角度再试一次。':r.depth?'同一个词有四种用法，各自安排复习。读完句子，再选择符合语境的解释。':r.custom?'本题来自精选义项，接下来的难度会随作答调整。':'来自「'+r.source+'」主题词库，延迟回忆会要求拼写。';
+    a.mode==='retry'?'刚才答错或使用了帮助，换个角度再试一次。':r.depth?'同一个词的不同用法各自安排复习。读完句子，再选择符合语境的解释。':r.custom?'本题来自精选义项，接下来的难度会随作答调整。':'来自「'+r.source+'」主题词库，延迟回忆会要求拼写。';
   const title=(listTitle(run.scope)?'<div class="tr-kicker tr-set-label">'+html(listTitle(run.scope))+'</div>':'')+`<div class="tr-line"><div>${tag(a.revisit?'旧场景复习':label[q.type])} ${tag(a.study?'看过释义':reason[a.mode],'soft')} ${r.depth?tag(D.stages[D.stage(state)].title,'soft'):r.atlas?tag(A.bands[r.band-1],'soft'):''}</div><span>${a.mode==='retry'?'巩固练习':run.seen.length+' / '+run.goal}</span></div>
-  ${progress(run)}<p class="tr-ask">${intro[q.type]}</p><p class="tr-sentence" lang="en">${r.depth?P.sentence(q,a,html,done):sentence(q,done)}</p>${r.depth&&q.clue&&!done?'<p class="dv-help">可点选一个英文单词，标出你的判断依据。此项不计分。</p>':''}${q.gloss&&!done?`<div class="a4-gloss"><span>${html(r.pos)}${q.letters?' · '+q.letters+' 个字母':''}</span><b lang="en">${html(q.gloss)}</b></div>`:''}`;
+  ${progress(run)}<p class="tr-ask">${intro[q.type]}</p><p class="tr-sentence" lang="en">${r.depth?P.sentence(q,a,html,done):sentence(q,done)}</p>${r.depth&&q.clue&&!done?'<p class="dv-help">可点选一个英文单词，标出你的判断依据。此项不计分。</p>':''}${q.gloss&&(!done||R)?`<div class="a4-gloss"><span>${html(r.pos)}${q.letters?' · '+q.letters+' 个字母':''}</span><b lang="en">${html(q.gloss)}</b></div>`:''}`;
   if(done){
     const right=q.options[0]||r.word,picked=done.unknown?'暂时不会':q.options.length?q.options[done.given]:done.given;
     const alternate=done.correct&&!q.options.length&&E.normal(done.given)!==E.normal(r.word);
     const result=done.correct?alternate?'答对了，另一种拼写也成立':(a.study?'看过释义后答对':a.guess?(a.mode==='retry'||a.mode==='warmup'?'猜对了':'猜对了，稍后再练'):a.hint?'提示后答对':a.mode==='retry'?'订正通过':'答对了'):'再看看句子里的线索';
+    if(R)return R.review({state,r,q,a,run,title,result,btn,timestamp});
     const same=r.custom&&lib.find(x=>x.custom&&x.word===r.word&&x.key!==r.key);
     return title+`<div class="tr-feedback ${done.correct?'':'miss'}" role="status"><div class="tr-line"><strong>${result}</strong>${btn('pin',state.pins.includes(a.key)?'已收藏':'收藏义项',a.key,'tr-link')}</div>
       ${done.correct?'':'<p>你的选择　'+html(picked)+'</p>'}<div class="tr-right" lang="en">${alternate?html(done.given)+' / ':''}${html(right)}</div>
@@ -190,7 +192,7 @@ function finish(){
        <p>${E.stage(state.stats[a.key])} · 下次 ${timestamp(state.stats[a.key].due)}</p>
        ${btn('pin',state.pins.includes(a.key)?'已收藏':'收藏义项',a.key,'tr-link')}</details>`;
    }).join('')}
-   <div class="tr-actions tr-next">${path?btn('path','返回分层训练','','tr-btn')+(scope==='depth'?btn('start','再来一轮','depth','tr-btn tr-pale'):btn('families','浏览义项','','tr-link')):set?(next?btn('start','继续这份词表',state.round.scope,'tr-btn'):'')+btn('lists','返回我的词表','','tr-btn tr-pale'):btn('start',scope==='repair'?'回到进阶训练':'再来一轮',scope==='repair'?'atlas':advanced?scope:'','tr-btn')}${advanced?btn('atlas','查看学习计划','','tr-link'):''}${btn('read','用短文试试','','tr-btn tr-pale')}${btn('choose','查看词库','','tr-link')}</div>`;
+   <div class="tr-actions tr-next">${path?btn('path','返回分层训练','','tr-btn')+(['depth','focus6'].includes(scope)?btn('start','再来一轮',scope,'tr-btn tr-pale'):btn('families','浏览义项','','tr-link')):set?(next?btn('start','继续这份词表',state.round.scope,'tr-btn'):'')+btn('lists','返回我的词表','','tr-btn tr-pale'):btn('start',scope==='repair'?'回到进阶训练':'再来一轮',scope==='repair'?'atlas':advanced?scope:'','tr-btn')}${advanced?btn('atlas','查看学习计划','','tr-link'):''}${btn('read','用短文试试','','tr-btn tr-pale')}${btn('choose','查看词库','','tr-link')}</div>`;
 }
 function results(){
   const term=E.normal(query);
@@ -236,7 +238,8 @@ function topicButton(){
 function show(reset=true){
   const context={state,btn,html,active:openSession()};
   const body=page==='path'?P.render(context):page==='families'?P.families(context):page==='atlas'?coach.render({state,btn,html,active:openSession()}):page==='journal'?journal():page==='choose'?choose():page==='lists'?'<div class="tr-kicker">WORD LISTS</div>'+lists.render():play();
-  view.innerHTML=`<div class="tr-shell"><div class="tr-line tr-top"><span><b>Pathless</b>　词汇练习</span>${btn('close','返回学习空间','','tr-link')}</div>
+  const expanded=R&&page==='play'&&state.round?.current?.result;
+  view.innerHTML=`<div class="tr-shell${expanded?' wb-shell':''}"><div class="tr-line tr-top"><span><b>Pathless</b>　词汇练习</span>${btn('close','返回学习空间','','tr-link')}</div>
    <div class="tr-stage" tabindex="-1"><div id="tr-alert" role="status">${html(warning)}</div>${body}</div>
    <div class="tr-foot">${signed?'使用当前账号进度 · 同步状态见学习空间':'访客进度保存在此浏览器'} · ${page==='play'?'选择题可用 A–D，Enter 继续':'不同义项分开记录'}</div></div>`;
   if(!view.open)view.showModal();
@@ -246,7 +249,7 @@ function show(reset=true){
 function notify(msg){const el=view.querySelector('#tr-alert');if(el)el.textContent=msg}
 function start(scope='smart',only){
   if(!openSession()&&!E.start(state,lib,Date.now(),scope,only)){
-    page='choose';show();notify(scope==='pins'?'还没有收藏，展开词条即可收藏。':scope==='weak'?'暂时没有需要巩固的义项。':'当前范围没有新题或到期题，请换一组。');return;
+    page=P&&D.scopes(scope)?'path':'choose';show();notify(scope==='pins'?'还没有收藏，展开词条即可收藏。':scope==='weak'?'暂时没有需要巩固的义项。':'当前范围没有新题或到期题，请换一组。');return;
   }
   page='play';persist();show();
 }
@@ -270,6 +273,12 @@ function action(ev){
   switch(id){
     case 'path':if(P){page='path';show();persist()}break;
     case 'families':if(P&&!openSession()){page='families';show()}break;
+    case 'dv-filter':case 'dv-page':{
+      const input=view.querySelector('#dv-query');if(!input)break;
+      if(id==='dv-filter')input.value=v;
+      view.querySelector('#dv-catalog').innerHTML=P.catalog({state,html,btn},input.value,id==='dv-page'?Number(v):0);
+      view.scrollTop=0;input.focus({preventScroll:true});break;
+    }
     case 'route':if(D?.setStage(state,Number(v))){persist();show(false);bFocus(id,v)}break;
     case 'pair5':{
       if(openSession()||!P)break;
@@ -315,7 +324,7 @@ function action(ev){
     case 'lists':page='lists';lists.clear();show();break;
     case 'list-library':lists.clear();page='choose';show();break;
     case 'read':view.close();launch();break;
-    case 'dictionary':W.PathlessLexicon?.open(v);break;
+    case 'dictionary':W.PathlessLexicon?.open(v,a?.key?.startsWith('d:')?a.key:'');break;
     case 'close':view.close();break;
     case 'start':start(v||'smart');break;
     case 'single':start('smart',v);break;
@@ -324,11 +333,22 @@ function action(ev){
     case 'hint':if(a&&!a.result&&a.mode!=='due'){a.hint=true;persist();const old=view.querySelector('#tr-recall')?.value;show(false);if(old)view.querySelector('#tr-recall').value=old}break;
     case 'answer':submit(Number(v));break;
     case 'unknown':submit(null);break;
-    case 'next':if(E.advance(state,lib,Date.now())){persist();show()}break;
+    case 'priority6':{
+      const target=b.dataset.priorityKey;
+      if(R&&a?.result&&target===a.key&&R.setPriority(state,target,Number(v))){
+        persist();const owner=b.closest('.wb-settings');
+        for(const toggle of owner.querySelectorAll('[data-trail="priority6"]'))toggle.setAttribute('aria-pressed',String(toggle===b));
+        owner.querySelector('[data-current6]').textContent=R.priorities[Number(v)+1];
+      }
+      break;
+    }
+    case 'next':R?.stop();if(E.advance(state,lib,Date.now())){persist();show()}break;
     case 'pin':{
       const removing=state.pins.includes(v);
       state.pins=removing?state.pins.filter(x=>x!==v):[v,...state.pins];persist();
-      b.textContent=removing?'收藏义项':'已收藏，点击取消';
+      if(b.classList?.contains('wb-pin')){
+        b.classList.toggle('wb-saved',!removing);b.lastChild.textContent=removing?'收藏义项':'已收藏';
+      }else b.textContent=removing?'收藏义项':'已收藏，点击取消';
       if(filter==='saved'&&page==='choose')results();break;
     }
   }
@@ -354,7 +374,7 @@ view.addEventListener('keydown',e=>{
   if(k==='ENTER'&&view.querySelector('[data-trail=next]')){e.preventDefault();view.querySelector('[data-trail=next]').click()}
   else if(/^[ABCD]$/.test(k)){e.preventDefault();view.querySelectorAll('.tr-option')['ABCD'.indexOf(k)]?.click()}
 });
-view.addEventListener('close',()=>{lists?.clear();if(page==='lists')view.replaceChildren();if(!stale)home()});
+view.addEventListener('close',()=>{R?.stop();lists?.clear();if(page==='lists')view.replaceChildren();if(!stale){home();dailyRefresh?.()}});
 W.addEventListener('storage',e=>{
   if(e.key==='pl-classroom-refresh'){stale=true;view.close();view.replaceChildren();slot.innerHTML='<p>账号状态已变化，请刷新后继续。</p>'}
 });
@@ -366,10 +386,18 @@ W.addEventListener('DOMContentLoaded',()=>{
   if(page&&page.contains(hub))page.prepend(hub);
 },{once:true});
 const studio=new URLSearchParams(location.search).get('studio');
-if(studio==='words'||studio==='read'||studio==='lists'||studio==='atlas'||studio==='path'){
+if(studio==='words'||studio==='read'||studio==='lists'||studio==='atlas'||studio==='path'||studio==='focus'){
   // Reload of a completed deep link must not create a fresh round silently.
   const current=new URL(location.href);current.searchParams.delete('studio');
   history.replaceState(null,'',current.pathname+current.search+current.hash);
-  if(studio==='path'&&P){page='path';show();persist()}else if(studio==='atlas'&&A){page='atlas';show()}else if(studio==='words')start();else if(studio==='lists'){page='lists';show()}else launch();
+  if(studio==='focus'&&P&&W.PathlessStudyPack?.focusCount)start('focus6');else if(studio==='path'&&P){page='path';show();persist()}else if(studio==='atlas'&&A){page='atlas';show()}else if(studio==='words')start();else if(studio==='lists'){page='lists';show()}else launch();
 }
+if(R)dailyRefresh=R.mount({
+  host:document.querySelector('.ur-daily-word .lex-discovery'),state,active:openSession,start,stale:()=>stale,
+  expose(r,all){
+    const keys=[...(all?r.family:[r]).map(x=>x.key),'a:'+r.word];
+    const now=Date.now();
+    if(keys.some(k=>!(state.exposed[k]>now+29*60000))){E.expose(state,keys,now);persist()}
+  }
+});
 })();

@@ -28,16 +28,17 @@ a.equal(new Set(lib.map(r=>r.key)).size,lib.length);
 a.equal(E.pack(E.unpack(previous)),previous);
 a.equal(E.unpack(previous).round.current.key,old.round.current.key);
 a.equal(E.unpack(previous).stats[word.key].base,24);
-a.equal(D.rows.length,4*pack.families.length);
+a.equal(D.rows.length,pack.families.reduce((n,[,g])=>n+g.length,0));
 a.equal(D.index.size,D.rows.length);
 a.equal(D.families.size,pack.families.length);
 a.equal(pack.contexts,D.rows.length*4);
 
+const authored=new Map(pack.families);
 const reserved=new Set(D.rows.map(r=>r.samples[3].plain));
 a.equal(reserved.size,D.rows.length);
 for(const [head,source] of pack.families){
   const group=D.families.get(head);
-  a.equal(group.length,4);
+  a.ok([3,4].includes(group.length));
   for(const [slot,r] of group.entries()){
     const [pos,def,phrase,guide,...lines]=source[slot];
     a.equal(r,D.index.get('d:'+head+':'+slot));
@@ -48,11 +49,11 @@ for(const [head,source] of pack.families){
     a.equal(r.guide,guide);
     a.ok(r.pos&&r.depth);
     const qs=r.questions,others=group.filter(x=>x!==r);
-    a.equal(qs.length,16);
+    a.equal(qs.length,7+3*others.length);
     for(const [i,q] of qs.entries()){
       a.ok(q.hint&&q.why===guide);
       a.equal(q.slots[0],slot);
-      a.equal(new Set(q.options).size,i<7?4:2);
+      a.equal(new Set(q.options).size,i<7?group.length:2);
       a.equal(new Set(q.slots).size,q.options.length);
       a.equal(!!q.fresh,i===3);
       if(i<4){
@@ -69,8 +70,8 @@ for(const [head,source] of pack.families){
       }else{
         a.equal(q.type,'contrast');
         a.equal(q.text,r.def);
-        a.equal(q.level,i<7?i-4:Math.floor((i-7)/3));
-        if(i>=7)a.equal(q.slots[1],others[(i-7)%3].slot);
+        a.equal(q.level,i<7?i-4:Math.floor((i-7)/others.length));
+        if(i>=7)a.equal(q.slots[1],others[(i-7)%others.length].slot);
         for(const [j,s] of q.slots.entries())a.equal(q.options[j],group[s].samples[q.level].plain);
       }
       for(const field of [q.text,...q.options,q.why,q.hint]){
@@ -79,7 +80,7 @@ for(const [head,source] of pack.families){
     }
   }
 }
-console.log('PASS ·',D.families.size,'families,',pack.contexts,'marked contexts,',D.rows.length*16,'question slots and reserved-scene isolation');
+console.log('PASS ·',D.families.size,'families,',pack.contexts,'marked contexts,',D.rows.reduce((n,r)=>n+r.questions.length,0),'question slots and reserved-scene isolation');
 
 function start(st,row,at,scope='depth',only=null){
   a.ok(E.start(st,[row],at,scope,only),row.key+' '+scope);
@@ -118,7 +119,7 @@ for(const level of [0,1,2]){
 
 // Exercise both sides of the target marker. UI evidence offsets include the braces.
 for(const [i,row] of D.rows.entries()){
-  const level=i%3,st=E.fresh(),raw=pack.families[Math.floor(i/4)][1][row.slot][4+level];
+  const level=i%3,st=E.fresh(),raw=authored.get(row.word)[row.slot][4+level];
   D.setStage(st,level);
   const c=start(st,row,now);
   a.equal(c.qi,level);
@@ -342,7 +343,7 @@ console.log('PASS · Atlas diagnostics, delayed-only calibration, 32 correct vs 
 
 const full=E.unpack(E.pack(strong));
 for(const [i,r] of D.rows.entries()){
-  full.stats[r.key]={...(i%2?failed:repeated.stats[fee.key]),prev:15,seen:65535,tries:11};
+  full.stats[r.key]={...(i%2?failed:repeated.stats[fee.key]),prev:r.questions.length-1,seen:2**r.questions.length-1,tries:11};
 }
 for(const r of A.rows)full.stats[r.key]=strong.stats[word.key];
 full.stats[old.round.current.key]=old.stats[old.round.current.key];
