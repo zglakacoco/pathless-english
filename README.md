@@ -1,6 +1,12 @@
 # Pathless English · 无径英语
 
-## Pathless 3 · 语境学习工作台
+## Pathless 4 · 词汇进阶
+
+[开始词汇进阶](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=atlas) · [练习机制、内容口径和验证方法](docs/atlas-v4.md)
+
+进阶库包含 **8,159 个英文词头**。每词有两条原创语境，第一条支持辨义、选词和拼写，第二条留给间隔复习。另有 160 道搭配题和 112 个线索精讲。可自行选择每轮词数和新词难度。学习面板分别显示独立作答、辅助、订正及延迟表现。初始难度和复习间隔使用可检查的规则，尚未根据真实学生数据校准。
+
+## 语境学习工作台
 
 [体验智能词汇练习](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=words) · [我的词表](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=lists) · [双篇精读](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=read) · [教师课堂](https://pathless-english-demo.kyleforarsenal.chatgpt.site/classroom?role=teacher)
 
@@ -36,8 +42,12 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v64, commit `ae7b6e26c09c9e8e037c5ab13ff891a02f4bdcdc`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
+Current public source baseline: Sites v65, commit `29101515af85641992ddc2a79f34ee883a6b8876`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
 
+
+### Sites v65 release notes
+
+Public implementation `40360c6c1267142e405d67992ee75f4048bc6593`. Pathless 4 adds 8,159 headwords, 16,318 authored contexts, 160 usage questions and 112 evidence notes. Students can adjust their round size and starting difficulty, see separate skill results, retry errors and defer questionable prompts. The previous practice history and classroom workflows are retained. See [counts, scoring rules and acceptance tests](docs/atlas-v4.md).
 
 ### Sites v64 release notes
 
