@@ -86,7 +86,7 @@ window.PathlessTransferBank = [];
     '分别改变供给和需求的数字，让学生判断什么情况下资源会变得 scarce。',
     ['Pencils were {scarce} during the test. Six children had to share a single one.',
       'too few to go around|too expensive to buy|too short to hold|too hard to sharpen', 'share a single one',
-      '把需要铅笔的人数和可用的铅笔数放在一起看。', '六个人共用一支，现有数量无法满足大家同时使用的需要。', '价格高可能造成短缺，但题中完全没有提到价格。'],
+      '把需要铅笔的人数和可用的铅笔数放在一起看。', '六个人共用一支，现有数量无法满足大家同时使用的需要。', 'too expensive 说的是买不起。题目只告诉你六人共用一支，无法判断铅笔的价格。'],
     ['As more people moved into town, housing became ___ scarce. Even the waiting list doubled in length.',
       'increasingly|increasing|increase|increases', 'doubled in length',
       'scarce 已经是形容词。哪个词能修饰它，表达程度的变化？', 'increasingly scarce 表示越来越紧缺，等候名单变长提供了线索。', 'increasing 可以修饰名词，如 increasing demand，这里要修饰形容词 scarce。'],

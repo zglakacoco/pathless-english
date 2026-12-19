@@ -129,6 +129,17 @@ for(let i=0;i<13&&!dialog.innerHTML.includes('ROUND REVIEW');i++){
   else a.fail('missing continue');
 }
 a.match(dialog.innerHTML,/ROUND REVIEW/);a.match(dialog.innerHTML,/4\/5/);a.match(dialog.innerHTML,/1\/1/);
+a.match(dialog.innerHTML,/参考答案 · ask you for money/);
+a.match(dialog.innerHTML,/我的答案 · give you money back/);
+a.match(dialog.innerHTML,/参考答案 · for</);
+a.doesNotMatch(dialog.innerHTML,/\+html\(|\$\{|undefined|\[object Object\]/);
+dialog.close();reload();
+a.match(home().innerHTML,/查看上轮结果/);a.match(home().innerHTML,/错题与进度/);
+home().press('recap');a.match(dialog.innerHTML,/参考答案 · ask you for money/);
+dialog.close();home().press('journal');
+a.match(dialog.innerHTML,/错答和辅助练习/);a.match(dialog.innerHTML,/参考答案 · ask you for money/);
+a.match(dialog.innerHTML,/我的答案 · give you money back/);a.match(dialog.innerHTML,/到期独立答对/);
+a.doesNotMatch(dialog.innerHTML,/\+html\(|\$\{|undefined|\[object Object\]/);
 dialog.press('choose');a.match(dialog.innerHTML,/各项能力/);
 a.match(dialog.querySelector('#tr-items').innerHTML,/charge/);
 dialog.events.input({target:{id:'tr-query',value:'charge'}});

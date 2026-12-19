@@ -68,7 +68,6 @@ function persist(){
 }
 const lists=W.PathlessWordLists?.editor({lib,state,view,html,btn,show,persist,start,busy:openSession});
 const listTitle=scope=>state.lists.find(x=>'list:'+x.id===scope)?.name;
-const recentlyViewed=key=>state.exposed[key]>Date.now();
 const readingIds={street:'p:spare-extra',market:'p:scarce-supply',signal:'p:plausible-believable'};
 W.PathlessReadingWords={
   get(id){
@@ -94,7 +93,9 @@ function home(){
    <p>先判断，再点选原文证据。换一篇文章，检验能否独立读懂。</p>
    <div class="tr-actions">${btn('read',rs?.attempted?'继续阅读':'开始阅读','','tr-btn')}<span>${rs?.completed||0} / ${rs?.total||3} 篇主文</span></div></section></div>
    <div class="tr-bars">${counts(s.count,'已练义项')+counts(s.weak,'需巩固')+counts(s.due,'到期')+counts(s.verified,'新语境通过')}
-   ${btn('lists','我的词表','','tr-btn tr-pale')}<a href="${lessonHref}" class="tr-btn tr-pale">我的课堂作业</a></div>`;
+   ${btn('lists','我的词表','','tr-btn tr-pale')}<a href="${lessonHref}" class="tr-btn tr-pale">我的课堂作业</a></div>
+   ${!active&&s.count?`<div class="tr-reminder"><span>${s.due?'已到复习时间 · '+s.due+' 个义项':isFinite(s.next)?'下次复习 · '+timestamp(s.next):'练习记录'}</span>
+     <div>${state.round?.finished?btn('recap','查看上轮结果','','tr-link'):''}${btn('journal','错题与进度','','tr-link')}</div></div>`:''}`;
 }
 function tag(t,c=''){return `<span class="tr-tag ${c}">${html(t)}</span>`}
 function sentence(q,feedback){
@@ -139,6 +140,48 @@ function play(){
     ${btn('unknown','暂时不会','','tr-link')}</div><label><input id="tr-guess" type="checkbox" ${a.guess?'checked':''}> 我在猜</label></div>
     <details class="tr-reason"><summary>为什么练这道题？</summary><p>${html(why)} 选「我在猜」或使用提示后，答对也不会增加独立成绩。</p></details>`;
 }
+// Use one renderer for original answers, corrections, and the recent journal.
+function reviewItem(a,r){
+  const q=r.questions[a.qi];
+  if(!q)return '';
+  const picked=a.unknown?'暂时不会':a.given===undefined?'':q.options.length?q.options[a.given]:a.given;
+  const trap=q.trap&&a.given===1;
+  return `<div class="tr-example"><p lang="en">${sentence(q,true)}</p>
+    ${picked?`<p class="tr-picked">我的答案 · ${html(picked)}</p>`:''}
+    <p class="tr-key">参考答案 · ${html(q.options[0]||r.word)}</p>
+    <p>${html(q.why)}</p>${trap?`<p>${html(q.trap)}</p>`:''}</div>`;
+}
+function feedbackTag(a){
+  if(a.mode==='warmup')return '提前练习';
+  if(a.mode==='retry')return a.correct?'变式通过':'变式仍错';
+  if(!a.independent)return a.study?'看过释义':a.hint?'用过提示':'猜测作答';
+  if(a.mode==='due')return a.correct?'到期答对':'到期答错';
+  return a.correct?'独立正确':'首答错误';
+}
+function journal(){
+  const events=state.recent.filter(a=>index.has(a.key));
+  const solo=events.filter(x=>x.independent);
+  const first=solo.filter(x=>x.mode==='new'),late=solo.filter(x=>x.mode==='due');
+  const helped=events.filter(x=>!x.independent&&['new','due'].includes(x.mode));
+  const ratio=xs=>xs.length?xs.filter(x=>x.correct).length+'/'+xs.length:'暂无';
+  const missed=events.filter(a=>!a.correct||helped.includes(a));
+  const schedule=Object.entries(state.stats).filter(([k])=>index.has(k)).sort((a,b)=>a[1].due-b[1].due);
+  return `<div class="tr-line"><h2>错题与进度</h2>${btn('choose','选词与进度','','tr-link')}</div>
+    <p class="tr-note">最近 ${events.length} 次作答，最多保留 50 次。首答和到期复习只统计独立作答，订正不重复加分。</p>
+    <div class="tr-bars">${counts(ratio(first),'独立首答')+counts(ratio(late),'到期独立答对')+counts(helped.length,'辅助作答')}</div>
+    <h3>接下来复习</h3>
+    <ol class="tr-schedule">${schedule.slice(0,5).map(([k,s])=>`<li><b lang="en">${html(index.get(k).word)}</b>
+      <span>${s.weak?'需巩固':'间隔复习'}</span><span>${s.due<=Date.now()?'已到期':timestamp(s.due)}</span></li>`).join('')}</ol>
+    <div class="tr-line"><h3>错答和辅助练习</h3>${schedule.some(([,s])=>s.weak)?btn('start','巩固弱项','weak','tr-btn tr-pale'):''}</div>
+    <p class="tr-note">${missed.length?'按时间倒序排列。重新答对后也会保留原记录。':'这段记录里没有错答或辅助练习。'}</p>
+    ${missed.map(a=>{
+      const r=index.get(a.key),q=r.questions[a.qi];if(!q)return '';
+      return `<details class="tr-evidence" data-sense="${html(a.key)}"><summary><b lang="en">${html(r.word)}</b>
+        <span>${timestamp(a.at)} · ${label[q.type]}</span>${tag(feedbackTag(a),'soft')}</summary>
+        <p>${html(r.zh)} · ${html(r.def)}</p>${reviewItem(a,r)}
+        <p>目前 · ${E.stage(state.stats[a.key])}</p></details>`;
+    }).join('')}`;
+}
 function finish(){
   const answered=state.round?.answers||[],original=answered.filter(x=>['due','new'].includes(x.mode));
   const solo=original.filter(x=>x.independent),retries=answered.filter(x=>x.mode==='retry');
@@ -149,11 +192,10 @@ function finish(){
    ${answered.filter(x=>x.mode!=='retry').map(a=>{
      const r=index.get(a.key);if(!r)return '';
      const re=retries.find(x=>x.key===r.key);
-     const q=r.questions[a.qi];
-     const picked=a.unknown?'暂时不会':a.given===undefined?'':q.options.length?q.options[a.given]:a.given;
-     const help=a.study?'看过释义':a.hint?'用过提示':'猜测作答';
-     return `<details class="tr-evidence"><summary><b>${html(r.word)}</b><span>${html(r.zh)}</span>${tag(a.mode==='warmup'?'提前练习':!a.independent?help:a.correct?'独立正确':'首答错误',a.independent&&a.correct?'':'soft')}</summary>
-       <p>${html(r.def)}</p><p>${sentence(q,true)}</p>${picked?'<p>我的答案 · '+html(picked)+'</p>':''}<p>参考答案 · '+html(q.options[0]||r.word)+'</p><p>${html(q.why)}</p><p>${re?(re.correct?'变式通过':'变式仍错')+' · ':''}${E.stage(state.stats[a.key])} · 下次 ${timestamp(state.stats[a.key].due)}</p>
+     return `<details class="tr-evidence" data-sense="${html(a.key)}"><summary><b>${html(r.word)}</b><span>${html(r.zh)}</span>${tag(feedbackTag(a),a.independent&&a.correct?'':'soft')}</summary>
+       <p>${html(r.def)}</p>${reviewItem(a,r)}
+       ${re?`<h4>${feedbackTag(re)}</h4>${reviewItem(re,r)}`:''}
+       <p>${E.stage(state.stats[a.key])} · 下次 ${timestamp(state.stats[a.key].due)}</p>
        ${btn('pin',state.pins.includes(a.key)?'已收藏':'收藏义项',a.key,'tr-link')}</details>`;
    }).join('')}
    <div class="tr-actions tr-next">${set?(next?btn('start','继续这份词表',state.round.scope,'tr-btn'):'')+btn('lists','返回我的词表','','tr-btn tr-pale'):btn('start','再来一轮','','tr-btn')}${btn('read','用短文试试','','tr-btn tr-pale')}${btn('choose','查看词库','','tr-link')}</div>`;
@@ -187,7 +229,7 @@ function choose(){
   const s=E.summary(state,lib,Date.now());
   return `<div class="tr-kicker">WORD LIBRARY</div><div class="tr-line"><h2>我的词义库</h2>${btn('lists','我的词表','','tr-btn tr-pale')}</div>
    <div class="tr-bars">${counts(s.count,'练过')+counts(s.weak,'需巩固')+counts(s.due,'今日到期')+counts(s.verified,'新语境通过')}</div>
-   ${evidence()}<div class="tr-actions">${openSession()?btn('start','继续上次练习','','tr-btn'):btn('start','智能选词','','tr-btn')+btn('start','复习收藏','pins','tr-btn tr-pale')+btn('start','巩固弱项','weak','tr-btn tr-pale')}</div>
+   ${evidence()}${!openSession()&&state.recent.length?btn('journal','错题与进度','','tr-link'):''}<div class="tr-actions">${openSession()?btn('start','继续上次练习','','tr-btn'):btn('start','智能选词','','tr-btn')+btn('start','复习收藏','pins','tr-btn tr-pale')+btn('start','巩固弱项','weak','tr-btn tr-pale')}</div>
    <p class="tr-note">${openSession()?'先完成当前轮次，再开始其他练习。':'展开查看义项，或选择主题后按组练习。'}</p>
    <div class="tr-search"><input type="search" id="tr-query" placeholder="查单词、搭配、释义" aria-label="搜索词义" value="${html(query)}"><select aria-label="选择主题" id="tr-topic">${tabs.map(([v,t])=>' <option value="'+html(v)+'" '+(filter===v?'selected':'')+'>'+html(t)+'</option>').join('')}</select></div>
    <div id="tr-scope"></div><div id="tr-items"></div>`;
@@ -197,9 +239,9 @@ function topicButton(){
   view.querySelector('#tr-scope').innerHTML=!openSession()&&code&&!query?btn('start','练习所选主题',code,'tr-link'):'';
 }
 function show(reset=true){
-  const body=page==='choose'?choose():page==='lists'?'<div class="tr-kicker">WORD LISTS</div>'+lists.render():play();
+  const body=page==='journal'?journal():page==='choose'?choose():page==='lists'?'<div class="tr-kicker">WORD LISTS</div>'+lists.render():play();
   view.innerHTML=`<div class="tr-shell"><div class="tr-line tr-top"><span><b>Pathless</b>　词汇练习</span>${btn('close','返回学习空间','','tr-link')}</div>
-   <div class="tr-stage" tabindex="-1">${body}<div id="tr-alert" role="status">${html(warning)}</div></div>
+   <div class="tr-stage" tabindex="-1"><div id="tr-alert" role="status">${html(warning)}</div>${body}</div>
    <div class="tr-foot">${signed?'使用当前账号进度 · 同步状态见学习空间':'访客进度保存在此浏览器'} · ${page==='play'?'选择题可用 A–D，Enter 继续':'不同义项分开记录'}</div></div>`;
   if(!view.open)view.showModal();
   if(page==='choose'){results();topicButton()}
@@ -228,6 +270,8 @@ function action(ev){
   const id=b.dataset.trail,v=b.dataset.val||'',a=state.round?.current;
   if(id.startsWith('list-')&&id!=='list-library'){lists.action(id.slice(5),v);return}
   switch(id){
+    case 'recap':if(state.round?.finished){page='play';show()}break;
+    case 'journal':if(!openSession()){page='journal';show()}break;
     case 'lists':page='lists';lists.clear();show();break;
     case 'list-library':lists.clear();page='choose';show();break;
     case 'read':view.close();launch();break;
@@ -257,7 +301,7 @@ view.addEventListener('input',e=>{
 });
 view.addEventListener('toggle',e=>{
   const key=e.target.dataset?.sense;
-  if(e.target.open&&key&&index.has(key)&&!recentlyViewed(key)){E.expose(state,[key],Date.now());persist()}
+  if(e.target.open&&key&&index.has(key)){E.expose(state,[key],Date.now());persist()}
 },true);
 view.addEventListener('change',e=>{if(page==='lists'){lists.change(e.target);return}if(e.target.id==='tr-topic'){filter=e.target.value;limit=35;results();topicButton()}});
 view.addEventListener('keydown',e=>{
