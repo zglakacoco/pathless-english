@@ -30,8 +30,12 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v59, commit `a8aae3254941ec6af76036f267255314ede4f95d`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
+Current public source baseline: Sites v60, commit `062bfe466e15dddee1f4b656c32b39798652fcb1`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
 
+
+### Sites v60 release notes
+
+The classroom workspace is now available to signed-in teachers and students. It uses an incremental migration with three separate tables for links, assignments and events. Classroom activity does not overwrite existing personal records. This version also integrates the paginated economics lessons and mobile answer bar from main. Public implementation commit `fe3b1d7fbf5aa9e481bdbc89a4be15badbfde304`.
 
 ### Sites v59 release notes
 
