@@ -1,5 +1,7 @@
 # Pathless 5 · 分层训练与独立复习
 
+以下为 v66 发布时的记录。最新词量、使用方法和验证范围见 [Pathless 6](word-workbench.md)。
+
 [打开分层训练](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=path) · [进阶词库](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=atlas)
 
 ## 让同一个词在不同语境里重新出现

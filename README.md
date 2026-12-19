@@ -1,10 +1,12 @@
 # Pathless English · 无径英语
 
-## Pathless 5 · 分层训练
+## Pathless 6 · 每日一词与语境复习
 
-[进入分层训练](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=path) · [题库、个人间隔模型和线上验收](docs/learning-paths.md)
+[每日一词](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student) · [分层训练](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=path) · [熟词僻义](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=focus) · [数据与验收说明](docs/word-workbench.md)
 
-可选初中、高中或托福 / 雅思。8,159 个词头中已有 **192 个多义词** 提供四义对比，共 768 个义项和 3,072 个原创语境。可标记句中依据，针对实际误选的意思做对照练习。延迟独答会逐步调整个人复习间隔。初始分层和系数仍需真实学习数据验证。
+8,159 个词头中已有 **1,002 个深度多义词**，覆盖 4,005 个义项与 16,020 条原创语境。初中、高中和托福 / 雅思分别编写例句。熟词僻义专项精选 621 词、960 个重点用法。90 篇每日一词提供英文简释、短文、义项对照与单题练习。
+
+答后保留语境和选项，复习栏展示对应义项、英美音标及设备朗读、掌握证据、优先级和下次复习。读音播放取决于设备。点开词条或刚看过释义后的练习按辅助作答记录。参见[个人间隔模型与上版验收记录](docs/learning-paths.md)。
 
 ## Pathless 4 · 词汇进阶
 
@@ -48,8 +50,16 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v66, commit `4acec5f415b3af708063ffee20d0f345c1a4d646`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
+Current public source baseline: Sites v68, commit `7c2213545d01b101bf8dff6314d3ee0fc432e7ec`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
 
+
+### Sites v68 release notes
+
+Public implementation `d7a92f4e9cf6ae0127bb03ddb669c20082a81631`. Keeps the word and date in view when speech buttons receive focus, provides a second regional voice when available, and uses independent study examples for the featured meaning in dictionary lookup. See [coverage and live checks](docs/word-workbench.md).
+
+### Sites v67 release notes
+
+Public implementation `e356926d33d718a4db90143c4a1dc1a1c34cd718`. Pathless 6 introduces 1,002 polysemous headwords with 16,020 graded contexts, a focused track for 960 meanings, 90 original daily features, and a two-panel review with evidence and study priority controls. Deployed source `dca065a9fc27407d69dae8cc7138c176aaa09e39`.
 
 ### Sites v66 release notes
 
