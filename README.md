@@ -1,8 +1,14 @@
 # Pathless English · 无径英语
 
+## Pathless 3 · 语境学习工作台
+
+[体验智能词汇练习](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=words) · [双篇精读](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=read) · [教师课堂](https://pathless-english-demo.kyleforarsenal.chatgpt.site/classroom?role=teacher)
+
+[学习证据、教学设计、功能边界和测试](docs/learning-studio.md)
+
 ## 本机课堂试用
 
-在已安装 Node.js 24 的环境下，解压后在本目录执行 `bash Start-Pathless.command`，打开 [本机演示](http://127.0.0.1:4173/demo)。仅使用虚构账号，未部署。无需安装依赖。按 Control+C 停止。
+在已安装 Node.js 24 的环境下，解压后在本目录执行 `bash Start-Pathless.command`，打开 [本机演示](http://127.0.0.1:4173/demo)。本机试用仅使用虚构账号，与正式站分开。无需安装依赖。按 Control+C 停止。
 
 - [试用步骤、验证记录、迁移与回退](docs/classroom.md)
 - [四行示例词表](examples/classroom.csv)
@@ -30,8 +36,12 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v60, commit `062bfe466e15dddee1f4b656c32b39798652fcb1`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
+Current public source baseline: Sites v61, commit `ed37425a099d8327439a1828fbbfe6a3ae5ec1e4`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
 
+
+### Sites v61 release notes
+
+Public implementation `96294df150938c7243a01a99e61b587687d7eb7b`. Adds adaptive practice by sense with guided feedback, unseen-context checks, evidence-based reading, a private-text workspace and teacher plans based on assignment evidence. No additional database migration. Run `npm test` with Node.js 24 to exercise the full suite.
 
 ### Sites v60 release notes
 
