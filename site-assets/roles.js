@@ -45,7 +45,7 @@
   const daily=document.createElement('section');daily.className='daily-round';
   function refreshDaily(){
     const plan=window.PathlessDailyRound.describe();
-    daily.innerHTML='<div class="daily-rank">'+plan.rank+'</div><h3>'+(plan.due?'今天有 '+plan.due+' 个词义待复习':'来一轮语境挑战')+'</h3><p>'+plan.words.map(word=>String(word).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join(' · ')+'</p><button class="btn">'+(plan.due?'开始复习':'开始挑战')+' · '+plan.count+' 题</button>';
+    daily.innerHTML='<div class="daily-rank">'+plan.rank+'</div><h3>'+(plan.due?'词典例句 · '+plan.due+' 个待复习':'词典例句 · 每日练习')+'</h3><p>'+plan.words.map(word=>String(word).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join(' · ')+'</p><button class="btn">'+(plan.due?'复习例句':'练习例句')+' · '+plan.count+' 题</button>';
     daily.querySelector('button').onclick=()=>window.PathlessDailyRound.start();
   }
   refreshDaily();document.addEventListener('pathless-round-progress',refreshDaily);

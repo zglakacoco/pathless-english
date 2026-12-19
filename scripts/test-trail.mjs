@@ -258,3 +258,28 @@ a.ok(w.PathlessReadingWords.pin('street'));a.ok(w.PathlessReadingWords.pin('stre
 a.equal(snapshot().pins.filter(k=>k==='p:spare-extra').length,1);
 a.equal(snapshot().stats['p:spare-extra'],undefined);
 console.log('PASS · UI list confirmation, escaped input, no unmatched or extra columns saved, answer resumption, list editing, reading pin deduplication');
+
+// Public sample must behave identically in guest and workspace modes, without recording answers.
+for(let n=0;n<27;n++){
+  const part={classList:{add(){}},insertAdjacentHTML(k,v){this.link=v},querySelector(){return this}};
+  const hero={...part,querySelector:()=>part,querySelectorAll:()=>[part,part],after(s){this.sample=s}};
+  const sample={setAttribute(){},addEventListener(k,f){this.event=f},contains(){return true},getBoundingClientRect(){return {top:90,bottom:580}},querySelector(){return {focus(){}}}};
+  const ctx={window:{PathlessEntry:['student','teacher','landing'][n%3],innerHeight:900,PathlessTopicGroups:w.PathlessTopicGroups},document:{querySelector:()=>hero,createElement:()=>sample}};
+  runInNewContext(get('home-practice'),ctx);
+  a.ok(part.link.includes('studio=words'));a.match(part.innerHTML,/2,730/);
+  const pick=id=>sample.event({target:{closest:()=>({dataset:{draw:String(id)}})}});
+  let score=0,sequence=n;
+  for(const [i,correct] of [1,0,2].entries()){
+    a.equal(sample.innerHTML.match(/data-draw=/g).length,3);
+    const value=sequence%3;sequence=Math.floor(sequence/3);
+    pick(value);if(value===correct)score++;
+    a.ok(sample.innerHTML.includes(['a game with no winner','attract more people','reach a judgment'][i]));
+    a.match(sample.innerHTML,/<u>[^<]+<\/u>/);
+    a.doesNotMatch(sample.innerHTML,/undefined|html\(|\$\{/);
+    const previous=sample.innerHTML;pick(value);a.equal(previous,sample.innerHTML);
+    if(i<2)pick('next');
+  }
+  a.ok(sample.innerHTML.includes('>'+score+' / 3<'));
+  pick('again');a.match(sample.innerHTML,/final whistle/);
+}
+console.log('PASS · homepage parity, all 27 three-context paths, replay, double click protection and storage-free preview');

@@ -16,21 +16,7 @@ const art=`<svg class="tr-art" viewBox="0 0 380 230" aria-hidden="true" fill="no
  <path d="M89 29q1 24 25 25-24 1-25 25-1-24-25-25 24-1 25-25M330 20q2 13 15 15-13 2-15 15-2-13-15-15 13-2 15-15M316 141q2 20 22 22-20 2-22 22-2-20-22-22 20-2 22-22" fill="#ffce70"/>
  <path d="M74 230Q148 197 234 210T317 184" stroke="#e4f5ba" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/></svg>`;
 const launch=()=>W.PathlessReadingStudio?.open();
-if(landing){
-  const hero=document.querySelector('#home .hero');
-  if(hero){
-    hero.classList.add('tr-landing');
-    const h=hero.querySelector('h1'),p=hero.querySelector('.entry-copy p');
-    if(h)h.innerHTML='读懂一句话，<br>再换个场景试试。';
-    if(p)p.textContent='从语境里学词，找到阅读证据。老师可以根据每次作答，安排下一节课。';
-    const links=hero.querySelectorAll('.entry-card');
-    if(links[0])links[0].querySelector('p').textContent='开始一轮词汇练习，或用双篇精读检验理解。';
-    if(links[1])links[1].querySelector('p').textContent='关联学生、准备作业、查看错词和下节课建议。';
-    const j=hero.querySelector('#demoJump');
-    if(j){j.insertAdjacentHTML('beforebegin','<a class="btn tr-now" href="/?role=student&studio=words">体验 5 词挑战</a>');j.textContent='观看导览'}
-  }
-  return;
-}
+if(landing)return;
 const hub=document.querySelector(teacher?'.teacher-hub':'.student-hub');
 if(!hub)return;
 const slot=document.createElement('div');slot.className='tr-home';

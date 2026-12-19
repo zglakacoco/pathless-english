@@ -1,8 +1,10 @@
 /* Pathless · learning studio. Keep the older independent learning tools available. */
 .tr-home,#tr-dialog{--tr:#09695e;--ink3:#132f3c;--line3:#d4e3e1;--soft3:#526970;color:var(--ink3);font:400 1rem/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
 .tr-home *,#tr-dialog *{box-sizing:border-box}
-#home .tr-landing .entry-copy .tr-now{margin-right:12px;background:#c9f499;color:#103938;border-color:#c9f499}
-#home .tr-landing .entry-copy #demoJump{background:transparent;color:#f1f9fa;border:1px solid #88b9b8}
+#home .tr-landing .entry-copy .tr-now{margin-right:12px}
+#home .tr-landing .entry-copy #demoJump{background:#fff;color:#09695e;border:1px solid #a1c9c0;box-shadow:none}
+#home .tr-landing .entry-copy .btn{margin-top:16px}
+@media(max-width:700px){#home .tr-landing .entry-copy .tr-now{margin-right:0}#home .tr-landing .entry-copy #demoJump{margin-top:9px}}
 .tr-home{margin-top:1rem}
 .tr-grid{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(270px,1fr);gap:16px}
 .tr-home .tr-hero,.tr-home .tr-side{display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;margin:0;padding:clamp(20px,2.9vw,36px);border:0;border-radius:21px}
@@ -182,3 +184,26 @@ body:has(#tr-dialog[open]),body:has(#pl-rs[open]){overflow:hidden}
  #tr-dialog .tr-example{padding:12px}
  .tr-home .tr-reminder{padding:12px 0 0;justify-content:center}
 }
+/* Three unscored samples on the public home and on the in-app home. */
+#home .tr-puzzle{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);align-items:stretch;border-radius:24px;overflow:hidden;background:linear-gradient(132deg,#103a42,#126253);color:white;box-shadow:0 10px 26px #183e4410;scroll-margin-top:calc(var(--header-h,80px) + 12px)}
+.tr-puzzle .tr-sample-text{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3.8vw,52px);gap:22px}
+.tr-puzzle .tr-sample-brow{display:flex;gap:6px 16px;justify-content:space-between;flex-wrap:wrap;color:#b9efda;font-size:.95rem;font-weight:650;letter-spacing:.03em}
+.tr-puzzle .tr-sample-text p{font:400 clamp(1.5rem,2.15vw,2.05rem)/1.45 Georgia,"Times New Roman",serif;color:#fff;margin:0;letter-spacing:-.012em}
+.tr-puzzle .tr-sample-text small{color:#cff0e4;font-size:.9rem}
+.tr-puzzle .tr-sample-text mark{background:#caf29b;border-radius:6px;padding:0 .12em;color:#123c31}
+.tr-puzzle .tr-sample-text u{text-decoration:underline #ffd484 .09em;text-underline-offset:5px}
+.tr-puzzle .tr-sample-quiz{align-self:stretch;display:flex;justify-content:center;flex-direction:column;gap:10px;margin:14px;padding:clamp(20px,2.4vw,32px);border-radius:15px;background:#f4faf8;color:#132f3c}
+.tr-puzzle .tr-sample-quiz h2,.tr-puzzle .tr-sample-quiz h3{font:700 clamp(1.23rem,1.8vw,1.52rem)/1.35 system-ui,sans-serif;letter-spacing:-.02em;color:#132f3c;margin:0 0 7px}
+.tr-puzzle .tr-sample-quiz button,.tr-sample-end a{display:flex;align-items:center;gap:12px;text-decoration:none;text-align:left;font:600 1rem/1.35 system-ui,sans-serif;border:1px solid #ceded9;border-radius:12px;padding:11px 14px;color:#143949;background:#fff;min-height:46px;cursor:pointer}
+.tr-puzzle .tr-sample-quiz button b{display:grid;place-items:center;color:#126253;background:#e3f3ec;min-width:30px;height:30px;border-radius:9px}
+.tr-puzzle .tr-sample-quiz button:hover{background:#e0f7ed;border-color:#137463}
+.tr-puzzle .tr-sample-feedback p{margin:7px 0;color:#335560;line-height:1.6}
+.tr-puzzle .tr-sample-feedback h3{margin:7px 0}
+.tr-puzzle .tr-sample-feedback small{color:#09695e;font-size:.95rem;font-weight:680}
+.tr-puzzle .tr-sample-feedback button,.tr-sample-end a{background:#09695e;color:#fff;margin-top:13px;border:0}
+.tr-puzzle .tr-sample-feedback button:hover,.tr-sample-end a:hover{background:#12483f}
+.tr-puzzle .tr-sample-end{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.tr-puzzle .tr-sample-end b{margin-top:13px;font-size:1.3rem;color:#123c31}
+.tr-puzzle [tabindex="-1"]:focus{outline:none}
+.tr-puzzle :is(a,button):focus-visible{outline:3px solid #2279b9;outline-offset:3px}
+@media(max-width:810px){#home .tr-puzzle{grid-template-columns:1fr}.tr-puzzle .tr-sample-text{padding:22px 24px 15px;gap:15px}.tr-puzzle .tr-sample-brow{font-size:.84rem}.tr-puzzle .tr-sample-text p{font-size:1.42rem}.tr-puzzle .tr-sample-quiz{margin:6px 10px 10px;padding:16px}.tr-puzzle .tr-sample-quiz button{padding:9px 12px}}
