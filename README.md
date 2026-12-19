@@ -1,5 +1,11 @@
 # Pathless English · 无径英语
 
+## Pathless 5 · 分层训练
+
+[进入分层训练](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=path) · [题库、个人间隔模型和线上验收](docs/learning-paths.md)
+
+可选初中、高中或托福 / 雅思。8,159 个词头中已有 **192 个多义词** 提供四义对比，共 768 个义项和 3,072 个原创语境。可标记句中依据，针对实际误选的意思做对照练习。延迟独答会逐步调整个人复习间隔。初始分层和系数仍需真实学习数据验证。
+
 ## Pathless 4 · 词汇进阶
 
 [开始词汇进阶](https://pathless-english-demo.kyleforarsenal.chatgpt.site/?role=student&studio=atlas) · [练习机制、内容口径和验证方法](docs/atlas-v4.md)
@@ -42,8 +48,12 @@ node scripts/test.mjs
 
 Use a separate branch for each change and submit a pull request or patch. Keep secrets, local environment files and learner records out of Git. Codex integrates reviewed changes and publishes through the existing Sites project. A GitHub push alone does not deploy this site.
 
-Current public source baseline: Sites v65, commit `29101515af85641992ddc2a79f34ee883a6b8876`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
+Current public source baseline: Sites v66, commit `4acec5f415b3af708063ffee20d0f345c1a4d646`. The public build uses demo profiles, an empty private lesson archive and an optional deployment-only OWNER_EMAIL. Vocabulary.com guides are included under separate authorization.
 
+
+### Sites v66 release notes
+
+Public implementation `7c77daa7c3027c2c1361ca67f0b5db28c62daf2e`. Three selectable reading paths share persistent per-meaning progress. A learner can mark a contextual cue, compare the exact two meanings they confused, and check the pair later. The scheduler updates learner and skill estimates from independent delayed reviews. See [coverage, calibration assumptions and live checks](docs/learning-paths.md). Existing student profiles, classroom content and account storage remain separate from the public demo.
 
 ### Sites v65 release notes
 
