@@ -139,6 +139,7 @@
           if(dirty||sending)throw Error('尚未切换。'+status.textContent);
           const res=await fetch('/api/learner',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(15000),body:JSON.stringify({current:boot.learner||'',action,...params})});
           if(!res.ok)throw Error((await res.json()).error||'操作失败，请重试');
+          try{localStorage.setItem('pl-classroom-refresh',String(Date.now()))}catch{}
           location.replace(dest);
         }catch(err){note.textContent=err.message;busy=false;panel.inert=false}
       }

@@ -1,5 +1,14 @@
 # Pathless English · 无径英语
 
+## 本机课堂试用
+
+在已安装 Node.js 24 的环境下，解压后在本目录执行 `bash Start-Pathless.command`，打开 [本机演示](http://127.0.0.1:4173/demo)。仅使用虚构账号，未部署。无需安装依赖。按 Control+C 停止。
+
+- [试用步骤、验证记录、迁移与回退](docs/classroom.md)
+- [四行示例词表](examples/classroom.csv)
+
+## Original project
+
 Source of https://pathless-english-demo.kyleforarsenal.chatgpt.site/
 
 ## Development

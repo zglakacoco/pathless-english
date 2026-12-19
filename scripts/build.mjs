@@ -9,4 +9,16 @@ for(const file of readdirSync('site-assets')){
   assets['/'+file]={type:types[ext],data:binary?bytes.toString('base64'):bytes.toString('utf8'),binary};
 }
 mkdirSync('dist/server',{recursive:true});
-writeFileSync('dist/server/index.js','const ASSETS='+JSON.stringify(assets)+';\n'+readFileSync('worker/yize-lessons.js','utf8')+'\n'+readFileSync('worker/index.js','utf8'));
+import {runInNewContext} from 'node:vm';
+const bank={};
+runInNewContext(assets['/skill-bank.js'].data,{window:bank});
+const source = path=>readFileSync(path,'utf8');
+const code=[
+  'const ASSETS='+JSON.stringify(assets)+';',
+  'const PL_SKILL_ROWS='+JSON.stringify(bank.PathlessSkillCards)+';',
+  'const PL_QUEUE=(()=>{const window={};'+assets['/review-queue.js'].data+'\nreturn window.PathlessReviewQueue;})();',
+  assets['/classroom-core.js'].data,
+  source('worker/classroom-variants.js'),source('worker/classroom-bank.js'),source('worker/classroom.js'),
+  source('worker/yize-lessons.js'),source('worker/index.js')
+];
+writeFileSync('dist/server/index.js',code.join('\n'));

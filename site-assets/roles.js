@@ -61,10 +61,15 @@
     }
   }
   const teacherHub=document.createElement('div');teacherHub.className='role-hub teacher-hub';
-  teacherHub.innerHTML=`<div class="role-hub-head"><div><div class="eyebrow">TEACHER WORKSPACE</div><h2>我的教学空间</h2><p>管理在读学生，记录课堂反馈，准备下一节课。</p></div><span class="pill">${window.__PATHLESS_BOOT__?.signedIn?'独立云端工作区':'本地体验工作区'}</span></div><div class="role-shortcuts"></div><p class="role-footnote">你的学生档案与个人学习模式分开保存。现阶段尚未建立学生账户与教师档案的关联。</p>`;
+  teacherHub.innerHTML=`<div class="role-hub-head"><div><div class="eyebrow">TEACHER WORKSPACE</div><h2>我的教学空间</h2><p>管理在读学生，记录课堂反馈，准备下一节课。</p></div><span class="pill">${window.__PATHLESS_BOOT__?.signedIn?'独立云端工作区':'本地体验工作区'}</span></div><div class="role-shortcuts"></div><p class="role-footnote">你的学生档案与个人学习模式分开保存。从课堂作业邀请学生，只有确认关联后才可布置任务。</p>`;
   teacherHub.querySelector('.role-shortcuts').append(makeShortcut('学生档案','能力诊断与课堂备注',()=>$('#teacher .workspace')?.scrollIntoView({behavior:'smooth'})),makeShortcut('精读备课','导入文本、分析词句',navClick('reading')),makeShortcut('词汇训练','预览语境题与复习记录',navClick('context-lab')),makeShortcut('学科能力','课程与知识点诊断',navClick('subjects')));
   if(role==='teacher')$('#teacher').prepend(teacherHub);
   if(entry!=='landing'){
+    const classroom=document.createElement('a');
+    classroom.className='btn';
+    classroom.href='/classroom?role='+role;
+    classroom.textContent=role==='teacher'?'课堂作业 · 邀请与讲评 →':'今天 · 我的课堂作业 →';
+    (role==='teacher'?teacherHub:studentHub).querySelector('.role-hub-head').after(classroom);
     const allowed=role==='teacher'?[...studentPages,...teacherPages,'home','about']:[...studentPages,'home','about'];
     const page=location.hash.slice(1);
     const target=allowed.includes(page)&&$('#'+page)?page:role==='teacher'?'teacher':'student';

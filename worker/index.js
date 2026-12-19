@@ -47,7 +47,7 @@ export default {async fetch(request,env){
   }
   let id=request.headers.get('oai-authenticated-user-id');
   let email=request.headers.get('oai-authenticated-user-email')?.toLowerCase();
-  const studentPage=url.searchParams.get('role')!=='teacher' && (['/','/index.html'].includes(url.pathname)||url.pathname==='/api/workspace'&&url.searchParams.get('role')==='student');
+  const studentPage=url.searchParams.get('role')!=='teacher' && (['/','/index.html','/classroom','/api/classroom'].includes(url.pathname)||url.pathname==='/api/workspace'&&url.searchParams.get('role')==='student');
   let accounts=[], active=null;
   if(studentPage||url.pathname==='/api/learner'){
     const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -103,6 +103,13 @@ export default {async fetch(request,env){
   // Student and teacher workspaces belong to the same authenticated user but
   // are stored independently. The legacy (unqualified) API remains teacher-only.
   const role=url.searchParams.get('role')==='teacher'?'teacher':'student';
+  if(url.pathname==='/api/classroom')return Classroom.api(request,env,id,role,url);
+  if(url.pathname==='/classroom'){
+    const boot={account:id,role,local:env.LOCAL_REVIEW===true};
+    const html=ASSETS['/classroom.html'].data.replace('/*BOOT*/',()=> 'window.CLASS_BOOT='+safeJson(boot));
+    return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});
+  }
+  if(url.pathname==='/classroom.html')return new Response('Not found',{status:404});
   const workspaceId=role==='teacher'?id:id+':student';
   if(url.pathname==='/api/workspace'){
     if(!id)return json({error:'请先登录'},401);

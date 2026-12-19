@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>Pathless | local checks</title>
+<h1>课堂练习 · 隔离浏览器测试</h1>
+<pre></pre><iframe width="1180" height="860" title="模拟课堂"></iframe>
+<script>
+(async()=>{
+const frame=document.querySelector('iframe'),out=document.querySelector('pre');
+function log(label){out.textContent+=label+'\n';console.log(label)}
+const doc=()=>frame.contentDocument;
+const $=sel=>doc()?.querySelector(sel);
+const action=(key,i=0)=>doc()?.querySelectorAll('[data-do="'+key+'"]')[i];
+const has=text=>doc()?.body?.innerText.includes(text);
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function until(test,name){
+  const start=Date.now();
+  while(!test()){
+    if(Date.now()-start>6500)throw Error(name+' / '+doc()?.body?.innerText.slice(0,300));
+    await delay(50);
+  }
+  await delay(65);
+}
+async function route(role,small=false,hash=''){
+  frame.width=small?390:1180;
+  frame.height=small?844:860;
+  const loaded=new Promise(r=>frame.onload=r);
+  if(frame.contentWindow.location.href.endsWith('/classroom?role='+role+hash))frame.contentWindow.location.reload(); else frame.src='/classroom?role='+role+hash;
+  await loaded;await until(()=>action('refresh')||action('answer')||$('#given')||action('flag'),'load '+role);
+}
+function check(v,name){if(!v)throw Error(name);log('✓ '+name)}
+function width(name){
+  const title=$('article.row h3');
+  check(doc().documentElement.scrollWidth<=doc().documentElement.clientWidth+1&&(!title||title.getBoundingClientRect().width>=145),name);
+}
+async function click(key,i=0){
+  await until(()=>action(key,i)&&!$('main[aria-busy]'),key);
+  action(key,i).click();
+  await delay(40);
+  await until(()=>!$('main[aria-busy]'),'request '+key);
+}
+async function answer(text){
+  if($('#given')){
+    $('#given').value=text;
+    $('#answerform button').click();
+  }else{
+    const b=[...doc().querySelectorAll('.answers button')].find(x=>x.innerText.includes(text));
+    if(!b)throw Error('Option '+text+' / '+doc().body.innerText.slice(-300));
+    b.click();
+  }
+  await until(()=>action('flag'),'feedback '+text);
+}
+try{
+ await route('teacher');width('桌面教师课堂');
+ await click('new');await click('sample');
+ check(has('拼写待核对')&&has('补充搭配'),'第 4 行拦截');
+ await click('preview');check(!$('#dialog').open,'未核对不可布置');
+ await click('exclude',3);await click('confirmAll');
+ $('#title').value='校测复习 03';
+ $('#title').dispatchEvent(new Event('input',{bubbles:true}));
+ await click('preview');await until(()=>$('#reviewed'),'preview');
+ $('#reviewed').click();await click('assign');
+ check(has('课堂讲评')&&has('校测复习 03'),'教师已布置版本化作业');
+ const tid=frame.contentWindow.location.hash.split('/')[1];
+ await route('student',true);
+ width('手机学生入口');
+ const assigned=[...doc().querySelectorAll('article.row')].find(x=>x.innerText.includes('校测复习 03'));
+ if(!assigned)throw Error('Missing task');
+ assigned.querySelector('[data-do=play]').click();
+ await until(()=>action('answer'),'first question');
+ width('手机语境题');
+ await answer('Fill a battery');check(has('再想一想')&&has('Ask for payment'),'错误反馈');
+ await click('play');
+ await route('student',true,'#play/'+tid);
+ check(!!$('#given')&&has('marathon'),'刷新后恢复第二题');
+ await answer('maintain');await click('play');await answer('to');await click('report');
+ check(has('2/3')&&has('开始错词重测'),'首轮 2/3');
+ width('手机报告');
+ await click('play');check(has('hotel'),'酒店场景变式');await answer('charge');await click('report');
+ check(has('1/1')&&has('下次无提示验证'),'重测通过且保留延迟验证');
+ await fetch('/__demo?day=1',{method:'POST'});
+ await click('refresh');await click('play');
+ check(!action('hint')&&has('repair shop'),'次日无提示验证');
+ await answer('Require someone');await click('play');await answer('maintain');await click('play');await answer('to');await click('report');
+ check(has('3/3'),'延迟 3/3');
+ const last=doc().querySelectorAll('[data-do=flag]').length-1;
+ action('flag',last).closest('details').open=true;
+ await click('flag',last);$('#reason').value='请核实这里的介词。';await click('sendFlag');
+ check(has('有争议'),'学生对延迟题提出疑问');
+ await route('teacher',false,'#report/'+tid);
+ check(has('下节课建议')&&has('先核对学生反馈')&&has('3/3')&&has('2/3'),'教师端回读');
+ await click('replace',last);$('#checkReplacement').click();await click('replaceNow');
+ check(has('已作废')&&has('首轮已答 3/3')&&has('已参加 2/3')&&has('1/1'),'只重算作废的延迟题');
+ await route('student',true,'#play/'+tid);check(has('instructions'),'替换题可见');
+ await answer('to');await click('report');
+ check(has('首轮已答 3/3')&&has('作废 1')&&has('3/3')&&!action('play'),'替换题只计一次');
+ await route('teacher');
+ await click('new');await click('addBank',5);await click('confirmAll');await click('preview');
+ check($('#dialog').open&&doc().getElementById('dialog').innerText.includes('contest rules'),'直接从题库选入 require 并预览');
+ await click('close');await click('home');
+ await click('invite');await click('make');const code=$('#code').innerText;
+ await fetch('/__demo?pair=b',{method:'POST'});
+ await click('close');await click('refresh');
+ check(has('请重新进入课堂')&&!has('校测复习 03')&&!$('#code'),'旧页面切换后锁定并移除邀请码');
+ await route('student',true);check(!has('校测复习 03'),'无关账号看不到作业');
+ await click('join');$('#token').value=code;await click('inspect');await click('accept');
+ check(!!action('unlink'),'第二位学生核对并关联');
+ await click('unlink');await click('revoke');check(!action('unlink'),'解除关联');
+ await fetch('/__demo?pair=a',{method:'POST'});
+ log('PASS · 完成');
+}catch(e){log('FAIL '+e.message)}
+})();
+</script></html>
