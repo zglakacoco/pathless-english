@@ -3,13 +3,13 @@
 #student .ur-daily-word .lex-discovery{display:block;padding:0;border:0;background:none}
 #student .wb-daily,#tr-dialog .wb-review{--forest:#08665b;--dark:#102f35;--light:#e0ede9;--muted:#526a6b;--serif:var(--pm-word,Georgia,"Times New Roman",serif);color:var(--dark);letter-spacing:normal}
 #student .wb-daily *{box-sizing:border-box}
-#student .wb-daily{border-radius:20px;background:#fff;border:1px solid #d3e4de;display:grid;grid-template-columns:minmax(282px,29.5%) minmax(0,1fr);overflow:hidden;isolation:isolate;box-shadow:0 3px 9px #10353004}
+#student .wb-daily{border-radius:20px;background:#fff;border:1px solid #d3e4de;display:grid;grid-template-columns:minmax(282px,29.5%) minmax(0,1fr);overflow:hidden;overflow:clip;isolation:isolate;box-shadow:0 3px 9px #10353004}
 #student .wb-daily :where(button,p,h3,h4),#tr-dialog .wb-sound :is(button,small){padding:0;margin:0;border:none;background:none;text-align:left;box-shadow:none;text-transform:none;line-height:inherit;color:inherit}
 #student .wb-daily button,#tr-dialog .wb-sound button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:650 .93rem/1.4 system-ui,sans-serif;cursor:pointer;min-height:40px;border-radius:9px;color:var(--forest)}
 #student .wb-daily button:focus-visible{outline:3px solid #2779b8;outline-offset:2px}
 #student .wb-daily button:hover:not(:disabled){background:#edf6f1}
-#student .wb-intro{position:relative;isolation:isolate;padding:26px clamp(20px,2.3vw,36px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(128deg,#eff9ef,#e0f1e8);border-right:1px solid #dcebe4;overflow:hidden}
-#student .wb-intro:after{content:"";position:absolute;z-index:-1;inset:auto -92px -129px auto;width:245px;aspect-ratio:1/1;border-radius:50%;background:repeating-radial-gradient(ellipse at center,transparent 0 9px,#5e9d831f 9.7px 10.3px);pointer-events:none}
+#student .wb-intro{position:relative;isolation:isolate;padding:26px clamp(20px,2.3vw,36px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(128deg,#eff9ef,#e0f1e8);border-right:1px solid #dcebe4;overflow:hidden;overflow:clip}
+#student .wb-intro:after{content:"";position:absolute;z-index:-1;inset:auto 0 0 auto;width:153px;height:116px;background:repeating-radial-gradient(circle at 122px 122px,transparent 0 9px,#5e9d831f 9.7px 10.3px);pointer-events:none}
 #student .wb-overline{color:#116255;display:flex;align-items:center;gap:7px;font-size:.87rem;font-weight:690;line-height:1.6;letter-spacing:.03em}
 #student .wb-overline span{font-size:.66rem;letter-spacing:.12em}
 #student .wb-intro h3{font:600 clamp(2.45rem,4vw,3.55rem)/1.12 var(--serif);letter-spacing:-.042em;color:#153f3c;margin:15px 0 7px;overflow-wrap:anywhere;max-width:100%}
@@ -92,12 +92,12 @@
 #tr-dialog .wb-compare{background:#fff8ed;border-left:3px solid #dfa356;border-radius:0 13px 13px 0;padding:11px 16px;margin-top:16px;font-size:.92rem;color:#693a19}
 #tr-dialog .wb-compare p{margin:4px 0;font-size:1rem;line-height:1.5}
 #tr-dialog .wb-typed{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:21px 0}
-#tr-dialog .wb-typed>div{display:grid;align-content:start;padding:12px;border-radius:13px;background:#f0f5f3}
+#tr-dialog .wb-typed>div{display:grid;min-width:0;align-content:start;padding:12px;border-radius:13px;background:#f0f5f3}
 #tr-dialog .wb-typed>div+div{background:#e2f5e9;color:#07594c}
 #tr-dialog .wb-typed b{font-size:1.14rem}
 #tr-dialog .wb-settings{margin:8px 0 0;border-top:1px solid #d7e5df}
 #tr-dialog .wb-settings summary{padding:15px 0 5px;color:#425c5c;font-size:.83rem;font-weight:500}
-#tr-dialog .wb-settings summary span{display:inline-block;margin-right:13px}
+#tr-dialog .wb-settings summary span{display:inline-block;margin-right:15px;white-space:nowrap}
 #tr-dialog .wb-settings b{color:#103e3b;font-weight:680}
 #tr-dialog .wb-settings-body{color:#405d5c;font-size:.88rem}
 #tr-dialog .wb-priority{margin-top:7px;border:1px solid #cfdfd7;border-radius:12px;background:#fff;display:flex;gap:4px;padding:4px}

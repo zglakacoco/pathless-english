@@ -547,7 +547,7 @@ window.PathlessEditorial = {
     const group=window.PathlessDepth?.families.get(w);
     if(!group)return '';
     const chosen=group.find(x=>x.key===requested);
-    const examples=rows=>teaching(rows.map(x=>[x.def,x.zh,x.pos+' · '+x.phrase,x.samples[0].plain,x.guide]));
+    const examples=rows=>teaching(rows.map(x=>[x.def,x.zh,x.pos+' · '+x.phrase,window.PathlessReview?.exampleFor(x)||x.samples[0].plain,x.guide]));
     const rest=group.filter(x=>x!==chosen);
     return (chosen?section('正在学习的用法',examples([chosen])):'')+
       '<details class="lex-fold"><summary>语境辨义 · '+(chosen?'其他 ':'')+rest.length+' 种用法</summary>'+examples(rest)+'</details>';

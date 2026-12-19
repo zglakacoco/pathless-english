@@ -29,7 +29,7 @@ for(let i=0;i<P.daily.length;i++){
   for(let stage=0;stage<3;stage++){
     const shown=R.compare(r,stage).replace(/<[^>]+>/g,'');
     const plain=shown.replaceAll('&#39;',"'").replaceAll('&quot;','"');
-    a.ok(plain.includes(scene));
+    a.ok(plain.includes(scene));a.equal(R.exampleFor(r),scene);
     a.ok(!plain.includes(r.samples[stage].plain));
     for(const peer of r.family){
       a.ok(shown.includes(peer.zh));
@@ -76,6 +76,13 @@ for(const tag of ['en-GB','en-US']){
   a.equal(utterance.voice.lang.replace('_','-'),tag);
   utterance.onend();a.equal(status.textContent,'');
 }
+speakers.push({lang:'en-US',localService:true});
+R.playVoice(button);
+a.equal(utterance.voice.localService,true);
+utterance.onerror({error:'synthesis-failed'});
+a.equal(utterance.voice,speakers[0]);
+utterance.onerror({error:'synthesis-failed'});
+a.match(status.textContent,/朗读未完成/);
 w.speechSynthesis.getVoices=()=>[];
 R.playVoice(button);a.match(status.textContent,/没有可用的美式/);
 console.log('PASS · speech API mocks for absent, delayed and exact regional voices, heteronyms, missing frequency');

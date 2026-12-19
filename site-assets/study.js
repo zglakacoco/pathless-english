@@ -23,6 +23,7 @@ function entry(now,back=0){
     date:date.toISOString().slice(0,10),name:(date.getUTCMonth()+1)+' 月 '+date.getUTCDate()+' 日'};
 }
 const byKey=new Map(pack.daily.map(x=>['d:'+x[0]+':'+x[1],x]));
+const exampleFor=r=>byKey.get(r.key)?.[4];
 const pronouncing={noun:'n',verb:'v',adjective:'a',adverb:'r'};
 function sounds(r){
   const w=r.word.toLowerCase(),ipa=pack.ipa;
@@ -41,7 +42,7 @@ function voice(r,plain=false){
 let speaking,seq=0;
 function stop(){
   seq++;
-  if(speaking){speaking.node.removeAttribute('aria-busy');speaking.label.textContent='';W.speechSynthesis?.cancel?.();speaking=null}
+  if(speaking){W.clearTimeout?.(speaking.timer);speaking.node.removeAttribute('aria-busy');speaking.label.textContent='';W.speechSynthesis?.cancel?.();speaking=null}
 }
 function playVoice(button){
   stop();
@@ -52,15 +53,37 @@ function playVoice(button){
   const run=()=>{
     if(seq!==id)return;
     const voices=api.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase()===tag.toLowerCase());
-    const voice=voices.find(v=>v.localService)||voices[0];
-    if(!voice){missing();return}
-    const speech=new W.SpeechSynthesisUtterance(phrase);
-    speech.lang=tag;speech.voice=voice;speech.rate=.86;
-    speaking={node:button,label,speech};
-    button.setAttribute('aria-busy','true');label.textContent='设备朗读 · '+phrase;
-    const end=msg=>{if(id!==seq)return;button.removeAttribute('aria-busy');label.textContent=msg;speaking=null};
-    speech.onend=()=>end('');speech.onerror=()=>end('朗读未完成，请检查设备语音。');
-    try{api.speak(speech)}catch{end('设备无法播放，请检查语音设置。')}
+    if(!voices.length){missing();return}
+    // Try a second matching voice if the platform advertises an engine
+    // that cannot start. Do not switch accents or replay partial speech.
+    voices.sort((a,b)=>Number(!!b.localService)-Number(!!a.localService));
+    const attempt=i=>{
+      if(seq!==id)return;
+      let started=false;
+      const speech=new W.SpeechSynthesisUtterance(phrase);
+      speech.lang=tag;speech.voice=voices[i];speech.rate=.86;
+      speaking={node:button,label,speech};
+      button.setAttribute('aria-busy','true');label.textContent='设备朗读 · '+phrase;
+      const end=msg=>{
+        if(id!==seq||speaking?.speech!==speech)return;
+        W.clearTimeout?.(speaking.timer);
+        button.removeAttribute('aria-busy');label.textContent=msg;speaking=null;
+      };
+      const failed=event=>{
+        if(id!==seq||speaking?.speech!==speech)return;
+        const retry=!started&&i===0&&voices.length>1&&!['canceled','interrupted','not-allowed'].includes(event?.error);
+        end('朗读未完成，请检查设备的'+(tag==='en-GB'?'英式':'美式')+'英语语音设置。');
+        if(retry)attempt(1);
+      };
+      speech.onstart=()=>{started=true};
+      speech.onend=()=>end('');speech.onerror=failed;
+      if(W.clearTimeout)speaking.timer=W.setTimeout(()=>{
+        if(speaking?.speech!==speech)return;
+        end('设备语音未响应，请稍后重试。');api.cancel?.();
+      },12000);
+      try{api.speak(speech)}catch{failed()}
+    };
+    attempt(0);
   };
   if(api.getVoices().length){run();return}
   label.textContent='正在检查设备语音…';
@@ -97,7 +120,7 @@ function dailyHTML(today,back,active,held){
 }
 function compare(r,stage){
   const order=[r,...r.family.filter(x=>x!==r)];
-  const example=byKey.get(r.key)?.[4];
+  const example=exampleFor(r);
   return order.map(x=>`<section><h4>${x===r?'今日用法 · ':''}${escape(x.zh)}</h4>
       <b lang="en">${escape(x.phrase)}</b>
       <p lang="en">${x===r&&example?wrapWord(example,r.word):W.PathlessPathView.sentence(x.questions[stage],{},escape,true)}</p>
@@ -287,5 +310,5 @@ document.addEventListener('click',e=>{
   const b=e.target.closest?.('[data-say6]');
   if(b)playVoice(b);
 });
-W.PathlessReview={review,entry,mount,voice,stop,playVoice,sounds,frequency,difficulty,dailyHTML,compare,priorityButtons,setPriority,priorities};
+W.PathlessReview={review,entry,mount,voice,stop,playVoice,exampleFor,sounds,frequency,difficulty,dailyHTML,compare,priorityButtons,setPriority,priorities};
 })();
