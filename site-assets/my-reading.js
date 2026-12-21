@@ -264,7 +264,7 @@ function startWarmup(returnToEntry){
   backBtn.textContent='返回精读';
   backBtn.onclick=returnToEntry;
   const tasks=[];
-  let index=0, meanings=0, clues=0;
+  let index=0, meanings=0, clues=0, revised=0, finalMeanings=0;
   function render(){
     body.replaceChildren();
     const box=el(body,'div','','entry');
@@ -272,26 +272,47 @@ function startWarmup(returnToEntry){
     heading.tabIndex=-1;heading.focus();
     const item=warmupItems[index];
     el(box,'blockquote',item.passage);
-    function choose(prompt,options,handle){
-      const group=el(box,'fieldset');
-      const legend=el(group,'legend',prompt);
-      legend.tabIndex=-1;
-      for(const [i,option] of options.entries()){
-        const button=el(group,'button',option,'opt');
+    let firstMeaning, meaning, clue, submitted=false;
+    const group=(label,options,onSelect)=>{
+      const field=el(box,'fieldset');
+      el(field,'legend',label);
+      const buttons=options.map((option,i)=>{
+        const button=el(field,'button',option,'opt');
+        button.setAttribute('aria-pressed','false');
         button.onclick=()=>{
-          if(group.disabled)return;
-          group.disabled=true;
-          button.textContent='已选 · '+option;
-          handle(i);
+          if(submitted)return;
+          buttons.forEach((btn,j)=>{
+            btn.setAttribute('aria-pressed',String(i===j));
+            btn.textContent=(i===j?'已选 · ':'')+options[j];
+          });
+          onSelect(i);
         };
-      }
-      return legend;
-    }
-    choose('① '+item.word+' 在句中是什么意思？',item.meanings,meaning=>{
-      choose('② 哪处原文最能支持词义判断？',item.clues,clue=>{
+        return button;
+      });
+      return field;
+    };
+    let evidence, submit;
+    const senses=group('① '+item.word+' 在句中是什么意思？',item.meanings,i=>{
+      meaning=i;
+      if(evidence)return;
+      firstMeaning=i;
+      evidence=group('② 哪处原文最能支持词义判断？',item.clues,j=>{
+        clue=j;
+        submit.disabled=false;
+      });
+      el(box,'p','对照你选的线索，再读一遍句子。提交前可以改选词义或线索。');
+      submit=el(box,'button','提交判断','primary');
+      submit.disabled=true;
+      submit.onclick=()=>{
+        if(submitted || clue===undefined)return;
+        submitted=true;
+        senses.disabled=evidence.disabled=submit.disabled=true;
         const meaningOK=meaning===item.meaning, clueOK=clue===item.clue;
-        if(!meaningOK || !clueOK)tasks.push({word:item.word,dimension:meaningOK?'clue':'meaning'});
-        meanings+=Number(meaningOK);clues+=Number(clueOK);
+        const firstOK=firstMeaning===item.meaning;
+        if(!firstOK || !meaningOK || !clueOK)tasks.push({word:item.word,dimension:firstOK && meaningOK?'clue':'meaning'});
+        if(firstMeaning!==meaning)revised++;
+        if(meaningOK)finalMeanings++;
+        meanings+=Number(firstOK);clues+=Number(clueOK);
         const feedback=el(box,'div');
         feedback.setAttribute('role','status');
         feedback.textContent=(meaningOK?'词义正确':'词义需要再看')+' · '+(clueOK?'线索正确':'再核对线索')+'。'+item.feedback;
@@ -301,14 +322,15 @@ function startWarmup(returnToEntry){
           body.replaceChildren();
           const end=el(body,'div','','entry'),title=el(end,'h3','热身小结');
           title.tabIndex=-1;title.focus();
-          el(end,'p','词义判断 '+meanings+' / 3 · 原文线索 '+clues+' / 3');
+          el(end,'p','首次词义判断 '+meanings+' / 3 · 原文线索 '+clues+' / 3');
+          if(revised)el(end,'p','改判 '+revised+' 题 · 提交时词义正确 '+finalMeanings+' / 3');
           el(end,'p',clues<3?'下次先找表示必须、先后或变化的词，再用它核对你选的中文意思。':meanings<3?'你找到了三处线索。试着把选中的中文词义代回原句，再读一遍。':'三次判断都有原文依据。可以用自己的文章继续精读。');
           if(tasks.length){
             el(end,'button','换句再练 · '+tasks.length+' 题','primary').onclick=()=>runTransfer(tasks,returnToEntry);
           }
           el(end,'button','回到我的精读','primary').onclick=returnToEntry;
         };
-      }).focus();
+      };
     });
   }
   render();
